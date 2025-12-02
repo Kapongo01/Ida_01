@@ -1,0 +1,86 @@
+<div class="app-layout" [class.sidebar-collapsed]="sidebarCollapsed">
+
+  <!-- Header -->
+  <app-header
+    [appName]="appName"
+    [currentUser]="currentUser"
+    [isAuthenticated]="isAuthenticated"
+    [userRole]="userRole"
+    (logoutEvent)="onLogout()">
+  </app-header>
+
+  <div class="layout-body">
+
+    <!-- Sidebar -->
+    @if (showSidebar && isAuthenticated) {
+      <aside class="app-sidebar" [class.collapsed]="sidebarCollapsed">
+        <div class="sidebar-content">
+
+          <!-- Sidebar Header -->
+          <div class="sidebar-header">
+            @if (!sidebarCollapsed) {
+              <h3>{{ sidebarTitle }}</h3>
+            }
+            <button title="btn" class="sidebar-toggle" (click)="toggleSidebar()">
+              <i class="fas" [class.fa-chevron-left]="!sidebarCollapsed" [class.fa-chevron-right]="sidebarCollapsed"></i>
+            </button>
+          </div>
+
+          <!-- Sidebar Menu -->
+          <nav class="sidebar-menu">
+            @for (item of sidebarMenu; track item.id) {
+              @if (item.sectionTitle && !sidebarCollapsed) {
+                <div class="menu-section">
+                  <h4 class="menu-section-title">{{ item.sectionTitle }}</h4>
+                </div>
+              }
+
+              <a
+                [routerLink]="item.route"
+                class="menu-item"
+                [class.active]="isActive(item)"
+                [routerLinkActive]="'active'"
+                [title]="sidebarCollapsed ? item.label : ''">
+                <i [class]="item.icon"></i>
+                @if (!sidebarCollapsed) {
+                  <span class="menu-label">{{ item.label }}</span>
+                  @if (item.badge) {
+                    <span class="menu-badge">{{ item.badge }}</span>
+                  }
+                }
+              </a>
+            }
+          </nav>
+
+          <!-- Sidebar Footer -->
+          @if (!sidebarCollapsed) {
+            <div class="sidebar-footer">
+              <div class="theme-selector">
+                <label for="theme-select">Tema:</label>
+          <select id="theme-select" [(ngModel)]="selectedTheme" (change)="onThemeChange()">
+            <option *ngFor="let theme of availableThemes" [value]="theme">
+              {{ themeService.getThemeConfig(theme).name }}
+            </option>
+          </select>
+
+              </div>
+            </div>
+          }
+
+        </div>
+      </aside>
+    }
+
+    <!-- Main Content -->
+    <main class="main-content" [class.with-sidebar]="showSidebar && isAuthenticated">
+      <div class="content-wrapper">
+        <router-outlet></router-outlet>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <app-footer [appName]="appName"></app-footer>
+
+</div>

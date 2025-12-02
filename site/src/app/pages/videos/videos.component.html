@@ -1,0 +1,247 @@
+<!-- Hero Section -->
+<section class="videos-hero">
+  <div class="hero-background">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">{{ pageData.hero.title }}</h1>
+      <p class="hero-subtitle">{{ pageData.hero.subtitle }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- Search and Filters Section -->
+
+
+<!-- Videos Grid Section -->
+<section class="videos-grid-section">
+  <div class="container">
+
+    <!-- Results Header -->
+    <div class="results-header">
+      <h2 class="results-title">
+        {{ filteredVideos.length }} Vídeo{{ filteredVideos.length !== 1 ? 's' : '' }} Encontrado{{ filteredVideos.length !== 1 ? 's' : '' }}
+      </h2>
+      <div class="results-actions">
+        <button class="subscribe-btn">
+          📺 Subscrever Canal
+        </button>
+      </div>
+    </div>
+
+    <!-- Featured Videos -->
+    <div class="featured-videos" *ngIf="featuredVideos.length > 0">
+      <h3 class="featured-title">Vídeos em Destaque</h3>
+      <div class="featured-grid">
+        <div
+          *ngFor="let video of featuredVideos"
+          class="featured-video-card"
+          (click)="openVideoModal(video)">
+
+          <div class="video-thumbnail">
+            <img [src]="video.thumbnail" [alt]="video.title" class="thumbnail-img">
+            <div class="video-overlay"></div>
+            <div class="play-button">
+              <span class="play-icon">▶</span>
+            </div>
+            <div class="video-duration">
+              {{ video.duration }}
+            </div>
+            <div class="featured-badge">
+              <span class="badge-icon">⭐</span>
+              Destaque
+            </div>
+          </div>
+
+          <div class="video-content">
+            <div class="video-meta">
+              <span class="video-category" [class]="'category-' + getCategoryInfo(video.category).color">
+                {{ getCategoryInfo(video.category).icon }} {{ getCategoryInfo(video.category).label }}
+              </span>
+              <span class="video-date">{{ formatDate(video.date) }}</span>
+            </div>
+
+            <h3 class="video-title">{{ video.title }}</h3>
+            <p class="video-description">{{ video.description }}</p>
+
+            <div class="video-stats">
+              <span class="stat-item">👁️ {{ video.views }} visualizações</span>
+              <span class="stat-item">❤️ {{ video.likes }} likes</span>
+            </div>
+
+            <div class="video-tags">
+              <span *ngFor="let tag of video.tags.slice(0, 2)" class="video-tag">
+                #{{ tag }}
+              </span>
+              <span *ngIf="video.tags.length > 2" class="more-tags">
+                +{{ video.tags.length - 2 }} tags
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regular Videos Grid -->
+    <div class="videos-grid">
+      <div
+        *ngFor="let video of regularVideos"
+        class="video-card"
+        (click)="openVideoModal(video)">
+
+        <div class="video-thumbnail">
+          <img [src]="video.thumbnail" [alt]="video.title" class="thumbnail-img">
+          <div class="video-overlay"></div>
+          <div class="play-button">
+            <span class="play-icon">▶</span>
+          </div>
+          <div class="video-duration">
+            {{ video.duration }}
+          </div>
+          <div class="video-category-badge" [class]="'category-' + getCategoryInfo(video.category).color">
+            {{ getCategoryInfo(video.category).icon }}
+          </div>
+        </div>
+
+        <div class="video-content">
+          <h3 class="video-title">{{ video.title }}</h3>
+          <p class="video-description">{{ video.description }}</p>
+
+          <div class="video-footer">
+            <span class="video-date">{{ formatDate(video.date) }}</span>
+            <div class="video-stats-small">
+              <span class="stat">👁️ {{ video.views }}</span>
+              <span class="stat">❤️ {{ video.likes }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Results -->
+    <div *ngIf="filteredVideos.length === 0" class="no-results">
+      <div class="no-results-icon">📹</div>
+      <h3>Nenhum vídeo encontrado</h3>
+      <p>Tente ajustar os filtros ou termos de pesquisa</p>
+      <button class="clear-filters-btn" (click)="clearFilters()">
+        Limpar Todos os Filtros
+      </button>
+    </div>
+
+    <!-- Load More -->
+    <div class="load-more-section" *ngIf="filteredVideos.length > 8">
+      <button class="load-more-btn">
+        📹 Carregar Mais Vídeos
+      </button>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="videos-cta">
+  <div class="container">
+    <div class="cta-content">
+      <h2 class="cta-title">Mais Conteúdo em Vídeo</h2>
+      <p class="cta-description">
+        Acompanhe o nosso canal no YouTube para mais vídeos sobre
+        desenvolvimento agrário, técnicas agrícolas e histórias de sucesso.
+      </p>
+      <div class="cta-actions">
+        <a href="https://youtube.com/idaangola" target="_blank" class="cta-btn primary">
+          📺 Ver Canal no YouTube
+        </a>
+        <a href="/sugerir-video" class="cta-btn secondary">
+          💡 Sugerir Tópico
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Video Modal -->
+<div *ngIf="selectedVideo" class="modal-overlay" (click)="closeVideoModal()">
+  <div class="modal-content video-modal" (click)="$event.stopPropagation()">
+
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="modal-title-section">
+        <h2 class="modal-title">{{ selectedVideo.title }}</h2>
+        <div class="modal-meta">
+          <span class="video-category" [class]="'category-' + getCategoryInfo(selectedVideo.category).color">
+            {{ getCategoryInfo(selectedVideo.category).icon }} {{ getCategoryInfo(selectedVideo.category).label }}
+          </span>
+          <span class="video-date">{{ formatDate(selectedVideo.date) }}</span>
+          <span class="video-duration-modal">{{ selectedVideo.duration }}</span>
+        </div>
+      </div>
+      <button class="modal-close" (click)="closeVideoModal()">×</button>
+    </div>
+
+    <!-- Modal Body -->
+    <div class="modal-body">
+
+      <!-- Video Player -->
+      <div class="video-player">
+        <div class="video-placeholder">
+          <div class="video-thumbnail-large">
+            <img [src]="selectedVideo.thumbnail" [alt]="selectedVideo.title" class="thumbnail-img-large">
+            <div class="play-button-large" (click)="playVideo(selectedVideo)">
+              <span class="play-icon-large">▶</span>
+              <span class="play-text">Reproduzir Vídeo</span>
+            </div>
+          </div>
+          <div class="video-info">
+            <p class="video-description-modal">{{ selectedVideo.description }}</p>
+
+            <div class="video-stats-modal">
+              <span class="stat">👁️ {{ selectedVideo.views }} visualizações</span>
+              <span class="stat">❤️ {{ selectedVideo.likes }} likes</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Video Details -->
+      <div class="video-details">
+
+        <!-- Tags -->
+        <div class="video-tags-modal">
+          <h4>Tags:</h4>
+          <div class="tags-list">
+            <span *ngFor="let tag of selectedVideo.tags" class="video-tag-modal">
+              #{{ tag }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Social Sharing -->
+        <div class="social-sharing">
+          <h4>Partilhar este vídeo:</h4>
+          <div class="sharing-buttons">
+            <button class="share-btn facebook">📘 Facebook</button>
+            <button class="share-btn twitter">🐦 Twitter</button>
+            <button class="share-btn whatsapp">💬 WhatsApp</button>
+            <button class="share-btn link">🔗 Copiar Link</button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button class="btn secondary" (click)="closeVideoModal()">Fechar</button>
+      <button class="btn primary" (click)="likeVideo(selectedVideo)">
+        ❤️ Gostei deste vídeo
+      </button>
+      <a [href]="selectedVideo.videoUrl" target="_blank" class="btn outline">
+        📺 Ver no YouTube
+      </a>
+    </div>
+
+  </div>
+</div>

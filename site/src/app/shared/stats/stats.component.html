@@ -1,0 +1,23 @@
+<section class="cta-section">
+  <div class="container">
+    <div class="cta-content">
+
+      <!-- Text Content -->
+      <div class="cta-text">
+        <h2 class="cta-title">{{ ctaData.title }}</h2>
+        <p class="cta-description">{{ ctaData.subtitle }}</p>
+      </div>
+
+      <!-- CTA Buttons -->
+      <div class="cta-actions">
+        <a [href]="ctaData.button.link" class="cta-btn primary">
+          {{ ctaData.button.text }}
+        </a>
+        <a [href]="ctaData.secondaryButton.link" class="cta-btn secondary">
+          {{ ctaData.secondaryButton.text }}
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>

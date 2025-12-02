@@ -1,0 +1,58 @@
+# =======================
+# GLOBAL / SYSTEM
+# =======================
+.DS_Store
+Thumbs.db
+.vscode
+.idea
+*.log
+
+# =======================
+# LARAVEL (backend/)
+# =======================
+/backend/vendor
+/backend/node_modules
+/backend/public/storage
+/backend/storage/*.key
+/backend/storage/logs
+/backend/storage/framework
+/backend/bootstrap/cache
+/backend/.env
+/backend/.env.*
+!/backend/.env.example
+/backend/database/*.sqlite
+/backend/docker-compose.override.yml
+/backend/*.log
+
+# =======================
+# ANGULAR (Admin/)
+# =======================
+/site/node_modules
+/site/dist
+/site/.angular
+/site/npm-debug.log
+/site/yarn-error.log
+/site/.nx
+/site/out-tsc
+/site/tmp
+/site/src/environments/*.local.ts
+
+# =======================
+# ANGULAR (Admin/)
+# =======================
+/admin/node_modules
+/admin/dist
+/admin/.angular
+/admin/npm-debug.log
+/admin/yarn-error.log
+/admin/.nx
+/admin/out-tsc
+/admin/tmp
+/admin/src/environments/*.local.ts
+
+# =======================
+# DOCKER / BUILD
+# =======================
+**/docker-compose.override.yml
+**/Dockerfile.*
+**/docker/**/*.log

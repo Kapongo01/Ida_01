@@ -1,0 +1,19 @@
+<div class="twofactor-wrapper">
+  <form (ngSubmit)="verifyCode()" class="twofactor-form">
+    <h2>Verificação em Duas Etapas</h2>
+    <p>Insira o código de 6 dígitos enviado para o seu email.</p>
+
+    <input 
+      type="text"
+      [(ngModel)]="code"
+      name="code"
+      placeholder="000000"
+      maxlength="6"
+      required
+    />
+
+    <button type="submit" class="btn btn-primary" [disabled]="loading">
+      @if (!loading) { Verificar } @else { <i class="fas fa-spinner fa-spin"></i> Verificando... }
+    </button>
+  </form>
+</div>

@@ -1,0 +1,148 @@
+<div class="crud-container">
+  <!-- Header -->
+  <div class="crud-header">
+    <div class="header-content">
+       <h2>Gestão de Usuários</h2>
+      <p>Gerencie os  do sistema</p>
+    </div>
+    <button class="btn btn-primary" (click)="onCreate()">
+      <i class="fas fa-plus me-2"></i>
+      Novo
+    </button>
+  </div>
+
+  <!-- Search and Filters -->
+  <div class="search-section">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input
+      type="text"
+      placeholder="Pesquisar usuários..."
+      [value]="searchTerm()"
+      (input)="onSearchInput($event)"
+      class="search-input">
+
+    </div>
+  </div>
+
+
+  <!-- Loading State -->
+  @if (loading()) {
+    <div class="loading-section">
+      <div class="loading-spinner"></div>
+      <p>Carregando </p>
+    </div>
+  }
+
+  <!-- Table -->
+  @if (!loading() && items().length > 0) {
+    <div class="table-responsive"> <!-- ✅ ADICIONE ESTA DIV -->
+      <table class="crud-table">
+        <thead>
+          <tr>
+
+             <th></th>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Perfil</th>
+
+            <th>Data de Criação</th>
+            <th class="actions-column">Ações</th>
+          </tr>
+        </thead>
+         <tbody>
+          @for (user of items(); track user.id) {
+            <tr>
+              <td class="avatar-cell">
+            <img alt="avatar"
+              [src]="getAvatarUrl(user.avatar)"
+              [alt]="user.name"
+              class="avatar-img"
+              (error)="onImageError($event)">
+          </td>
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>
+                <span class="badge badge-{{ user.role }}">
+                  {{ user.role }}
+                </span>
+              </td>
+
+              <td>{{ user.created_at ? (user.created_at | date:'dd/MM/yyyy') : 'N/A' }}</td>
+
+               <td class="actions-cell">
+                <div class="action-buttons">
+                  <button class="btn-icon btn-edit" (click)="onEdit(user)" title="Editar">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                  <button class="btn-icon btn-delete" (click)="onDelete(user)" title="Excluir">
+                    <i class="fas fa-trash"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-section">
+      <div class="pagination-info">
+        Mostrando {{ items().length }} de {{ totalItems() }}
+      </div>
+      <div class="pagination-controls">
+        <button aria-label="dasdasd"
+          class="btn btn-outline"
+          (click)="onPageChange(currentPage() - 1)"
+          [disabled]="currentPage() === 1">
+          <i class="fas fa-chevron-left"></i>
+        </button>
+
+        @for (page of [].constructor(totalPages()); track page; let i = $index) {
+          <button
+            class="btn pagination-btn"
+            [class.active]="currentPage() === i + 1"
+            (click)="onPageChange(i + 1)">
+            {{ i + 1 }}
+          </button>
+        }
+
+        <button aria-label="dasdsa"
+          class="btn btn-outline"
+          (click)="onPageChange(currentPage() + 1)"
+          [disabled]="currentPage() === totalPages()">
+          <i class="fas fa-chevron-right"></i>
+        </button>
+      </div>
+    </div>
+  }
+
+  <!-- Empty State -->
+  @if (!loading() && items().length === 0) {
+    <div class="empty-state">
+      <i class="fas fa-users empty-icon"></i>
+      <h3>Nenhum  encontrado</h3>
+      <p>Comece adicionando um novo  ao sistema.</p>
+      <button class="btn btn-primary" (click)="onCreate()">
+        <i class="fas fa-plus me-2"></i>
+        Adicionar
+      </button>
+    </div>
+  }
+
+  <!-- Dynamic Form Modal -->
+  @if (showModal()) {
+  <app-modal
+    [title]="getModalTitle()"
+    [fields]="userFields"
+    [initialData]="getInitialData()"
+    [loading]="modalLoading()"
+    [size]="'large'"
+    [submitButtonText]="selectedUser() ? 'Atualizar' : 'Criar'"
+    (submitForm)="onSaveUser($event)"
+    (canceled)="showModal.set(false)">
+  </app-modal>
+}
+</div>
+

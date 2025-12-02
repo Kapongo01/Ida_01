@@ -1,0 +1,135 @@
+<div class="modal-overlay">
+  <div class="modal-content" [class]="size" role="dialog" aria-labelledby="modal-title" aria-modal="true">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-title">{{ title }}</h2>
+      <button
+        type="button"
+        class="modal-close"
+        (click)="onCancel()"
+        (keydown)="onButtonKeydown($event)"
+        [disabled]="loading"
+        aria-label="Fechar modal">
+        &times;
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <form class="dynamic-form" [formGroup]="form" (ngSubmit)="onSubmit()" (keydown)="onFormKeydown($event)">
+        @for (field of fields; track field.key) {
+          <div class="form-group">
+            <label [for]="field.key" class="form-label">
+              {{ field.label }}
+              @if (field.required) {
+                <span class="required" aria-hidden="true">*</span>
+              }
+            </label>
+
+            @switch (field.type) {
+              @case ('select') {
+                <select title="se"
+                  [id]="field.key"
+                  [formControlName]="field.key"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid(field.key)"
+                  [attr.aria-describedby]="isFieldInvalid(field.key) ? field.key + '-error' : null">
+                  <option value="">Selecione...</option>
+                  @for (option of field.options; track option.value) {
+                    <option [value]="option.value">{{ option.label }}</option>
+                  }
+                </select>
+              }
+
+              @case ('textarea') {
+                <textarea placeholder="carregar"
+                  [id]="field.key"
+                  [formControlName]="field.key"
+                  [placeholder]="field.placeholder || ''"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid(field.key)"
+                  [attr.aria-describedby]="isFieldInvalid(field.key) ? field.key + '-error' : null"
+                  rows="4"></textarea>
+              }
+
+              @case ('file') {
+                <div class="file-upload-group">
+                  <input aria-label="btn"
+                    type="file"
+                    [id]="field.key"
+                    [accept]="field.accept || 'image/*'"
+                    (change)="onFileSelected($event, field.key)"
+                    class="form-control"
+                    [class.is-invalid]="isFieldInvalid(field.key)"
+                    [attr.aria-describedby]="isFieldInvalid(field.key) ? field.key + '-error' : null">
+
+                  <!-- Mensagem de ajuda -->
+                  <small class="file-help">
+                    Formatos: JPEG, PNG, JPG, GIF. Máx: 2MB
+                  </small>
+
+                  <!-- Preview da imagem -->
+                  @if (filePreviews[field.key]) {
+                    <div class="file-preview">
+                      <img [src]="filePreviews[field.key]" alt="Preview" class="preview-image">
+                      <button
+                        type="button"
+                        class="btn-remove-preview"
+                        (click)="removeFilePreview(field.key)"
+                        aria-label="Remover imagem">
+                        ×
+                      </button>
+                    </div>
+                  }
+                </div>
+              }
+
+              @default {
+                <input aria-label="btnn"
+                  [type]="field.type"
+                  [id]="field.key"
+                  [formControlName]="field.key"
+                  [placeholder]="field.placeholder || ''"
+                  class="form-control"
+                  [class.is-invalid]="isFieldInvalid(field.key)"
+                  [attr.aria-describedby]="isFieldInvalid(field.key) ? field.key + '-error' : null">
+              }
+            }
+
+            @if (isFieldInvalid(field.key)) {
+              <div
+                class="error-message"
+                [id]="field.key + '-error'"
+                role="alert">
+                {{ getFieldError(field.key) }}
+              </div>
+            }
+          </div>
+        }
+      </form>
+    </div>
+
+    <!-- Botões de ação -->
+    <div class="modal-footer">
+      <button
+        type="button"
+        class="btn btn-secondary"
+        (click)="onCancel()"
+        [disabled]="loading"
+        aria-label="Cancelar e fechar modal">
+        Cancelar
+      </button>
+      <button
+        type="submit"
+        class="btn btn-primary"
+        (click)="onSubmit()"
+        [disabled]="loading || !form.valid"
+        aria-label="Enviar formulário">
+        @if (loading) {
+          <span class="spinner" aria-hidden="true"></span>
+          Enviando...
+        } @else {
+          {{ submitButtonText || 'Enviar' }}
+        }
+      </button>
+    </div>
+  </div>
+</div>

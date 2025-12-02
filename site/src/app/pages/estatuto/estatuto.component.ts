@@ -1,0 +1,47 @@
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
+
+@Component({
+  selector: 'app-estatuto-organico',
+  standalone: true,
+  imports: [CommonModule, RouterModule],
+  templateUrl: './estatuto.component.html',
+  styleUrls: ['./estatuto.component.scss']
+})
+export class EstatutoComponent implements OnInit {
+
+  ngOnInit() {
+    this.setupScrollSpy();
+  }
+
+  setupScrollSpy() {
+    const sections = document.querySelectorAll('.statute-section');
+    const navLinks = document.querySelectorAll('.sidebar-link');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const id = entry.target.getAttribute('id');
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(section => {
+      observer.observe(section);
+    });
+  }
+
+  scrollToSection(sectionId: string) {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }
+}

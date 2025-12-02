@@ -1,0 +1,173 @@
+<header class="admin-header">
+  <div class="header-content">
+    <!-- Logo Section -->
+    <div class="logo-section">
+      <a [routerLink]="['/']" class="logo" aria-label="Página inicial">
+        <i class="fas fa-store" aria-hidden="true"></i>
+        <span class="logo-text">{{ appName }}
+          <small *ngIf="userRole" class="sr-only">{{ userRole }}</small>
+        </span>
+      </a>
+    </div>
+
+    <!-- User Info & Actions -->
+    <div class="user-actions" *ngIf="isAuthenticated">
+
+      <!-- Notifications -->
+      <div class="action-item notification-btn"
+           (click)="toggleNotifications($event)"
+           (keydown)="onNotificationKeydown($event)"
+           tabindex="0"
+           role="button"
+           aria-label="Notificações"
+           aria-haspopup="true"
+           [attr.aria-expanded]="showNotifications">
+        <i class="fas fa-bell" aria-hidden="true"></i>
+        <div class="notification-badge" *ngIf="unreadNotifications > 0"
+            [attr.aria-label]="unreadNotifications + ' notificações não lidas'">
+          {{ unreadNotifications }}
+        </div>
+
+        <!-- CORREÇÃO: Mudado para role="menu" e ajustado os itens -->
+        <div class="dropdown-menu notifications-dropdown" *ngIf="showNotifications"
+             role="menu" aria-label="Notificações">
+          <div class="dropdown-header">
+            <h4>Notificações</h4>
+            <span class="badge">{{ unreadNotifications }} não lidas</span>
+          </div>
+
+          <div class="dropdown-content">
+            <div *ngFor="let notification of notifications; let i = index"
+                 class="notification-item"
+                 [class.unread]="!notification.read"
+                 (click)="onNotificationClick(notification)"
+                 (keydown)="onDropdownItemKeydown($event, 'notification')"
+                 tabindex="0"
+                 role="menuitem"
+                 [attr.aria-posinset]="i + 1"
+                 [attr.aria-setsize]="notifications.length">
+              <div class="notification-icon">
+                <i [class]="notification.icon" aria-hidden="true"></i>
+              </div>
+              <div class="notification-content">
+                <p class="notification-text">{{ notification.message }}</p>
+                <small class="notification-time">{{ notification.time }}</small>
+              </div>
+            </div>
+          </div>
+
+          <div class="dropdown-footer">
+            <a [routerLink]="['/notifications']" class="view-all" tabindex="0" role="menuitem">Ver todas as notificações</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="action-item messages-btn"
+           (click)="toggleMessages($event)"
+           (keydown)="onMessagesKeydown($event)"
+           tabindex="0"
+           role="button"
+           aria-label="Mensagens"
+           aria-haspopup="true"
+           [attr.aria-expanded]="showMessages">
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+
+        <!-- CORREÇÃO: Mudado para role="menu" -->
+        <div class="dropdown-menu messages-dropdown" *ngIf="showMessages"
+             role="menu" aria-label="Mensagens">
+          <div class="dropdown-header">
+            <h4>Mensagens</h4>
+            <span class="badge">{{ unreadMessages }} não lidas</span>
+          </div>
+          <div class="dropdown-content">
+            <div *ngFor="let message of messages; let i = index"
+                 class="message-item"
+                 [class.unread]="!message.read"
+                 (click)="onMessageClick(message)"
+                 (keydown)="onDropdownItemKeydown($event, 'message')"
+                 tabindex="0"
+                 role="menuitem"
+                 [attr.aria-posinset]="i + 1"
+                 [attr.aria-setsize]="messages.length">
+              <div class="message-avatar">
+                <img
+                [src]="getAvatarUrl(message.sender.avatar)"
+                [alt]="'Avatar de ' + message.sender.name"
+                (error)="onImageError($event)"
+                aria-hidden="true">
+              </div>
+              <div class="message-content">
+                <h6 class="message-sender">{{ message.sender.name }}</h6>
+                <p class="message-preview">{{ message.preview }}</p>
+                <small class="message-time">{{ message.time }}</small>
+              </div>
+            </div>
+          </div>
+          <div class="dropdown-footer">
+            <a [routerLink]="['/messages']" class="view-all" tabindex="0" role="menuitem">Ver todas as mensagens</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- User Profile -->
+      <div class="action-item user-profile"
+           (click)="toggleUserMenu($event)"
+           (keydown)="onUserMenuKeydown($event)"
+           tabindex="0"
+           role="button"
+           aria-label="Menu do usuário"
+           aria-haspopup="true"
+           [attr.aria-expanded]="showUserMenu">
+        <div class="user-avatar">
+          <img src="" alt="Avatar do usuário">
+        </div>
+        <div class="user-info">
+          <span class="user-name">{{ currentUser?.name }}</span>
+          <small class="user-role">{{ currentUser?.role }}</small>
+        </div>
+        <i class="fas fa-chevron-down" aria-hidden="true"></i>
+
+        <!-- CORREÇÃO: Mudado para role="menu" -->
+        <div class="dropdown-menu user-dropdown" *ngIf="showUserMenu"
+             role="menu" aria-label="Menu do usuário">
+          <div class="dropdown-header user-dropdown-header">
+            <div class="user-avatar-large">
+              <img src="" alt="avatar do usuário">
+            </div>
+            <div class="user-info-large">
+              <h5>{{ currentUser?.name }}</h5>
+              <p>{{ currentUser?.email }}</p>
+              <small class="user-role">{{ currentUser?.role }}</small>
+            </div>
+          </div>
+          <div class="dropdown-content">
+            <a [routerLink]="['/profile']" class="dropdown-item" tabindex="0" role="menuitem">
+              <i class="fas fa-user" aria-hidden="true"></i> Meu Perfil
+            </a>
+            <a [routerLink]="['/settings']" class="dropdown-item" tabindex="0" role="menuitem">
+              <i class="fas fa-cog" aria-hidden="true"></i> Configurações
+            </a>
+            <a [routerLink]="['/help']" class="dropdown-item" tabindex="0" role="menuitem">
+              <i class="fas fa-question-circle" aria-hidden="true"></i> Ajuda & Suporte
+            </a>
+            <div class="dropdown-divider"></div>
+            <a (click)="logout()"
+               (keydown)="onDropdownItemKeydown($event, 'logout')"
+               class="dropdown-item logout-btn"
+               tabindex="0"
+               role="menuitem">
+              <i class="fas fa-sign-out-alt" aria-hidden="true"></i> Sair
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Button (when not authenticated) -->
+    <div class="auth-actions" *ngIf="!isAuthenticated">
+      <a [routerLink]="['/auth/login']" class="btn btn-primary" tabindex="0">Entrar</a>
+      <a [routerLink]="['/auth/register']" class="btn btn-outline" tabindex="0">Registrar</a>
+    </div>
+  </div>
+</header>

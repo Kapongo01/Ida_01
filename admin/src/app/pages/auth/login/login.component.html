@@ -1,0 +1,40 @@
+<div class="login-wrapper">
+  <form [formGroup]="form" (ngSubmit)="submit()" class="login-form">
+    <h2>Bem-vindo 👋</h2>
+    <p class="subtitle">Acesse sua conta</p>
+
+    <label>
+      <span>Email</span>
+      <input
+        formControlName="email"
+        type="email"
+        placeholder="email@exemplo.com"
+        [class.invalid]="form.controls['email'].invalid && form.controls['email'].touched"
+      />
+    </label>
+    @if (form.controls['email'].invalid && form.controls['email'].touched) {
+      <div class="error">Email inválido</div>
+    }
+
+    <label>
+      <span>Senha</span>
+      <input
+        formControlName="password"
+        type="password"
+        placeholder="Digite sua senha"
+        [class.invalid]="form.controls['password'].invalid && form.controls['password'].touched"
+      />
+    </label>
+    @if (form.controls['password'].invalid && form.controls['password'].touched) {
+      <div class="error">Senha inválida (mínimo 6)</div>
+    }
+
+    <button type="submit" [disabled]="form.invalid || loading" class="btn-login">
+      @if (!loading) {
+        <span>Entrar</span>
+      } @else {
+        <span class="spinner"></span> A processar...
+      }
+    </button>
+  </form>
+</div>

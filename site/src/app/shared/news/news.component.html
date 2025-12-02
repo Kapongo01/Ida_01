@@ -1,0 +1,180 @@
+<section class="news-section" id="noticias">
+  <div class="container">
+
+    <!-- Header Section -->
+    <div class="news-header">
+      <div class="header-badge">
+        <span class="badge-icon">📰</span>
+        <span class="badge-text">Actualidades</span>
+      </div>
+
+      <h2 class="section-title">
+        Últimas Notícias
+      </h2>
+
+      <p class="section-description">
+        {{ newsData.subtitle }}
+      </p>
+    </div>
+
+    <!-- Categories Filter -->
+    <div class="news-categories">
+      <div class="categories-container">
+        <button
+          *ngFor="let category of newsData.categories"
+          class="category-btn"
+          [class.category-active]="activeCategory === category"
+          (click)="setActiveCategory(category)">
+          {{ category }}
+        </button>
+      </div>
+    </div>
+
+    <!-- Featured News -->
+    <div class="featured-news" *ngIf="featuredNews.length > 0">
+      <div class="featured-grid">
+        <div
+          *ngFor="let news of featuredNews"
+          class="featured-card"
+          [class.featured-expanded]="selectedNews?.id === news.id"
+          (click)="selectNews(news)">
+
+          <div class="featured-image">
+            <img [src]="news.image" [alt]="news.title" class="news-img">
+            <div class="featured-overlay"></div>
+            <div class="featured-badge">
+              <span class="badge-icon">⭐</span>
+              Destaque
+            </div>
+          </div>
+
+          <div class="featured-content">
+            <div class="news-meta">
+              <span
+                class="news-category"
+                [class]="'category-' + getCategoryColor(news.category)">
+                {{ getCategoryText(news.category) }}
+              </span>
+              <span class="news-date">{{ formatDate(news.date) }}</span>
+            </div>
+
+            <h3 class="news-title">{{ news.title }}</h3>
+            <p class="news-excerpt">{{ news.excerpt }}</p>
+
+            <div class="news-footer">
+              <span class="news-author">Por {{ news.author }}</span>
+              <span class="news-read-time">{{ news.readTime }} de leitura</span>
+            </div>
+
+            <!-- Expanded Content -->
+            <div
+              class="news-content"
+              [class.show-content]="selectedNews?.id === news.id">
+              <p class="news-full-content">{{ news.content }}</p>
+
+              <div class="news-tags">
+                <span
+                  *ngFor="let tag of news.tags"
+                  class="news-tag">
+                  #{{ tag }}
+                </span>
+              </div>
+
+              <div class="news-actions">
+                <button class="share-btn">
+                  <span class="btn-icon">📤</span>
+                  Partilhar
+                </button>
+                <button class="read-btn">
+                  <span class="btn-icon">📖</span>
+                  Ler Mais
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Regular News Grid -->
+    <div class="news-grid">
+      <div
+        *ngFor="let news of filteredNews"
+        class="news-card"
+        [class.news-expanded]="selectedNews?.id === news.id"
+        (click)="selectNews(news)">
+
+        <div class="news-image">
+          <img [src]="news.image" [alt]="news.title" class="news-img">
+          <div class="news-overlay"></div>
+          <div
+            class="news-category-badge"
+            [class]="'category-' + getCategoryColor(news.category)">
+            {{ getCategoryText(news.category) }}
+          </div>
+        </div>
+
+        <div class="news-card-content">
+          <div class="news-meta">
+            <span class="news-date">{{ formatDate(news.date) }}</span>
+            <span class="news-read-time">{{ news.readTime }}</span>
+          </div>
+
+          <h3 class="news-title">{{ news.title }}</h3>
+          <p class="news-excerpt">{{ news.excerpt }}</p>
+
+          <div class="news-footer">
+            <span class="news-author">{{ news.author }}</span>
+          </div>
+
+          <!-- Expanded Content -->
+          <div
+            class="news-content"
+            [class.show-content]="selectedNews?.id === news.id">
+            <p class="news-full-content">{{ news.content }}</p>
+
+            <div class="news-tags">
+              <span
+                *ngFor="let tag of news.tags"
+                class="news-tag">
+                #{{ tag }}
+              </span>
+            </div>
+
+            <div class="news-actions">
+              <button class="share-btn">
+                <span class="btn-icon">📤</span>
+                Partilhar
+              </button>
+              <button class="read-btn">
+                <span class="btn-icon">📖</span>
+                Ler Mais
+              </button>
+            </div>
+          </div>
+
+          <!-- Read More Indicator -->
+          <div class="read-more">
+            <span class="read-more-text">
+              {{ selectedNews?.id === news.id ? 'Ver menos' : 'Ler mais' }}
+            </span>
+            <span
+              class="read-more-arrow"
+              [class.arrow-up]="selectedNews?.id === news.id">
+              ↓
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Load More Button -->
+    <div class="news-actions" *ngIf="!showAllNews && filteredNews.length >= 4">
+      <button class="load-more-btn" (click)="toggleShowAll()">
+        <span class="btn-icon">📰</span>
+        Carregar Mais Notícias
+      </button>
+    </div>
+
+  </div>
+</section>

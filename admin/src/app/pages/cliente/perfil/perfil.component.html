@@ -1,0 +1,269 @@
+<div class="profile-container">
+  <!-- Header -->
+  <div class="profile-header">
+    <h1>Meu Perfil</h1>
+    <p>Gerencie suas informações pessoais e preferências</p>
+  </div>
+
+  <div class="profile-content">
+    <!-- Sidebar -->
+    <div class="profile-sidebar">
+      <div class="user-card">
+        <div class="user-avatar">
+          <img alt="img"
+            [src]="profileData().avatar || '/assets/avatars/default.jpg'"
+            [alt]="profileData().nome || 'Avatar do usuário'">
+          <div class="avatar-upload">
+            <input
+              type="file"
+              id="avatarUpload"
+              accept="image/*"
+              (change)="onAvatarUpload($event)">
+            <label for="avatarUpload" aria-label="Alterar foto de perfil">
+              <i class="fas fa-camera"></i>
+            </label>
+          </div>
+        </div>
+        <div class="user-info">
+          <h3>{{ profileData().nome || currentUser()?.name }}</h3>
+          <p>{{ profileData().email || currentUser()?.email }}</p>
+          <span class="user-badge" [class]="'badge-' + (currentUser()?.role || 'user')">
+            {{ currentUser()?.role === 'admin' ? 'Administrador' : 'Cliente' }}
+          </span>
+        </div>
+      </div>
+
+      <nav class="profile-nav" aria-label="Navegação do perfil">
+        <button
+          class="nav-item"
+          [class.active]="activeTab() === 'profile'"
+          (click)="setActiveTab('profile')"
+          type="button">
+          <i class="fas fa-user me-2"></i> Informações Pessoais
+        </button>
+        <button
+          class="nav-item"
+          [class.active]="activeTab() === 'password'"
+          (click)="setActiveTab('password')"
+          type="button">
+          <i class="fas fa-lock me-2"></i> Alterar Senha
+        </button>
+        <button
+          class="nav-item"
+          [class.active]="activeTab() === 'security'"
+          (click)="setActiveTab('security')"
+          type="button">
+          <i class="fas fa-shield-alt me-2"></i> Segurança
+        </button>
+        <button
+          class="nav-item"
+          [class.active]="activeTab() === 'preferences'"
+          (click)="setActiveTab('preferences')"
+          type="button">
+          <i class="fas fa-cog me-2"></i> Preferências
+        </button>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="profile-main">
+      <!-- Tab: Informações Pessoais -->
+      <ng-container *ngIf="activeTab() === 'profile'">
+        <div class="tab-content">
+          <div class="tab-header">
+            <h2>Informações Pessoais</h2>
+            <p>Atualize seus dados pessoais</p>
+          </div>
+
+          <form class="profile-form" (ngSubmit)="updateProfile()">
+            <div class="form-grid">
+              <ng-container *ngFor="let field of getFieldsForTab(activeTab())">
+                <div class="form-group" [class.full-width]="field.type === 'textarea'">
+                  <label [for]="field.key" class="form-label">
+                    {{ field.label }}
+                    <span *ngIf="field.required" class="required">*</span>
+                  </label>
+
+                  <ng-container [ngSwitch]="field.type">
+                    <!-- Select -->
+                    <select aria-label="as" *ngSwitchCase="'select'"
+                      [id]="field.key"
+                      class="form-control"
+                      [name]="field.key"
+                      [required]="field.required"
+                      (change)="setProfileValue(field.key, $any($event.target).value)">
+                      <option value="">Selecione...</option>
+                      <option *ngFor="let option of field.options"
+                              [value]="option.value"
+                              [selected]="getProfileValue(field.key) === option.value">
+                        {{ option.label }}
+                      </option>
+                    </select>
+
+                    <!-- Textarea -->
+                    <textarea title="text" *ngSwitchCase="'textarea'"
+                      [id]="field.key"
+                      class="form-control"
+                      [name]="field.key"
+                      [required]="field.required"
+                      rows="4"
+                      [value]="getProfileValue(field.key)"
+                      (input)="setProfileValue(field.key, $any($event.target).value)"
+                      [attr.aria-label]="field.label">
+                    </textarea>
+
+                    <!-- Input text/email/password/date -->
+                    <input aria-label="as" *ngSwitchDefault
+                      [type]="field.type"
+                      [id]="field.key"
+                      class="form-control"
+                      [name]="field.key"
+                      [required]="field.required"
+                      [placeholder]="field.placeholder || ''"
+                      [value]="getProfileValue(field.key)"
+                      (input)="setProfileValue(field.key, $any($event.target).value)"
+                      [attr.aria-label]="field.label">
+                  </ng-container>
+                </div>
+              </ng-container>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="loading()">
+                <ng-container *ngIf="loading(); else saveText">
+                  <i class="fas fa-spinner fa-spin me-2"></i> Salvando...
+                </ng-container>
+                <ng-template #saveText>
+                  <i class="fas fa-save me-2"></i> Salvar Alterações
+                </ng-template>
+              </button>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+
+      <!-- Tab: Alterar Senha -->
+      <ng-container *ngIf="activeTab() === 'password'">
+        <div class="tab-content">
+          <div class="tab-header">
+            <h2>Alterar Senha</h2>
+            <p>Atualize sua senha de acesso</p>
+          </div>
+
+          <form class="password-form" (ngSubmit)="changePassword()">
+            <div class="form-group">
+              <label for="currentPassword" class="form-label">Senha Atual</label>
+              <input
+                type="password"
+                id="currentPassword"
+                class="form-control"
+                [(ngModel)]="passwordData().currentPassword"
+                name="currentPassword"
+                required
+                placeholder="Digite sua senha atual"
+                aria-label="Senha atual">
+            </div>
+
+            <div class="form-group">
+              <label for="newPassword" class="form-label">Nova Senha</label>
+              <input
+                type="password"
+                id="newPassword"
+                class="form-control"
+                [(ngModel)]="passwordData().newPassword"
+                name="newPassword"
+                required
+                placeholder="Digite a nova senha"
+                minlength="6"
+                aria-label="Nova senha">
+              <small class="form-help">Mínimo de 6 caracteres</small>
+            </div>
+
+            <div class="form-group">
+              <label for="confirmPassword" class="form-label">Confirmar Nova Senha</label>
+              <input
+                type="password"
+                id="confirmPassword"
+                class="form-control"
+                [(ngModel)]="passwordData().confirmPassword"
+                name="confirmPassword"
+                required
+                placeholder="Confirme a nova senha"
+                aria-label="Confirmar nova senha">
+            </div>
+
+            <div class="password-strength">
+              <div class="strength-bar">
+                <div class="strength-fill" [class]="getPasswordStrength()"></div>
+              </div>
+              <span class="strength-text">{{ getPasswordStrengthText() }}</span>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-outline"
+                (click)="passwordData.set({currentPassword: '', newPassword: '', confirmPassword: ''})">
+                Limpar
+              </button>
+              <button type="submit" class="btn btn-primary" [disabled]="loading()">
+                <ng-container *ngIf="loading(); else changeText">
+                  <i class="fas fa-spinner fa-spin me-2"></i> Alterando...
+                </ng-container>
+                <ng-template #changeText>
+                  <i class="fas fa-key me-2"></i> Alterar Senha
+                </ng-template>
+              </button>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+
+      <!-- Tab: Preferências -->
+      <ng-container *ngIf="activeTab() === 'preferences'">
+        <div class="tab-content">
+          <div class="tab-header">
+            <h2>Preferências</h2>
+            <p>Configure suas preferências de uso</p>
+          </div>
+
+          <form class="preferences-form" (ngSubmit)="savePreferences()">
+            <div class="form-grid">
+              <ng-container *ngFor="let field of getFieldsForTab(activeTab())">
+                <div class="form-group">
+                  <label [for]="field.key" class="form-label">
+                    {{ field.label }}
+                    <span *ngIf="field.required" class="required">*</span>
+                  </label>
+
+                  <select aria-label="select"
+                    [id]="field.key"
+                    class="form-control"
+                    [name]="field.key"
+                    [required]="field.required"
+                    (change)="setProfileValue(field.key, $any($event.target).value)">
+                    <option value="">Selecione...</option>
+                    <option *ngFor="let option of field.options"
+                            [value]="option.value"
+                            [selected]="getProfileValue(field.key) === option.value">
+                      {{ option.label }}
+                    </option>
+                  </select>
+                </div>
+              </ng-container>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary" [disabled]="loading()">
+                <ng-container *ngIf="loading(); else savePrefText">
+                  <i class="fas fa-spinner fa-spin me-2"></i> Salvando...
+                </ng-container>
+                <ng-template #savePrefText>
+                  <i class="fas fa-save me-2"></i> Salvar Preferências
+                </ng-template>
+              </button>
+            </div>
+          </form>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

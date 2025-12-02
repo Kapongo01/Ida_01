@@ -1,0 +1,61 @@
+<!-- Hero Section IDA -->
+<section class="hero-ida">
+  <!-- Background com imagem -->
+  <div class="hero-background">
+    <div class="hero-overlay"></div>
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+
+      <!-- Badge Institucional -->
+      <div class="hero-badge">
+        <span class="badge-icon">🌱</span>
+        <span class="badge-text">Governo do Estado</span>
+      </div>
+
+      <!-- Título Principal -->
+      <h1 class="hero-title">
+        {{ heroData.title }}
+      </h1>
+
+      <!-- Subtítulo -->
+      <h2 class="hero-subtitle">
+        {{ heroData.subtitle }}
+      </h2>
+
+      <!-- Descrição -->
+      <p class="hero-description">
+        {{ heroData.description }}
+      </p>
+
+      <!-- Ações -->
+      <div class="hero-actions">
+        <a
+          [routerLink]="heroData.primaryButton.link"
+          class="btn-hero-primary">
+          <span class="btn-icon">📋</span>
+          {{ heroData.primaryButton.text }}
+        </a>
+
+        <a
+          [routerLink]="heroData.secondaryButton.link"
+          class="btn-hero-secondary">
+          <span class="btn-icon">💬</span>
+          {{ heroData.secondaryButton.text }}
+        </a>
+      </div>
+
+      <!-- Estatísticas -->
+      <div class="hero-stats">
+        <div
+          *ngFor="let stat of heroData.stats"
+          class="stat-item">
+          <div class="stat-number">{{ stat.number }}</div>
+          <div class="stat-label">{{ stat.label }}</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>

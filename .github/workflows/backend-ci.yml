@@ -1,0 +1,88 @@
+name: 🐘 Backend CI (Laravel)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'backend/**'
+
+jobs:
+  backend-ci:
+    name: 🚀 Laravel CI Full Pipeline
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Checkout Code
+        uses: actions/checkout@v4
+
+      - name: 🧠 Setup PHP 8.2
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: 8.2
+          extensions: mbstring, pdo, pdo_sqlite, bcmath, zip
+          tools: composer:v2
+          coverage: none
+
+      - name: ⚡ Cache Composer packages
+        uses: actions/cache@v3
+        with:
+          path: backend/vendor
+          key: ${{ runner.os }}-composer-${{ hashFiles('backend/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: 📂 Prepare Laravel folders & permissions
+        run: |
+          cd backend
+          mkdir -p bootstrap/cache
+          mkdir -p storage/framework/{sessions,views,cache}
+          chmod -R 777 bootstrap/cache storage
+
+      - name: 📦 Install Composer Dependencies
+        run: |
+          cd backend
+          composer install --no-interaction --prefer-dist --optimize-autoloader
+
+      - name: 🔄 Dump Autoload (PSR-4 safe)
+        run: |
+          cd backend
+          composer dump-autoload -o
+
+      - name: 🧹 Clear Cache
+        run: |
+          cd backend
+          php artisan optimize:clear || true
+
+      - name: 🎨 Run Laravel Pint (Code Style)
+        run: |
+          cd backend
+          composer require laravel/pint --dev --ignore-platform-reqs
+          ./vendor/bin/pint --test
+
+      - name: ⚙️ Setup SQLite for Tests
+        run: |
+          cd backend
+          cp .env.example .env
+          sed -i 's/DB_CONNECTION=.*/DB_CONNECTION=sqlite/' .env
+          sed -i 's/DB_DATABASE=.*/DB_DATABASE=\/tmp\/database.sqlite/' .env
+          touch /tmp/database.sqlite
+          php artisan key:generate
+
+      - name: 🧪 Run Migrations for Tests
+        run: |
+          cd backend
+          php artisan migrate --force
+
+      - name: ✅ Run Laravel Tests (PHPUnit)
+        run: |
+          cd backend
+          php artisan test
+
+      - name: ✅ CI Completed
+        run: echo "🚀 Backend CI finalizado com sucesso!"
