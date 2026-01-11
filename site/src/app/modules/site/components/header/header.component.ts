@@ -3,12 +3,11 @@ import { Component, HostListener } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 @Component({
-
   selector: 'app-header',
-    standalone: true,
-    imports: [CommonModule,RouterLink],
-    templateUrl: './header.component.html',
-    styleUrls: ['./header.component.scss']
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './header.component.html',
+  styleUrls: ['./header.component.scss']
 })
 export class HeaderComponent {
   mobileMenuOpen = false;
@@ -28,10 +27,12 @@ export class HeaderComponent {
   }
 
   closeMegaMenu(menuId: string) {
-    const megaMenu = document.getElementById(`${menuId}-mega`);
-    if (megaMenu) {
-      megaMenu.classList.remove('active');
-    }
+    setTimeout(() => {
+      const megaMenu = document.getElementById(`${menuId}-mega`);
+      if (megaMenu) {
+        megaMenu.classList.remove('active');
+      }
+    }, 100);
   }
 
   closeAllMegaMenus() {
@@ -42,10 +43,16 @@ export class HeaderComponent {
   // Controlar Mobile Menu
   toggleMobileMenu() {
     this.mobileMenuOpen = !this.mobileMenuOpen;
+    if (this.mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
   }
 
   closeMobileMenu() {
     this.mobileMenuOpen = false;
+    document.body.style.overflow = '';
     // Fechar todos os submenus mobile
     Object.keys(this.mobileSubmenus).forEach(key => {
       this.mobileSubmenus[key] = false;
@@ -79,5 +86,11 @@ export class HeaderComponent {
   onEscapePress() {
     this.closeAllMegaMenus();
     this.closeMobileMenu();
+  }
+
+  // Fechar menus ao rolar a página
+  @HostListener('window:scroll')
+  onWindowScroll() {
+    this.closeAllMegaMenus();
   }
 }

@@ -1,28 +1,25 @@
 <!-- Header Component para IDA - Versão com Mega Menu -->
 <header class="header-container">
 
-  <!-- Top Bar Moderna para IDA -->
+  <!-- Top Bar Melhorada -->
   <div class="top-bar">
     <div class="top-bar-content">
       <!-- Contatos à esquerda -->
       <div class="contact-info">
         <a href="mailto:info@ida.gov.ao" class="contact-link">
-          <i class="icon icon-email"></i>
           <span class="contact-text">info&#64;ida.gov.ao</span>
         </a>
 
-        <span class="separator">|</span>
+        <span class="separator">•</span>
 
         <a href="tel:+244222333000" class="contact-link">
-          <i class="icon icon-phone"></i>
           <span class="contact-text">+244 222 333 000</span>
         </a>
 
-        <span class="separator">|</span>
+        <span class="separator">•</span>
 
         <!-- Localização IDA -->
         <div class="location-info">
-          <i class="icon icon-location"></i>
           <span class="contact-text">Ministério da Agricultura, Luanda</span>
         </div>
       </div>
@@ -30,15 +27,15 @@
       <!-- Links úteis à direita -->
       <div class="utility-links">
         <a href="/politica-privacidade" class="utility-link">
-          <i class="icon icon-shield"></i> Privacidade
+          Privacidade
         </a>
-        <span class="separator">|</span>
+        <span class="separator">•</span>
         <a href="/sugestoes" class="utility-link">
-          <i class="icon icon-idea"></i> Sugestões
+          Sugestões
         </a>
-        <span class="separator">|</span>
+        <span class="separator">•</span>
         <a routerLink="/sitemap" class="utility-link">
-          <i class="icon icon-sitemap"></i> Sitemap
+          Sitemap
         </a>
       </div>
     </div>
@@ -50,25 +47,25 @@
       <!-- Logo -->
       <div class="logo-section">
         <div class="logo-group">
-  <a routerLink="/" class="logo-link">
-    <div class="logo-wrapper">
-      <img src="assets/img/logo/min.jpg"
-           alt="República de Angola"
-           class="logo-img">
-    </div>
-  </a>
+          <a routerLink="/" class="logo-link">
+            <div class="logo-wrapper">
+              
+              <img src="assets/img/logo/min.jpg"
+                   alt="República de Angola"
+                   class="logo-img">
+            </div>
+          </a>
 
-  <div class="logo-divider"></div>
+          <div class="logo-divider"></div>
 
-  <a routerLink="/" class="logo-link">
-    <div class="logo-wrapper">
-      <img src="assets/img/logo/ida.png"
-           alt="IDA - Instituto de Desenvolvimento Agrário"
-           class="logo-img">
-    </div>
-  </a>
-</div>
-
+          <a routerLink="/" class="logo-link">
+            <div class="logo-wrapper">
+              <img src="assets/img/logo/ida.png"
+                   alt="IDA - Instituto de Desenvolvimento Agrário"
+                   class="logo-img">
+            </div>
+          </a>
+        </div>
       </div>
 
       <!-- Navigation (Desktop) -->
@@ -76,16 +73,14 @@
 
         <!-- Início -->
         <a routerLink="/" class="nav-item">
-          <i class="icon icon-home"></i>
-          <span>Início</span>
+          <span class="nav-text">Início</span>
         </a>
 
         <!-- Sobre o IDA com Mega Menu -->
         <div class="nav-mega" (mouseenter)="openMegaMenu('sobre')" (mouseleave)="closeMegaMenu('sobre')">
           <a class="nav-item mega-trigger">
-            <i class="icon icon-about"></i>
-            <span>Sobre o IDA</span>
-            <i class="icon icon-chevron dropdown-arrow"></i>
+            <span class="nav-text">Sobre o IDA</span>
+            <span class="dropdown-arrow">▼</span>
           </a>
 
           <!-- Mega Menu Elegante -->
@@ -95,21 +90,18 @@
                 <h3 class="mega-title">Institucional</h3>
                 <div class="mega-links">
                   <a routerLink="/estatuto" class="mega-link">
-                    <i class="icon icon-document"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Estatuto Orgânico</span>
                       <span class="mega-link-desc">Conheça a estrutura legal do IDA</span>
                     </div>
                   </a>
                   <a routerLink="/organigrama" class="mega-link">
-                    <i class="icon icon-organization"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Organigrama</span>
                       <span class="mega-link-desc">Estrutura organizacional completa</span>
                     </div>
                   </a>
                   <a routerLink="/sobre-ministerio" class="mega-link">
-                    <i class="icon icon-ministry"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Sobre o Ministério</span>
                       <span class="mega-link-desc">Contexto ministerial do IDA</span>
@@ -122,21 +114,18 @@
                 <h3 class="mega-title">Liderança</h3>
                 <div class="mega-links">
                   <a routerLink="/titular" class="mega-link">
-                    <i class="icon icon-profile"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Perfil do Titular</span>
                       <span class="mega-link-desc">Conheça a liderança do instituto</span>
                     </div>
                   </a>
                   <a routerLink="/directivo" class="mega-link">
-                    <i class="icon icon-leaders"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Corpo Directivo</span>
                       <span class="mega-link-desc">Equipe de direção do IDA</span>
                     </div>
                   </a>
                   <a routerLink="/historico" class="mega-link">
-                    <i class="icon icon-history"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Histórico</span>
                       <span class="mega-link-desc">Trajetória do instituto</span>
@@ -160,9 +149,8 @@
         <!-- Programas com Mega Menu -->
         <div class="nav-mega" (mouseenter)="openMegaMenu('programas')" (mouseleave)="closeMegaMenu('programas')">
           <a class="nav-item mega-trigger">
-            <i class="icon icon-programs"></i>
-            <span>Programas</span>
-            <i class="icon icon-chevron dropdown-arrow"></i>
+            <span class="nav-text">Programas</span>
+            <span class="dropdown-arrow">▼</span>
           </a>
 
           <div class="mega-menu" id="programas-mega">
@@ -171,21 +159,18 @@
                 <h3 class="mega-title">Programas Agrícolas</h3>
                 <div class="mega-links">
                   <a routerLink="/programas" class="mega-link">
-                    <i class="icon icon-seeds"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Programa de Sementes</span>
                       <span class="mega-link-desc">Distribuição de sementes certificadas</span>
                     </div>
                   </a>
                   <a routerLink="/programas" class="mega-link">
-                    <i class="icon icon-irrigation"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Programa de Irrigação</span>
                       <span class="mega-link-desc">Sistemas de irrigação modernos</span>
                     </div>
                   </a>
                   <a routerLink="/programas" class="mega-link">
-                    <i class="icon icon-machinery"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Programa de Maquinaria</span>
                       <span class="mega-link-desc">Equipamentos agrícolas</span>
@@ -198,21 +183,18 @@
                 <h3 class="mega-title">Desenvolvimento</h3>
                 <div class="mega-links">
                   <a routerLink="/desenvolvimento-rural" class="mega-link">
-                    <i class="icon icon-rural"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Desenvolvimento Rural</span>
                       <span class="mega-link-desc">Infraestruturas comunitárias</span>
                     </div>
                   </a>
                   <a routerLink="/investimento-agrario" class="mega-link">
-                    <i class="icon icon-investment"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Investimento Agrário</span>
                       <span class="mega-link-desc">Financiamento e crédito</span>
                     </div>
                   </a>
                   <a routerLink="/capacitacao-tecnica" class="mega-link">
-                    <i class="icon icon-training"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Capacitação Técnica</span>
                       <span class="mega-link-desc">Formação de agricultores</span>
@@ -225,7 +207,7 @@
                 <div class="feature-card highlight">
                   <div class="feature-icon">🚜</div>
                   <h4>Programa Agro-Jovem</h4>
-                  <p>Incentivo à participação dos jovens no sector agrário com formação e financiamento</p>
+                  <p>Incentivo à participação dos jovens no sector agrário</p>
                   <a routerLink="/agro-jovem" class="feature-link">Participar →</a>
                 </div>
               </div>
@@ -235,22 +217,19 @@
 
         <!-- Projectos -->
         <a routerLink="/projectos" class="nav-item">
-          <i class="icon icon-projects"></i>
-          <span>Projectos</span>
+          <span class="nav-text">Projectos</span>
         </a>
 
         <!-- Parceiros -->
         <a routerLink="/parceiros" class="nav-item">
-          <i class="icon icon-partners"></i>
-          <span>Parceiros</span>
+          <span class="nav-text">Parceiros</span>
         </a>
 
         <!-- Mídias com Mega Menu -->
         <div class="nav-mega" (mouseenter)="openMegaMenu('midias')" (mouseleave)="closeMegaMenu('midias')">
           <a class="nav-item mega-trigger">
-            <i class="icon icon-media"></i>
-            <span>Mídias</span>
-            <i class="icon icon-chevron dropdown-arrow"></i>
+            <span class="nav-text">Mídias</span>
+            <span class="dropdown-arrow">▼</span>
           </a>
 
           <div class="mega-menu" id="midias-mega">
@@ -259,21 +238,18 @@
                 <h3 class="mega-title">Conteúdo Digital</h3>
                 <div class="mega-links">
                   <a routerLink="/noticias" class="mega-link">
-                    <i class="icon icon-news"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Notícias</span>
                       <span class="mega-link-desc">Últimas actualizações</span>
                     </div>
                   </a>
                   <a routerLink="/publicacoes" class="mega-link">
-                    <i class="icon icon-publications"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Publicações</span>
                       <span class="mega-link-desc">Relatórios e estudos</span>
                     </div>
                   </a>
                   <a routerLink="/galeria-fotos" class="mega-link">
-                    <i class="icon icon-gallery"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Galerias</span>
                       <span class="mega-link-desc">Fotos</span>
@@ -286,21 +262,18 @@
                 <h3 class="mega-title">Multimédia</h3>
                 <div class="mega-links">
                   <a routerLink="/galeria-videos" class="mega-link">
-                    <i class="icon icon-videos"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Vídeos</span>
                       <span class="mega-link-desc">Tutoriais e reportagens</span>
                     </div>
                   </a>
                   <a routerLink="/podcasts" class="mega-link">
-                    <i class="icon icon-podcast"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Podcasts</span>
                       <span class="mega-link-desc">Conversas sobre agricultura</span>
                     </div>
                   </a>
                   <a routerLink="/boletins" class="mega-link">
-                    <i class="icon icon-newsletter"></i>
                     <div class="mega-link-content">
                       <span class="mega-link-title">Boletins</span>
                       <span class="mega-link-desc">Informações regulares</span>
@@ -326,12 +299,10 @@
       <!-- Botões Desktop -->
       <div class="nav-buttons">
         <a routerLink="/eventos-agro" class="nav-btn secondary">
-          <i class="icon icon-events"></i>
           Eventos Agro
         </a>
 
         <a routerLink="/login" class="nav-btn primary">
-          <i class="icon icon-lock"></i>
           Área Restrita
         </a>
       </div>
@@ -339,7 +310,7 @@
       <!-- Mobile Menu Toggle -->
       <div class="mobile-toggle">
         <button class="menu-toggle" (click)="toggleMobileMenu()">
-          <i class="icon icon-menu"></i>
+          <span class="menu-icon">☰</span>
         </button>
       </div>
     </div>
@@ -351,33 +322,27 @@
       <nav class="mobile-nav-items">
         <!-- Mobile Menu Items -->
         <a routerLink="/" class="mobile-nav-item" (click)="closeMobileMenu()">
-          <i class="icon icon-home"></i>
           Início
         </a>
 
         <!-- Sobre IDA com Submenu Mobile -->
         <div class="mobile-dropdown">
           <button class="mobile-nav-item dropdown-toggle" (click)="toggleMobileSubmenu('sobre-mobile')">
-            <i class="icon icon-about"></i>
             Sobre o IDA
-            <i class="icon icon-chevron dropdown-arrow-mobile" [class.rotated]="mobileSubmenus['sobre-mobile']"></i>
+            <span class="dropdown-arrow-mobile" [class.rotated]="mobileSubmenus['sobre-mobile']">▼</span>
           </button>
 
           <div class="mobile-dropdown-content" [class.active]="mobileSubmenus['sobre-mobile']">
             <a routerLink="/estatuto-organico" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-document"></i>
               Estatuto Orgânico
             </a>
             <a routerLink="/organigrama" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-organization"></i>
               Organigrama
             </a>
             <a routerLink="/sobre-ministerio" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-ministry"></i>
               Sobre o Ministério
             </a>
             <a routerLink="/perfil-titular" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-profile"></i>
               Perfil do Titular
             </a>
           </div>
@@ -386,22 +351,18 @@
         <!-- Programas com Submenu Mobile -->
         <div class="mobile-dropdown">
           <button class="mobile-nav-item dropdown-toggle" (click)="toggleMobileSubmenu('programas-mobile')">
-            <i class="icon icon-programs"></i>
             Programas
-            <i class="icon icon-chevron dropdown-arrow-mobile" [class.rotated]="mobileSubmenus['programas-mobile']"></i>
+            <span class="dropdown-arrow-mobile" [class.rotated]="mobileSubmenus['programas-mobile']">▼</span>
           </button>
 
           <div class="mobile-dropdown-content" [class.active]="mobileSubmenus['programas-mobile']">
             <a routerLink="/programas-agricolas" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-agriculture"></i>
               Programas Agrícolas
             </a>
             <a routerLink="/desenvolvimento-rural" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-rural"></i>
               Desenvolvimento Rural
             </a>
             <a routerLink="/investimento-agrario" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-investment"></i>
               Investimento Agrário
             </a>
           </div>
@@ -409,41 +370,34 @@
 
         <!-- Outros links mobile -->
         <a routerLink="/projectos" class="mobile-nav-item" (click)="closeMobileMenu()">
-          <i class="icon icon-projects"></i>
           Projectos
         </a>
 
         <a routerLink="/parceiros" class="mobile-nav-item" (click)="closeMobileMenu()">
-          <i class="icon icon-partners"></i>
           Parceiros
         </a>
 
         <!-- Mídias com Submenu Mobile -->
         <div class="mobile-dropdown">
           <button class="mobile-nav-item dropdown-toggle" (click)="toggleMobileSubmenu('midias-mobile')">
-            <i class="icon icon-media"></i>
             Mídias
-            <i class="icon icon-chevron dropdown-arrow-mobile" [class.rotated]="mobileSubmenus['midias-mobile']"></i>
+            <span class="dropdown-arrow-mobile" [class.rotated]="mobileSubmenus['midias-mobile']">▼</span>
           </button>
 
           <div class="mobile-dropdown-content" [class.active]="mobileSubmenus['midias-mobile']">
             <a routerLink="/publicacoes" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-publications"></i>
               Publicações
             </a>
             <a routerLink="/galerias" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-gallery"></i>
               Galerias
             </a>
             <a routerLink="/noticias" class="mobile-dropdown-item" (click)="closeMobileMenu()">
-              <i class="icon icon-news"></i>
               Notícias
             </a>
           </div>
         </div>
 
         <a routerLink="/eventos-agro" class="mobile-nav-item" (click)="closeMobileMenu()">
-          <i class="icon icon-events"></i>
           Eventos Agro
         </a>
 
@@ -452,7 +406,6 @@
       <!-- Botões Mobile -->
       <div class="mobile-buttons">
         <a routerLink="/login" class="mobile-btn primary" (click)="closeMobileMenu()">
-          <i class="icon icon-lock"></i>
           Área Restrita
         </a>
       </div>
