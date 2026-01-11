@@ -1,61 +1,92 @@
-<!-- Hero Section IDA -->
-<section class="hero-ida">
-  <!-- Background com imagem -->
-  <div class="hero-background">
-    <div class="hero-overlay"></div>
-  </div>
-
-  <div class="container">
-    <div class="hero-content">
-
-      <!-- Badge Institucional -->
-      <div class="hero-badge">
-        <span class="badge-icon">🌱</span>
-        <span class="badge-text">Governo do Estado</span>
-      </div>
-
-      <!-- Título Principal -->
-      <h1 class="hero-title">
-        {{ heroData.title }}
-      </h1>
-
-      <!-- Subtítulo -->
-      <h2 class="hero-subtitle">
-        {{ heroData.subtitle }}
-      </h2>
-
-      <!-- Descrição -->
-      <p class="hero-description">
-        {{ heroData.description }}
-      </p>
-
-      <!-- Ações -->
-      <div class="hero-actions">
-        <a
-          [routerLink]="heroData.primaryButton.link"
-          class="btn-hero-primary">
-          <span class="btn-icon">📋</span>
-          {{ heroData.primaryButton.text }}
-        </a>
-
-        <a
-          [routerLink]="heroData.secondaryButton.link"
-          class="btn-hero-secondary">
-          <span class="btn-icon">💬</span>
-          {{ heroData.secondaryButton.text }}
-        </a>
-      </div>
-
-      <!-- Estatísticas -->
-      <div class="hero-stats">
-        <div
-          *ngFor="let stat of heroData.stats"
-          class="stat-item">
-          <div class="stat-number">{{ stat.number }}</div>
-          <div class="stat-label">{{ stat.label }}</div>
+<h1 style="color:red">HOME FUNCIONA</h1>
+<section class="hero" 
+         (mouseenter)="onMouseEnter()" 
+         (mouseleave)="onMouseLeave()">
+  
+  <!-- Container do Carrossel -->
+  <div class="hero-carousel">
+    
+    <!-- Slides -->
+    <div class="slides-container">
+      <div *ngFor="let slide of slides; let i = index" 
+           class="slide" 
+           [class.active]="i === currentSlide">
+        
+        <!-- Imagem de fundo -->
+        <div class="slide-background">
+          <img [src]="slide.imageUrl" 
+               [alt]="slide.title || 'Imagem do Instituto de Desenvolvimento Agrário'" 
+               class="slide-image">
+          <div class="overlay"></div>
+        </div>
+        
+        <!-- Conteúdo do slide -->
+        <div class="slide-content">
+          <div class="content-container">
+            <div class="content-wrapper">
+              <h1 class="hero-title">{{ slide.title || heroData.title }}</h1>
+              <h2 class="hero-subtitle">{{ slide.subtitle || heroData.subtitle }}</h2>
+              <p class="hero-description">{{ slide.description || heroData.description }}</p>
+              
+              <!-- Botões -->
+              <div class="hero-buttons">
+                <a [routerLink]="slide.buttonLink || heroData.primaryButton.link" 
+                   class="btn btn-primary">
+                  {{ slide.buttonText || heroData.primaryButton.text }}
+                </a>
+                
+                <a [routerLink]="heroData.secondaryButton.link" 
+                   class="btn btn-secondary">
+                  {{ heroData.secondaryButton.text }}
+                </a>
+              </div>
+              
+              <!-- Estatísticas (mantidas fixas em todos os slides) -->
+              <div class="hero-stats">
+                <div *ngFor="let stat of heroData.stats" class="stat-item">
+                  <span class="stat-number">{{ stat.number }}</span>
+                  <span class="stat-label">{{ stat.label }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+    </div>
 
+    <!-- Botões de navegação (setas) -->
+    <button class="carousel-btn prev" 
+            (click)="prevSlide()" 
+            aria-label="Slide anterior">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+      </svg>
+    </button>
+    
+    <button class="carousel-btn next" 
+            (click)="nextSlide()" 
+            aria-label="Próximo slide">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+        <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
+      </svg>
+    </button>
+
+    <!-- Indicadores (3 pontos) -->
+    <div class="indicators">
+      <button *ngFor="let slide of slides; let i = index" 
+              class="indicator" 
+              [class.active]="i === currentSlide"
+              (click)="goToSlide(i)"
+              [attr.aria-label]="'Ir para slide ' + (i + 1)">
+      </button>
+    </div>
+
+    <!-- Contador de slides -->
+    <div class="slide-counter">
+      <span class="current">{{ currentSlide + 1 }}</span>
+      <span class="separator">/</span>
+      <span class="total">{{ slides.length }}</span>
     </div>
   </div>
 </section>
+
