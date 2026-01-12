@@ -1,118 +1,78 @@
 <footer class="footer">
   <div class="footer-main">
+    <!-- GRID PRINCIPAL -->
     <div class="container">
       <div class="footer-grid">
 
-        <!-- Column 1: Logo & Contact -->
+        <!-- COLUNA 1: LOGO + DESCRIÇÃO + REDES -->
         <div class="footer-column">
-          <div class="footer-logo">
-            <img
-              [src]="footerData.logo.src"
-              [alt]="footerData.logo.alt"
-              class="logo-img">
-          </div>
+          <img [src]="footerData.logo.src" [alt]="footerData.logo.alt" class="logo-img">
+          <div class="logo-text mt-2">{{ footerData.logo.text }}</div>
+          <p class="footer-description">{{ footerData.description }}</p> 
 
-          <p class="footer-description">
-            {{ footerData.description }}
-          </p>
-
-          <div class="contact-info">
-            <div class="contact-item">
-              <span class="contact-icon">📍</span>
-              <span class="contact-text">{{ footerData.contact.address }}</span>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">📧</span>
-              <a [href]="'mailto:' + footerData.contact.email" class="contact-link">
-                {{ footerData.contact.email }}
-              </a>
-            </div>
-            <div class="contact-item">
-              <span class="contact-icon">📞</span>
-              <a [href]="'tel:' + footerData.contact.phone" class="contact-link">
-                {{ footerData.contact.phone }}
-              </a>
-            </div>
+          <div class="social-icons">
+            <a *ngFor="let social of footerData.socialMedia"
+               [href]="social.link"
+               class="social-circle"
+               [attr.aria-label]="social.name"
+               target="_blank" rel="noopener noreferrer">
+              <i [class]="social.icon"></i>
+            </a>
           </div>
         </div>
 
-        <!-- Column 2: Quick Links -->
+        <!-- COLUNA 2: SOBRE NÓS -->
         <div class="footer-column">
-          <h4 class="footer-title">Links Rápidos</h4>
-          <nav class="footer-nav">
-            <ul class="footer-links">
-              <li *ngFor="let link of footerData.quickLinks">
-                <a [href]="link.link" class="footer-link">
-                  {{ link.name }}
-                </a>
-              </li>
-            </ul>
-          </nav>
+          <h4 class="footer-title">Sobre Nós</h4>
+          <ul class="footer-list">
+            <li *ngFor="let link of footerData.quickLinks">
+              <span class="arrow">›</span>
+              <a [href]="link.link">{{ link.name }}</a>
+            </li>
+          </ul>
         </div>
 
-        <!-- Column 3: Programs -->
+        <!-- COLUNA 3: PRODUTOS / PROGRAMAS -->
         <div class="footer-column">
-          <h4 class="footer-title">Programas</h4>
-          <nav class="footer-nav">
-            <ul class="footer-links">
-              <li *ngFor="let program of footerData.programs">
-                <a [href]="program.link" class="footer-link">
-                  {{ program.name }}
-                </a>
-              </li>
-            </ul>
-          </nav>
+          <h4 class="footer-title">Produtos</h4>
+          <ul class="footer-list">
+            <li *ngFor="let program of footerData.programs">
+              <span class="arrow">›</span>
+              <a [href]="program.link">{{ program.name }}</a>
+            </li>
+          </ul>
         </div>
 
-        <!-- Column 4: News & Social -->
+        <!-- COLUNA 4: CONTACTOS -->
         <div class="footer-column">
-          <div class="news-social-wrapper">
-            <!-- Recent News -->
-            <div class="recent-news">
-              <h4 class="footer-title">Notícias</h4>
-              <div class="news-list">
-                <div *ngFor="let news of footerData.recentNews" class="news-item">
-                  <a [href]="news.link" class="news-link">
-                    <div class="news-content">
-                      <h5 class="news-title">{{ news.title }}</h5>
-                      <time class="news-date">{{ news.date }}</time>
-                    </div>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <!-- Social Media -->
-            <div class="social-section">
-              <h4 class="footer-title">Redes Sociais</h4>
-              <div class="social-links">
-                <a
-                  *ngFor="let social of footerData.socialMedia"
-                  [href]="social.link"
-                  class="social-link">
-                  <span class="social-icon">{{ social.icon }}</span>
-                  <span class="social-name">{{ social.name }}</span>
-                </a>
-              </div>
-            </div>
+          <h4 class="footer-title">Contactos</h4>
+          <div class="contact-line">
+            <span class="contact-icon">📍</span>
+            {{ footerData.contact.address }}
+          </div>
+          <div class="contact-line">
+            <span class="contact-icon">📞</span>
+            {{ footerData.contact.phone }}
+          </div>
+          <div class="contact-line">
+            <span class="contact-icon">✉️</span>
+            {{ footerData.contact.email }}
           </div>
         </div>
 
       </div>
     </div>
-  </div>
 
-  <!-- Bottom Footer -->
-  <div class="footer-bottom">
-    <div class="container">
-      <div class="footer-bottom-content">
-        <div class="copyright">
-          <p>&copy; {{ currentYear }} IDA - Instituto de Desenvolvimento Agrário. Todos os direitos reservados.</p>
-        </div>
+    <!-- LINHA HORIZONTAL FULL-WIDTH -->
+    <hr class="footer-separator">
 
-        <button class="back-top-btn" (click)="scrollToTop()">
-          ↑ Voltar ao Topo
-        </button>
+    <!-- RODAPÉ INFERIOR FULL-WIDTH -->
+    <div class="footer-bottom">
+      <div class="footer-copy">
+       Copyright © {{ currentYear }} IDA - Instituto de Desenvolvimento Agrário
+      </div>
+      <div class="footer-developed">
+        Desenvolvido pelo IDA
       </div>
     </div>
   </div>

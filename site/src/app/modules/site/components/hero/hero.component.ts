@@ -68,10 +68,10 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   // Array com as imagens locais
   heroImages = [
-    'assets/hero/h1.JPG',
-    'assets/hero/h2.JPEG', 
-    'assets/hero/h3.JPEG',
-    'assets/hero/h4.jpg' // Se tiver h4.jpg, senão pode usar h1.jpg ou outra
+    'assets/hero/h1.jpg',
+    'assets/hero/h2.jpeg', 
+    'assets/hero/h3.jpeg',
+    'assets/hero/h1.jpg' // Se tiver h4.jpg, senão pode usar h1.jpg ou outra
   ];
 
   ngOnInit() {

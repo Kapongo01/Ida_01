@@ -98,7 +98,7 @@
   grid-template-columns: 45% 55%;
   gap: 60px;
   align-items: start;
-  min-height: 800px;
+  min-height: 550px;
 
   @media (max-width: 1200px) {
     grid-template-columns: 1fr;
@@ -254,19 +254,22 @@
 .initiative-card {
   background: var(--text-light);
   border-radius: 20px;
-  padding: 30px;
+  padding: 25px;
   box-shadow: var(--shadow);
   transition: var(--transition);
   cursor: pointer;
-  border: 2px solid transparent;
+  //border: 2px solid transparent;
   position: relative;
   height: fit-content;
-  min-height: 200px;
+  min-height: 180px;
+  border-color: var(--primary-green);
+  background: var(--light-green);
 
   &:hover {
     transform: translateY(-5px);
     box-shadow: var(--shadow-hover);
     border-color: var(--gray-200);
+    border: 2px solid ;
   }
 
   &.initiative-active {
@@ -277,14 +280,18 @@
     .initiative-arrow .arrow-icon {
       transform: rotate(45deg);
       color: var(--primary-green);
+      
     }
 
     .initiative-features {
       max-height: 500px;
       opacity: 1;
       margin-top: 20px;
+      
     }
   }
+
+
 }
 
 .initiative-header {
@@ -406,7 +413,7 @@
   }
 }
 
-/* CTA Section */
+// CTA Section 
 .initiatives-cta {
   background: var(--text-light);
   border-radius: 20px;
@@ -479,7 +486,7 @@
       transform: translateY(-2px);
     }
   }
-}
+} 
 
 /* Responsive Adjustments */
 @media (max-width: 1200px) {
@@ -497,6 +504,10 @@
   .initiatives-grid {
     grid-template-columns: 1fr;
   }
+
+  .initiatives-section {
+  padding-bottom: 5px; /* reduz o espaço inferior */
+}
 
   .initiative-card {
     padding: 25px;

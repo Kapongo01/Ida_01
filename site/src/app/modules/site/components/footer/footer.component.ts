@@ -12,7 +12,8 @@ export class FooterComponent {
   footerData = {
     logo: {
       src: 'assets/img/core-img/ida (1).png',
-      alt: 'IDA - Instituto de Desenvolvimento Agrário'
+      alt: 'IDA -  Instituto de Desenvolvimento Agrário',
+      text: 'Instituto de Desenvolvimento Agrário'
     },
     description: 'Promovemos inovação e sustentabilidade na agricultura angolana, conectando produtores, tecnologia e mercado.',
     contact: {
@@ -46,10 +47,11 @@ export class FooterComponent {
       }
     ],
     socialMedia: [
-      { name: 'Facebook', icon: '📘', link: '#' },
-      { name: 'Twitter', icon: '🐦', link: '#' },
-      { name: 'YouTube', icon: '📺', link: '#' }
-    ]
+  { name: 'Facebook', icon: 'fa-brands fa-facebook-f', link: '#' },
+  { name: 'Instagram', icon: 'fa-brands fa-instagram', link: '#' },
+  { name: 'LinkedIn', icon: 'fa-brands fa-linkedin-in', link: '#' }
+]
+
   };
 
   currentYear: number = new Date().getFullYear();

@@ -28,11 +28,11 @@ export class IniciativaComponent {
         title: 'Nossa Missão',
         description: 'Promover o desenvolvimento agrário sustentável através da implementação de políticas, programas e projetos inovadores.',
         features: [
-          'Aumentar a produtividade agrícola',
+          /*'Aumentar a produtividade agrícola',
           'Melhorar a segurança alimentar',
           'Elevar a qualidade de vida rural',
-          'Implementar políticas agrícolas eficazes'
-        ],
+          'Implementar políticas agrícolas eficazes' */
+        ], 
         status: 'active'
       },
       {
