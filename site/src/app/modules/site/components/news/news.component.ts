@@ -39,7 +39,7 @@ export class NewsComponent {
         author: 'Ministério da Agricultura',
         date: '2024-01-15',
         readTime: '3 min',
-        image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+        image: 'assets/hero/h4.jpeg',
         featured: true,
         tags: ['Crédito', 'Agricultura Familiar', 'Financiamento']
       },
@@ -52,7 +52,7 @@ export class NewsComponent {
         author: 'Departamento de Pesquisa',
         date: '2024-01-12',
         readTime: '4 min',
-        image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+        image: 'assets/hero/images3.jpg',
         featured: true,
         tags: ['Tecnologia', 'Irrigação', 'Inovação']
       },
@@ -65,7 +65,7 @@ export class NewsComponent {
         author: 'Comunicação Social',
         date: '2024-01-10',
         readTime: '2 min',
-        image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+        image: 'assets/hero/IMG-.jpg',
         featured: false,
         tags: ['Feira', 'Comercialização', 'Evento']
       }

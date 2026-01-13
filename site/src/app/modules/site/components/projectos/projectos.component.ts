@@ -45,7 +45,7 @@ export class ProjectosComponent {
         beneficiaries: '2.500 famílias',
         duration: '24 meses',
         status: 'active' as ProjectStatus,
-        image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2069&q=80',
+        image: 'assets/hero/agricultura-regadio.jpg',
         icon: '💧'
       },
       {
@@ -63,7 +63,7 @@ export class ProjectosComponent {
         beneficiaries: 'Jovens 18-35 anos',
         duration: '36 meses',
         status: 'active' as ProjectStatus,
-        image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+        image: 'assets/hero/h2.jpeg',
         icon: '🎓'
       },
       {
@@ -81,7 +81,7 @@ export class ProjectosComponent {
         beneficiaries: 'Agricultores familiares',
         duration: '18 meses',
         status: 'completed' as ProjectStatus,
-        image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+        image: 'assets/hero/IMG-.jpg',
         icon: '🛒'
       },
       {
@@ -99,7 +99,7 @@ export class ProjectosComponent {
         beneficiaries: 'Todos produtores',
         duration: '48 meses',
         status: 'active' as ProjectStatus,
-        image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+        image: 'assets/hero/tete.jpg',
         icon: '🌱'
       },
       {
@@ -135,7 +135,7 @@ export class ProjectosComponent {
         beneficiaries: 'Associações rurais',
         duration: '42 meses',
         status: 'active' as ProjectStatus,
-        image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+        image: 'assets/hero/_XL.jpg',   
         icon: '🏭'
       }
     ]

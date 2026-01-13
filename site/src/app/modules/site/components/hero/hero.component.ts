@@ -68,9 +68,9 @@ export class HeroComponent implements OnInit, OnDestroy {
 
   // Array com as imagens locais
   heroImages = [
-    'assets/hero/h1.jpg',
-    'assets/hero/h2.jpeg', 
-    'assets/hero/h3.jpeg',
+    'assets/hero/trator.jpg',
+    'assets/hero/_1280.jpg', 
+    'assets/hero/CAMPONESES.png',
     'assets/hero/h1.jpg' // Se tiver h4.jpg, senão pode usar h1.jpg ou outra
   ];
 
@@ -91,7 +91,7 @@ export class HeroComponent implements OnInit, OnDestroy {
   getSlideBackground(index: number): any {
     const imageUrl = this.heroImages[index] || this.heroImages[0];
     return {
-      'background-image': `linear-gradient(135deg, rgba(27, 94, 32, 0.85) 0%, rgba(46, 125, 50, 0.75) 100%), url('${imageUrl}')`
+      'background-image': `linear-gradient(135deg, rgba(27, 94, 32, 0.50) 0%, rgba(46, 125, 50, 0.55) 100%), url('${imageUrl}')`
     };
   }
 

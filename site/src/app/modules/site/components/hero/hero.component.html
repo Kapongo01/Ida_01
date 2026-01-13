@@ -7,7 +7,8 @@
          class="carousel-slide" 
          [class.active]="i === currentSlideIndex">
       
-      <div class="slide-image" [ngStyle]="{'background-image': getSlideBackground(i)}">
+      <div class="slide-image" [ngStyle]="getSlideBackground(i)">
+
         <div class="image-overlay"></div>
         <div class="container">
           <div class="slide-content">
