@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component,  } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 type ProjectStatus = 'active' | 'completed' | 'upcoming';
@@ -25,6 +25,10 @@ interface Project {
   styleUrls: ['./projectos.component.scss']
 })
 export class ProjectosComponent {
+
+  // ---------------------------
+  // DADOS DE PROJETOS
+  // ---------------------------
   projectsData = {
     title: 'Projectos Que Impactam',
     subtitle: 'Conheça as iniciativas que estão transformando a realidade do campo angolano e melhorando a vida das comunidades rurais.',
@@ -135,7 +139,7 @@ export class ProjectosComponent {
         beneficiaries: 'Associações rurais',
         duration: '42 meses',
         status: 'active' as ProjectStatus,
-        image: 'assets/hero/_XL.jpg',   
+        image: 'assets/hero/_XL.jpg',
         icon: '🏭'
       }
     ]
@@ -144,6 +148,9 @@ export class ProjectosComponent {
   activeFilter: string = 'Todos';
   selectedProject: Project | null = null;
 
+  // ---------------------------
+  // MÉTODOS DE FILTRO
+  // ---------------------------
   setActiveFilter(filter: string) {
     this.activeFilter = filter;
   }
@@ -186,4 +193,6 @@ export class ProjectosComponent {
     };
     return colorMap[status] || 'gray';
   }
+
+ 
 }
