@@ -11,9 +11,9 @@ import { CommonModule } from '@angular/common';
 export class FooterComponent {
   footerData = {
     logo: {
-      src: 'assets/img/core-img/ida (1).png',
-      alt: 'IDA -  Instituto de Desenvolvimento Agrário',
-      text: 'Instituto de Desenvolvimento Agrário'
+      src: 'assets/img/logo/ida.png',
+      alt: 'IDA -  Instituto de Desenvolvimento Agrícola',
+      text: 'Instituto de Desenvolvimento Agrícola'
     },
     description: 'Promovemos inovação e sustentabilidade na agricultura angolana, conectando produtores, tecnologia e mercado.',
     contact: {

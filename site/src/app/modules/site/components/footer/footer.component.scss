@@ -11,11 +11,13 @@
 }
 
 .logo-img {
-  height: 60px;
-  filter: brightness(0) invert(1);
+  height: 100px;
+  width: 100px; /* garante proporção quadrada para ficar círculo perfeito */
+  border-radius: 50%; /* transforma em círculo */
   margin-bottom: 20px;
- 
+  
 }
+
 
 .logo-text {
  color: #FAEE20;

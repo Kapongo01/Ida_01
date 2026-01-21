@@ -28,7 +28,7 @@ interface Publicacao {
   standalone: true,
   imports: [CommonModule, RouterModule, FormsModule],
   templateUrl: './publicacao.component.html',
-  styleUrls: ['./publicacao.component.css']
+  styleUrls: ['./publicacao.component.scss']
 })
 export class PublicacaoComponent implements OnInit {
   publicacoes: Publicacao[] = [];

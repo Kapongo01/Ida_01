@@ -36,7 +36,7 @@ interface Inscricao {
   standalone: true,
   imports: [CommonModule,FormsModule],
   templateUrl: './boletim.component.html',
-  styleUrl: './boletim.component.css'
+  styleUrl: './boletim.component.scss'
 })
 export class BoletimComponent implements OnInit {
   boletins: Boletim[] = [];

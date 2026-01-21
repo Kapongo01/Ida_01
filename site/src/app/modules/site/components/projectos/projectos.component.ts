@@ -14,7 +14,6 @@ interface Project {
   duration: string;
   status: ProjectStatus;
   image: string;
-  icon: string;
 }
 
 @Component({
@@ -49,8 +48,7 @@ export class ProjectosComponent {
         beneficiaries: '2.500 famílias',
         duration: '24 meses',
         status: 'active' as ProjectStatus,
-        image: 'assets/hero/agricultura-regadio.jpg',
-        icon: '💧'
+        image: 'assets/hero/agricultura-regadio.jpg'
       },
       {
         id: 2,
@@ -67,8 +65,7 @@ export class ProjectosComponent {
         beneficiaries: 'Jovens 18-35 anos',
         duration: '36 meses',
         status: 'active' as ProjectStatus,
-        image: 'assets/hero/h2.jpeg',
-        icon: '🎓'
+        image: 'assets/hero/h2.jpeg'
       },
       {
         id: 3,
@@ -85,8 +82,7 @@ export class ProjectosComponent {
         beneficiaries: 'Agricultores familiares',
         duration: '18 meses',
         status: 'completed' as ProjectStatus,
-        image: 'assets/hero/IMG-.jpg',
-        icon: '🛒'
+        image: 'assets/hero/IMG-.jpg'
       },
       {
         id: 4,
@@ -103,8 +99,7 @@ export class ProjectosComponent {
         beneficiaries: 'Todos produtores',
         duration: '48 meses',
         status: 'active' as ProjectStatus,
-        image: 'assets/hero/tete.jpg',
-        icon: '🌱'
+        image: 'assets/hero/tete.jpg'
       },
       {
         id: 5,
@@ -121,8 +116,7 @@ export class ProjectosComponent {
         beneficiaries: 'Cooperativas rurais',
         duration: '30 meses',
         status: 'upcoming' as ProjectStatus,
-        image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80',
-        icon: '☀️'
+        image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=2072&q=80'
       },
       {
         id: 6,
@@ -139,8 +133,7 @@ export class ProjectosComponent {
         beneficiaries: 'Associações rurais',
         duration: '42 meses',
         status: 'active' as ProjectStatus,
-        image: 'assets/hero/_XL.jpg',
-        icon: '🏭'
+        image: 'assets/hero/_XL.jpg'
       }
     ]
   };
