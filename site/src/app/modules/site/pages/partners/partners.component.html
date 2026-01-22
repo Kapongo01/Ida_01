@@ -49,7 +49,7 @@
           <label class="filter-label">Tipo de Parceiro</label>
           <select [(ngModel)]="selectedType" class="filter-select">
             <option *ngFor="let type of partnerTypes" [value]="type.value">
-              {{ type.icon }} {{ type.label }}
+               {{ type.label }}
             </option>
           </select>
         </div>
@@ -106,9 +106,9 @@
         <!-- Partner Logo -->
         <div class="partner-logo">
           <img [src]="partner.logo" [alt]="partner.name" class="logo-img">
-          <div class="partner-type" [class]="'type-' + getPartnerTypeInfo(partner.type).color">
+         <!-- <div class="partner-type" [class]="'type-' + getPartnerTypeInfo(partner.type).color">
             {{ getPartnerTypeInfo(partner.type).icon }}
-          </div>
+          </div> -->
         </div>
 
         <!-- Partner Content -->

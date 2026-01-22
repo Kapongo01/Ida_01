@@ -46,7 +46,7 @@ export class ProjectComponent {
         { number: '45+', label: 'Projectos Activos' },
         { number: '120+', label: 'Comunidades Beneficiadas' },
         { number: '50K+', label: 'Famílias Impactadas' },
-        { number: 'R$ 2.5Bi', label: 'Investimento Total' }
+        { number: '50M', label: 'Investimento Total' }
       ]
     }
   };
@@ -70,9 +70,9 @@ export class ProjectComponent {
       location: 'Huambo',
       startDate: '2023-01-15',
       endDate: '2024-12-31',
-      budget: 'R$ 15.000.000',
+      budget: 'KZ 111.000.000',
       beneficiaries: '2.500 famílias',
-      image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+      image: 'assets/hero/agricultura-regadio.jpg',
       gallery: [
         'https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
         'https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'
@@ -102,9 +102,9 @@ export class ProjectComponent {
       location: 'Benguela',
       startDate: '2023-03-01',
       endDate: '2025-02-28',
-      budget: 'R$ 8.000.000',
+      budget: 'KZ 8.000.000',
       beneficiaries: '1.200 jovens',
-      image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+      image: 'assets/hero/h2.jpeg',
       gallery: [],
       objectives: [
         'Formar 1.200 jovens agricultores',
@@ -131,9 +131,9 @@ export class ProjectComponent {
       location: 'Luanda',
       startDate: '2022-06-01',
       endDate: '2023-11-30',
-      budget: 'R$ 3.500.000',
+      budget: 'KZ 3.500.000',
       beneficiaries: '180 produtores',
-      image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+      image: 'assets/hero/IMG-.jpg',
       gallery: [],
       objectives: [
         'Criar 50 feiras semanais',
@@ -160,9 +160,9 @@ export class ProjectComponent {
       location: 'Nacional',
       startDate: '2022-01-10',
       endDate: '2025-12-31',
-      budget: 'R$ 12.000.000',
+      budget: 'KZ 12.000.000',
       beneficiaries: 'Todos produtores',
-      image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+      image: 'assets/hero/_XL.jpg',
       gallery: [],
       objectives: [
         'Desenvolver 12 variedades resistentes',
@@ -189,7 +189,7 @@ export class ProjectComponent {
       location: 'Huíla',
       startDate: '2024-06-01',
       endDate: '2026-11-30',
-      budget: 'R$ 10.000.000',
+      budget: 'KZ 10.000.000',
       beneficiaries: 'Cooperativas rurais',
       image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
       gallery: [],
@@ -213,9 +213,9 @@ export class ProjectComponent {
       location: 'Bié',
       startDate: '2023-08-15',
       endDate: '2025-02-28',
-      budget: 'R$ 20.000.000',
+      budget: 'KZ 20.000.000',
       beneficiaries: 'Associações rurais',
-      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
+      image: 'assets/hero/pessoas-africanas-colhendo-legumes.jpg',
       gallery: [],
       objectives: [
         'Construir 5 unidades de processamento',

@@ -40,7 +40,7 @@ export class PartnersComponent {
       items: [
         { number: '50+', label: 'Parceiros Activos' },
         { number: '15', label: 'Países Representados' },
-        { number: 'R$ 500M', label: 'Investimento Conjunto' },
+        { number: '500M', label: 'Investimento Conjunto' },
         { number: '120+', label: 'Projectos em Conjunto' }
       ]
     }
@@ -58,7 +58,7 @@ export class PartnersComponent {
       name: 'Ministério da Agricultura e Florestas',
       description: 'Parceiro institucional principal para implementação de políticas agrícolas nacionais.',
       type: 'government',
-      logo: '/assets/partners/minagrif.png',
+      logo: '../assets/partners/maf.jpg',
       website: 'https://minagrif.gov.ao',
       since: '2010',
       projects: ['Programa Nacional de Irrigação', 'Agricultura Familiar'],
@@ -74,7 +74,7 @@ export class PartnersComponent {
       name: 'Organização das Nações Unidas para Agricultura e Alimentação (FAO)',
       description: 'Agência especializada da ONU que lidera esforços internacionais para derrotar a fome.',
       type: 'international',
-      logo: '/assets/partners/fao.png',
+      logo: '../assets/partners/fao.png',
       website: 'https://fao.org',
       since: '2015',
       projects: ['Segurança Alimentar', 'Resiliência Climática'],
@@ -90,7 +90,7 @@ export class PartnersComponent {
       name: 'Banco de Desenvolvimento de Angola',
       description: 'Instituição financeira pública focada no financiamento de projectos de desenvolvimento.',
       type: 'government',
-      logo: '/assets/partners/bda.png',
+      logo: '../assets/partners/bda.jpg',
       website: 'https://bda.ao',
       since: '2012',
       projects: ['Crédito Agrícola', 'Infraestruturas Rurais'],
@@ -106,7 +106,7 @@ export class PartnersComponent {
       name: 'Universidade Agostinho Neto',
       description: 'Principal instituição de ensino superior em Angola com forte componente de pesquisa agrícola.',
       type: 'academic',
-      logo: '/assets/partners/uan.png',
+      logo: '../assets/partners/uan.jpg',
       website: 'https://uan.ao',
       since: '2018',
       projects: ['Pesquisa Agrícola', 'Capacitação Técnica'],
@@ -122,7 +122,7 @@ export class PartnersComponent {
       name: 'AgroBusiness Angola',
       description: 'Empresa privada líder em distribuição de insumos agrícolas e tecnologia.',
       type: 'private',
-      logo: '/assets/partners/agrobusiness.png',
+      logo: '../assets/partners/transferir.png',
       website: 'https://agrobusiness.ao',
       since: '2020',
       projects: ['Tecnologia Agrícola', 'Distribuição de Insumos'],
@@ -138,7 +138,7 @@ export class PartnersComponent {
       name: 'Associação dos Camponeses de Angola',
       description: 'Organização da sociedade civil que representa os interesses dos agricultores familiares.',
       type: 'community',
-      logo: '/assets/partners/aca.png',
+      logo: '../assets/partners/parceiro01.jpg',
       website: 'https://aca.org.ao',
       since: '2014',
       projects: ['Agricultura Familiar', 'Comercialização'],
@@ -153,12 +153,12 @@ export class PartnersComponent {
 
   // Tipos de parceiros
   partnerTypes = [
-    { value: 'all', label: 'Todos os Tipos', icon: '🏢' },
-    { value: 'government', label: 'Governamental', icon: '🏛️' },
-    { value: 'international', label: 'Internacional', icon: '🌍' },
-    { value: 'private', label: 'Privado', icon: '💼' },
-    { value: 'academic', label: 'Académico', icon: '🎓' },
-    { value: 'community', label: 'Comunitário', icon: '👥' }
+    { value: 'all', label: 'Todos os Tipos' },
+    { value: 'government', label: 'Governamental' },
+    { value: 'international', label: 'Internacional' },
+    { value: 'private', label: 'Privado' },
+    { value: 'academic', label: 'Académico' },
+    { value: 'community', label: 'Comunitário' }
   ];
 
   // Áreas de foco
