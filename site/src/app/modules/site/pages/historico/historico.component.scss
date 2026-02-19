@@ -15,7 +15,8 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+  background-image: url('../../../../../assets/hero/historia.jpg');
+  background-position: 50%;
 }
 
 .hero-overlay {
@@ -32,8 +33,16 @@
   background: #f8fafc;
   padding: 1rem 0;
   border-bottom: 1px solid #e2e8f0;
+
 }
 
+.breadcrumb-item{
+ color: #1e293b;
+}
+
+.breadcrumb-itemS{
+  color: #166534;
+}
 .history-content {
   padding: 3rem 0;
 }
@@ -58,13 +67,13 @@
   white-space: nowrap;
 
   &:hover {
-    border-color: #cbd5e1;
-    color: #374151;
+    border-color: #2e7d32;;
+    color: #2e7d32;;
   }
 
   &.active {
-    background: #7c3aed;
-    border-color: #7c3aed;
+    background: #2e7d32;
+    border-color: #2e7d32;
     color: white;
   }
 }
@@ -97,7 +106,7 @@
 
 .period-years {
   font-size: 1.2rem;
-  color: #7c3aed;
+  color: #166534;
   font-weight: 600;
 }
 
@@ -115,7 +124,7 @@
     top: 0;
     bottom: 0;
     width: 2px;
-    background: linear-gradient(to bottom, #7c3aed, #6d28d9);
+    background: linear-gradient(to bottom, #2e7d32, #2e7d32);
     transform: translateX(-50%);
   }
 }
@@ -142,7 +151,7 @@
   left: 50%;
   top: 0;
   transform: translateX(-50%);
-  background: #7c3aed;
+  background: #2e7d32;
   color: white;
   padding: 0.5rem 1rem;
   border-radius: 20px;
@@ -165,9 +174,9 @@
   width: 16px;
   height: 16px;
   border-radius: 50%;
-  background: #7c3aed;
+  background: #2e7d32;
   border: 3px solid white;
-  box-shadow: 0 0 0 3px #7c3aed;
+  box-shadow: 0 0 0 3px #2e7d32;
   z-index: 2;
 }
 
@@ -226,7 +235,7 @@
 
     &::before {
       content: '✓';
-      color: #7c3aed;
+      color: #2e7d32;;
       font-weight: bold;
       position: absolute;
       left: 0;
@@ -252,7 +261,7 @@
 .stat-number {
   font-size: 1.5rem;
   font-weight: 700;
-  color: #7c3aed;
+  color: #2e7d32;;
   margin-bottom: 0.25rem;
 }
 
@@ -268,6 +277,7 @@
   padding: 3rem 0;
   border-top: 1px solid #e2e8f0;
   border-bottom: 1px solid #e2e8f0;
+  background-color: #166534;
 }
 
 .milestones-grid {
@@ -275,6 +285,13 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
+  padding: 2rem;
+
+}
+
+.section-title{
+  color: white;
+  text-align: center;
 }
 
 .milestone-card {
@@ -295,7 +312,7 @@
     left: 0;
     right: 0;
     height: 4px;
-    background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+    background: linear-gradient(135deg, #7c3aed 0%, #FAEE20 100%);
   }
 
   &:hover {
@@ -307,7 +324,7 @@
 .milestone-year {
   font-size: 2rem;
   font-weight: 700;
-  color: #7c3aed;
+  color:#166534;
   margin-bottom: 1rem;
 }
 
@@ -329,8 +346,8 @@
 
 .legacy-section {
   background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-  padding: 4rem 0;
-  margin: 4rem 0;
+  padding: 3rem 0;
+  margin: 3rem 0;
 }
 
 .legacy-content {
@@ -345,11 +362,11 @@
 }
 
 .legacy-stats {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 2rem;
+  display: flex;
+
+  gap: 1rem;
   max-width: 800px;
-  margin: 0 auto;
+  margin: 25px auto;
 }
 
 .legacy-stat {
@@ -359,13 +376,13 @@
   .stat-number {
     font-size: 2.5rem;
     font-weight: 700;
-    color: #7c3aed;
+    color: #166534;
     margin-bottom: 0.5rem;
   }
 
   .stat-label {
     font-size: 1rem;
-    color: #64748b;
+    color: #166534;
     font-weight: 500;
   }
 }
@@ -373,25 +390,28 @@
 
 .archive-section {
   padding: 4rem 0;
+  background-color: #166534;
 }
 
 .archive-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 2rem;
+  gap: 1rem;
   margin-top: 2rem;
 }
 
 .archive-card {
-  background: white;
-  border-radius: 12px;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  border: 1px solid #e2e8f0;
-  padding: 2rem;
-  text-align: center;
-  transition: all 0.3s ease;
-  position: relative;
+background: white;
+border-radius: 12px;
+box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+border: 1px solid #e2e8f0;
+padding: 1rem;
+text-align: center;
+transition: all 0.3s ease;
+position: relative;
 
+/* 🔽 reduz bastante o espaço */
+margin: 2rem;
   &:hover {
     transform: translateY(-4px);
     box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
@@ -401,6 +421,11 @@
 .archive-icon {
   font-size: 3rem;
   margin-bottom: 1.5rem;
+}
+
+.archive-card i {
+  font-size: 3rem;
+  color:#166534;
 }
 
 .archive-card h3 {
@@ -421,7 +446,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.75rem 1.5rem;
-  background: #7c3aed;
+  background: #166534;
   color: white;
   text-decoration: none;
   border-radius: 6px;
@@ -429,7 +454,7 @@
   transition: all 0.2s ease;
 
   &:hover {
-    background: #6d28d9;
+    background:#166534;
     transform: translateY(-2px);
   }
 }
