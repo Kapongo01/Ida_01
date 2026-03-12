@@ -1,16 +1,35 @@
 <!-- Hero Section -->
 <section class="news-hero">
+
+  <!-- SLIDES -->
+  <div class="hero-slides">
+    <div
+      class="hero-slide"
+      *ngFor="let slide of slides; let i = index"
+      [class.active]="i === currentIndex"
+      [style.backgroundImage]="'url(' + slide.image + ')'"
+    ></div>
+  </div>
+
+  <!-- OVERLAY (mantém o teu) -->
   <div class="hero-background">
     <div class="hero-overlay"></div>
   </div>
 
+  <!-- CONTEÚDO -->
   <div class="container">
     <div class="hero-content">
-      <h1 class="hero-title">{{ pageData.hero.title }}</h1>
-      <p class="hero-subtitle">{{ pageData.hero.subtitle }}</p>
+      <h1 class="hero-title">{{ slides[currentIndex]?.title }}</h1>
+      <p class="hero-subtitle">{{ slides[currentIndex]?.subtitle }}</p>
     </div>
   </div>
+
+  <!-- CONTROLOS -->
+  <button class="prev" (click)="prevSlide()">❮</button>
+  <button class="next" (click)="nextSlide()">❯</button>
+
 </section>
+
 
 <!-- Search and Filters Section -->
 <section class="filters-section">
@@ -19,7 +38,9 @@
 
       <!-- Search Bar -->
       <div class="search-box">
-        <div class="search-icon">🔍</div>
+        <div class="search-icon">
+           <i class="fas fa-search"></i>
+        </div>
         <input
           type="text"
           [(ngModel)]="searchTerm"
@@ -73,7 +94,7 @@
         </span>
 
         <span *ngIf="selectedPeriod !== 'all'" class="filter-tag">
-            📅 {{ getPeriodLabel(selectedPeriod) }}
+            {{ getPeriodLabel(selectedPeriod) }}
           <button (click)="selectedPeriod = 'all'">×</button>
         </span>
       </div>
@@ -93,7 +114,7 @@
       </h2>
       <div class="results-actions">
         <button class="subscribe-btn">
-          📧 Subscrever Newsletter
+         <i class="fas fa-envelope"></i> Subscrever Newsletter
         </button>
       </div>
     </div>
@@ -111,7 +132,7 @@
             <img [src]="news.image" [alt]="news.title" class="news-img">
             <div class="featured-overlay"></div>
             <div class="featured-badge">
-              <span class="badge-icon">⭐</span>
+              <span class="badge-icon"></span>
               Destaque
             </div>
           </div>
@@ -127,12 +148,17 @@
             <h3 class="news-title">{{ news.title }}</h3>
             <p class="news-excerpt">{{ news.excerpt }}</p>
 
-            <div class="news-stats">
-              <span class="stat-item">👁️ {{ news.views }} visualizações</span>
-              <span class="stat-item">❤️ {{ news.likes }} likes</span>
-              <span class="stat-item">⏱️ {{ news.readTime }}</span>
-            </div>
-
+        <div class="news-stats">
+            <span class="stat-item">
+              <i class="fas fa-eye"></i> {{ news.views }}
+            </span>
+            <span class="stat-item">
+              <i class="fas fa-heart"></i> {{ news.likes }}
+            </span>
+            <span class="stat-item">
+              <i class="fas fa-clock"></i> {{ news.readTime }}
+            </span>
+        </div>
             <div class="news-tags">
               <span *ngFor="let tag of news.tags.slice(0, 2)" class="news-tag">
                 #{{ tag }}
@@ -173,8 +199,12 @@
           <div class="news-footer">
             <span class="news-author">Por {{ news.author }}</span>
             <div class="news-stats-small">
-              <span class="stat">👁️ {{ news.views }}</span>
-              <span class="stat">❤️ {{ news.likes }}</span>
+              <span class="stat">
+                <i class="fas fa-eye"></i> {{ news.views }}
+              </span>
+              <span class="stat">
+                <i class="fas fa-heart"></i> {{ news.likes }}
+              </span>
             </div>
           </div>
         </div>
@@ -183,7 +213,7 @@
 
     <!-- No Results -->
     <div *ngIf="filteredNews.length === 0" class="no-results">
-      <div class="no-results-icon">📰</div>
+      <div class="no-results-icon"></div>
       <h3>Nenhuma notícia encontrada</h3>
       <p>Tente ajustar os filtros ou termos de pesquisa</p>
       <button class="clear-filters-btn" (click)="clearFilters()">
@@ -194,7 +224,7 @@
     <!-- Load More -->
     <div class="load-more-section" *ngIf="filteredNews.length > 6">
       <button class="load-more-btn">
-        📰 Carregar Mais Notícias
+         Carregar Mais Notícias
       </button>
     </div>
 
@@ -212,10 +242,10 @@
       </p>
       <div class="cta-actions">
         <a href="/newsletter" class="cta-btn primary">
-          📧 Subscrever Newsletter
+          <i class="fas fa-envelope"></i> Subscrever Newsletter
         </a>
         <a href="/rss" class="cta-btn secondary">
-          📡 Subscrever RSS
+          <i class="fas fa-rss"></i> Subscrever RSS
         </a>
       </div>
     </div>
@@ -232,13 +262,15 @@
         <h2 class="modal-title">{{ selectedNews.title }}</h2>
         <div class="modal-meta">
           <span class="news-category" [class]="'category-' + getCategoryInfo(selectedNews.category).color">
-            {{ getCategoryInfo(selectedNews.category).icon }} {{ getCategoryInfo(selectedNews.category).label }}
+            <i [class]="getCategoryInfo(selectedNews.category).icon"></i> {{ getCategoryInfo(selectedNews.category).label }}
           </span>
           <span class="news-date">{{ formatDate(selectedNews.date) }}</span>
-          <span class="news-read-time">{{ selectedNews.readTime }} de leitura</span>
+          <span class="news-read-time">
+            <i class="fas fa-clock"></i> {{ selectedNews.readTime }} de leitura
+          </span>
         </div>
       </div>
-      <button class="modal-close" (click)="closeNewsModal()">×</button>
+      <button class="modal-close" (click)="closeNewsModal()"><i class="fas fa-times"></i></button>
     </div>
 
     <!-- Modal Body -->
@@ -259,16 +291,18 @@
             <span class="author-name">{{ selectedNews.author }}</span>
           </div>
           <div class="news-stats-modal">
-            <span class="stat">👁️ {{ selectedNews.views }} visualizações</span>
-            <span class="stat">❤️ {{ selectedNews.likes }} likes</span>
+            <span class="stat">
+              <i class="fas fa-eye"></i> {{ selectedNews.views }} visualizações
+            </span>
+            <span class="stat">
+              <i class="fas fa-heart"></i> {{ selectedNews.likes }} likes
+            </span>
           </div>
         </div>
 
         <!-- Content -->
         <div class="news-full-content">
           <p>{{ selectedNews.content }}</p>
-
-          <!-- More content would go here in a real implementation -->
           <p>O programa visa atingir mais de 50.000 famílias agricultoras em todas as províncias de Angola,
           com condições especiais de financiamento e acompanhamento técnico especializado.</p>
         </div>
@@ -278,7 +312,7 @@
           <h4>Tags:</h4>
           <div class="tags-list">
             <span *ngFor="let tag of selectedNews.tags" class="news-tag-modal">
-              #{{ tag }}
+              <i class="fas fa-tag"></i> {{ tag }}
             </span>
           </div>
         </div>
@@ -287,10 +321,10 @@
         <div class="social-sharing">
           <h4>Partilhar esta notícia:</h4>
           <div class="sharing-buttons">
-            <button class="share-btn facebook">📘 Facebook</button>
-            <button class="share-btn twitter">🐦 Twitter</button>
-            <button class="share-btn linkedin">💼 LinkedIn</button>
-            <button class="share-btn whatsapp">💬 WhatsApp</button>
+            <button class="share-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</button>
+            <button class="share-btn twitter"><i class="fab fa-twitter"></i> Twitter</button>
+            <button class="share-btn linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn</button>
+            <button class="share-btn whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</button>
           </div>
         </div>
 
@@ -302,10 +336,10 @@
     <div class="modal-footer">
       <button class="btn secondary" (click)="closeNewsModal()">Fechar</button>
       <button class="btn primary" (click)="likeNews(selectedNews)">
-        ❤️ Gostei desta notícia
+        <i class="fas fa-heart"></i> Gostei desta notícia
       </button>
       <a href="/noticias" class="btn outline">
-        📰 Ver Todas as Notícias
+        <i class="fas fa-newspaper"></i> Ver Todas as Notícias
       </a>
     </div>
 

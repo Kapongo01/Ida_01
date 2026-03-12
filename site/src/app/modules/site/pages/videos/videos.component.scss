@@ -909,16 +909,21 @@
   align-items: center;
   gap: 6px;
   padding: 10px 16px;
-  border: 1px solid var(--gray-300);
+  border: 2px solid var(--gray-300);
   border-radius: 8px;
   background: var(--text-light);
   cursor: pointer;
   transition: var(--transition);
   font-size: 0.9rem;
+  border-color: #166534;
+  color:  #166534;;
+
 
   &:hover {
     background: var(--gray-50);
   }
+
+
 
   &.facebook:hover {
     border-color: #1877f2;

@@ -109,7 +109,7 @@ jobs:
         working-directory: ./site
 
   deploy:
-    name: 🚀 Deploy (placeholder)
+    name: <i class="fas fa-rocket"></i> Deploy (placeholder)
     runs-on: ubuntu-latest
     needs: build
     steps:

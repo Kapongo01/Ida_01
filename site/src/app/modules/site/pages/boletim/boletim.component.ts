@@ -68,7 +68,7 @@ export class BoletimComponent implements OnInit {
         dataPublicacao: new Date('2024-01-20'),
         periodicidade: 'semanal',
         status: 'disponivel',
-        imagem: '/assets/images/boletim-mercado.jpg',
+        imagem: '/assets/boletins/clima.jpg',
         arquivo: '/assets/boletins/boletim-245.pdf',
         downloads: 845,
         indicadores: {
@@ -91,7 +91,7 @@ export class BoletimComponent implements OnInit {
         dataPublicacao: new Date('2024-01-15'),
         periodicidade: 'quinzenal',
         status: 'disponivel',
-        imagem: '/assets/images/boletim-commodities.jpg',
+        imagem: '/assets/boletins/clima2.jpg',
         arquivo: '/assets/boletins/boletim-qm-12.pdf',
         downloads: 623,
         indicadores: {
@@ -114,7 +114,7 @@ export class BoletimComponent implements OnInit {
         dataPublicacao: new Date('2024-01-10'),
         periodicidade: 'mensal',
         status: 'disponivel',
-        imagem: '/assets/images/boletim-tecnico.jpg',
+        imagem: '/assets/boletins/irrigacao1.jpg',
         arquivo: '/assets/boletins/boletim-bt-08.pdf',
         downloads: 421,
         indicadores: {
@@ -137,7 +137,7 @@ export class BoletimComponent implements OnInit {
         dataPublicacao: new Date('2024-01-27'),
         periodicidade: 'semanal',
         status: 'proximo',
-        imagem: '/assets/images/boletim-proximo.jpg',
+        imagem: '/assets/boletins/safra.jpeg',
         arquivo: '',
         downloads: 0,
         indicadores: {
@@ -204,14 +204,14 @@ export class BoletimComponent implements OnInit {
   }
 
   // Métodos auxiliares
-  getPeriodicidadeIcon(periodicidade: string): string {
-    const icons: {[key: string]: string} = {
-      'semanal': '📊',
-      'quinzenal': '📈',
-      'mensal': '📉'
-    };
-    return icons[periodicidade] || '📅';
-  }
+getPeriodicidadeIcon(periodicidade: string): string {
+  const icons: { [key: string]: string } = {
+    'semanal': 'fas fa-chart-bar',
+    'quinzenal': 'fas fa-chart-line',
+    'mensal': 'fas fa-chart-area'
+  };
+  return icons[periodicidade] || 'fas fa-calendar-alt';
+}
 
   getPeriodicidadeLabel(periodicidade: string): string {
     const labels: {[key: string]: string} = {
@@ -223,12 +223,12 @@ export class BoletimComponent implements OnInit {
   }
 
   getStatusIcon(status: string): string {
-    const icons: {[key: string]: string} = {
-      'disponivel': '✅',
-      'proximo': '⏳'
-    };
-    return icons[status] || '📰';
-  }
+  const icons: { [key: string]: string } = {
+    'disponivel': 'fas fa-check-circle',
+    'proximo': 'fas fa-hourglass-half'
+  };
+  return icons[status] || 'fas fa-newspaper';
+}
 
   getStatusLabel(status: string): string {
     const labels: {[key: string]: string} = {

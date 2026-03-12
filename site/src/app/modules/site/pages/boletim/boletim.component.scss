@@ -271,11 +271,13 @@
   font-weight: 600;
   cursor: pointer;
   transition: var(--transition);
+  background-color: #166534;
+  color: var(--light-green);
 }
 
 .export-btn:hover {
-  border-color: var(--primary-green);
-  color: var(--primary-green);
+  border-color: var(--secondary-green);
+
 }
 
 /* Projects Grid */
@@ -681,7 +683,7 @@
 
 .modal-footer {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
   gap: 12px;
   padding: 20px 30px;
   border-top: 1px solid var(--gray-200);
@@ -710,6 +712,7 @@
   background: transparent;
   color: var(--text-dark);
   border-color: var(--gray-300);
+  align-content: end;
 }
 
 .btn.secondary:hover {

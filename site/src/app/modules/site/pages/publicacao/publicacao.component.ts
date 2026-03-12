@@ -60,7 +60,7 @@ export class PublicacaoComponent implements OnInit {
         dataPublicacao: new Date('2024-01-15'),
         categoria: 'culturas',
         tipo: 'manual',
-        imagem: '/assets/images/soja-manejo.jpg',
+        imagem: 'assets/hero/pragas-da-soja.jpg',
         galeria: [],
         arquivo: '/assets/publicacoes/manejo-pragas-soja.pdf',
         paginas: 45,
@@ -79,7 +79,7 @@ export class PublicacaoComponent implements OnInit {
         dataPublicacao: new Date('2024-01-10'),
         categoria: 'irrigacao',
         tipo: 'guia',
-        imagem: '/assets/images/irrigacao-gotejamento.jpg',
+        imagem: 'assets/hero/Irrigacao-1-1.jpg',
         galeria: [],
         arquivo: '/assets/publicacoes/irrigacao-gotejamento.pdf',
         paginas: 32,
@@ -142,16 +142,16 @@ export class PublicacaoComponent implements OnInit {
   }
 
   // Métodos auxiliares
-  getCategoryIcon(categoria: string): string {
-    const icons: {[key: string]: string} = {
-      'culturas': '🌱',
-      'solo': '🌿',
-      'irrigacao': '💧',
-      'defensivos': '🐛',
-      'tecnologia': '🔧'
-    };
-    return icons[categoria] || '📚';
-  }
+ getCategoryIcon(categoria: string): string {
+  const icons: { [key: string]: string } = {
+    'culturas': '',
+    'solo': '',
+    'irrigacao': '',
+    'defensivos': '',
+    'tecnologia': ''
+  };
+  return icons[categoria] || '';
+}
 
   getCategoryLabel(categoria: string): string {
     const labels: {[key: string]: string} = {
@@ -166,12 +166,12 @@ export class PublicacaoComponent implements OnInit {
 
   getTypeIcon(tipo: string): string {
     const icons: {[key: string]: string} = {
-      'manual': '📖',
-      'pesquisa': '🔬',
-      'guia': '🗺️',
-      'relatorio': '📊'
+      'manual': '',
+      'pesquisa': '',
+      'guia': '',
+      'relatorio': ''
     };
-    return icons[tipo] || '📄';
+    return icons[tipo] || '';
   }
 
   getTypeLabel(tipo: string): string {

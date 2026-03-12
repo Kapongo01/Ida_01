@@ -217,11 +217,11 @@ export class PartnersComponent {
 
   getPartnerTypeInfo(type: PartnerType) {
     const typeMap = {
-      'government': { label: 'Governamental', color: 'blue', icon: '🏛️' },
+      'government': { label: 'Governamental', color: 'blue', icon: '<i class="fas fa-university"></i>' },
       'international': { label: 'Internacional', color: 'green', icon: '🌍' },
       'private': { label: 'Privado', color: 'purple', icon: '💼' },
       'academic': { label: 'Académico', color: 'orange', icon: '🎓' },
-      'community': { label: 'Comunitário', color: 'teal', icon: '👥' },
+      'community': { label: 'Comunitário', color: 'teal', icon: '<i class="fas fa-users"></i>' },
       'all': { label: 'Todos', color: 'gray', icon: '🏢' }
     };
     return typeMap[type];

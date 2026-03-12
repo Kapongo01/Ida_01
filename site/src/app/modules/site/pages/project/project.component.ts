@@ -246,7 +246,7 @@ export class ProjectComponent {
 
   // Estados disponíveis
   statuses = [
-    { value: 'all', label: 'Todos Estados', icon: '📊' },
+    { value: 'all', label: 'Todos Estados', icon: '<i class="fas fa-chart-bar"></i>' },
     { value: 'active', label: 'Em Execução', icon: '🟢' },
     { value: 'completed', label: 'Concluídos', icon: '✅' },
     { value: 'upcoming', label: 'Em Breve', icon: '📅' }

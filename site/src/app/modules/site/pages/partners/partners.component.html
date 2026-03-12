@@ -76,7 +76,7 @@
         </span>
 
         <span *ngIf="selectedFocus !== 'all'" class="filter-tag">
-          🎯 {{ selectedFocus }}
+          <i class="fas fa-bullseye"></i> {{ selectedFocus }}
           <button (click)="selectedFocus = 'all'">×</button>
         </span>
       </div>
@@ -136,11 +136,11 @@
           <!-- Partnership Info -->
           <div class="partnership-info">
             <div class="info-item">
-              <span class="info-icon">🤝</span>
+              <span class="info-icon"><i class="fas fa-handshake"></i></span>
               <span class="info-text">Parceiro desde {{ partner.since }}</span>
             </div>
             <div class="info-item">
-              <span class="info-icon">🚀</span>
+              <span class="info-icon"><i class="fas fa-rocket"></i></span>
               <span class="info-text">{{ partner.projects.length }} projectos</span>
             </div>
           </div>
@@ -174,7 +174,7 @@
       </p>
       <div class="cta-actions">
         <a href="/tornar-parceiro" class="cta-btn primary">
-          🤝 Tornar-se Parceiro
+          <i class="fas fa-handshake"></i> Tornar-se Parceiro
         </a>
         <a href="/contactos" class="cta-btn secondary">
           📞 Falar com a Equipa
@@ -202,7 +202,7 @@
               {{ getPartnerTypeInfo(selectedPartner.type).label }}
             </span>
             <span class="partnership-years">
-              🤝 Parceiro desde {{ selectedPartner.since }}
+              <i class="fas fa-handshake"></i> Parceiro desde {{ selectedPartner.since }}
             </span>
           </div>
         </div>
@@ -245,7 +245,7 @@
               </a>
             </div>
             <div class="contact-item">
-              <span class="contact-icon">📍</span>
+              <span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
               <span class="contact-text">{{ selectedPartner.contact.address }}</span>
             </div>
           </div>

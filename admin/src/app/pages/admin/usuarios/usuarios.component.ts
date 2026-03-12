@@ -111,31 +111,31 @@ export class UsuariosComponent implements OnInit, OnDestroy {
   ngOnInit() {
     // ✅ OUVE AS ATUALIZAÇÕES DO STORE
     this.usersSubscription = this.userStore.users$.subscribe(users => {
-      console.log('🔄 UsuariosComponent: Recebendo usuários atualizados', users.length);
+      console.log('<i class="fas fa-sync-alt"></i> UsuariosComponent: Recebendo usuários atualizados', users.length);
       this.items.set(users);
       this.totalItems.set(users.length);
       this.totalPages.set(Math.ceil(users.length / this.pageSize()));
-      
+
       // ✅ ATUALIZAR FILTERED USERS
       const term = this.searchTerm().toLowerCase();
       if (!term) {
         this.filteredUsers.set(users);
       } else {
-        this.filteredUsers.set(users.filter(user => 
+        this.filteredUsers.set(users.filter(user =>
           user.name.toLowerCase().includes(term) ||
           user.email.toLowerCase().includes(term) ||
           user.role.toLowerCase().includes(term)
         ));
       }
-      
+
       this.loading.set(false);
     });
 
     // ✅ OUVE ESTADO DAS OPERAÇÕES
     this.operationSubscription = this.userStore.operationInProgress$.subscribe(loading => {
-      console.log('🔄 UsuariosComponent: Operation loading:', loading);
+      console.log('<i class="fas fa-sync-alt"></i> UsuariosComponent: Operation loading:', loading);
       this.modalLoading.set(loading);
-      
+
       if (!loading) {
         console.log('✅ UsuariosComponent: Fechando modal...');
         this.showModal.set(false);
@@ -195,7 +195,7 @@ export class UsuariosComponent implements OnInit, OnDestroy {
       }
       formData.append('_method', 'PUT');
 
-      console.log('📤 FormData para UPDATE via Store:');
+      console.log('<i class="fas fa-paper-plane"></i> FormData para UPDATE via Store:');
       formData.forEach((value, key) => {
         console.log(`${key}:`, value);
       });
@@ -204,7 +204,7 @@ export class UsuariosComponent implements OnInit, OnDestroy {
       if (formDataObj['password'] === '' || formDataObj['password'] === null) {
         delete formDataObj['password'];
       }
-      
+
       formData = { ...formDataObj, _method: 'PUT' } as FormDataValue;
     }
 
@@ -213,7 +213,7 @@ export class UsuariosComponent implements OnInit, OnDestroy {
   }
 
   private createUser(formData: FormDataValue | FormData): void {
-    console.log('📤 Dados para CREATE via Store:', formData);
+    console.log('<i class="fas fa-paper-plane"></i> Dados para CREATE via Store:', formData);
     // ✅ CORRIGIDO: Envia diretamente sem casting
     this.userStore.createUser(formData);
   }
@@ -222,14 +222,14 @@ export class UsuariosComponent implements OnInit, OnDestroy {
     const value = (event.target as HTMLInputElement).value;
     this.searchTerm.set(value);
     this.currentPage.set(1);
-    
+
     // ✅ ATUALIZAR FILTERED USERS
     const term = value.toLowerCase();
     const items = this.items();
     if (!term) {
       this.filteredUsers.set(items);
     } else {
-      this.filteredUsers.set(items.filter(user => 
+      this.filteredUsers.set(items.filter(user =>
         user.name.toLowerCase().includes(term) ||
         user.email.toLowerCase().includes(term) ||
         user.role.toLowerCase().includes(term)

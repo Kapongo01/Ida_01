@@ -33,7 +33,7 @@ export class FeaturedComponent {
     },
     {
       id: 2,
-      icon: '🏛️',
+      icon: '<i class="fas fa-university"></i>',
       title: 'Capacitação Institucional',
       description: 'Fortalecimento das organizações rurais através de treinamento e desenvolvimento de competências.',
       highlights: [
@@ -45,7 +45,7 @@ export class FeaturedComponent {
     },
     {
       id: 3,
-      icon: '📈',
+      icon: 'fas fa-chart-line',
       title: 'Acesso ao Mercado',
       description: 'Conectamos produtores rurais aos mercados consumidores com melhores oportunidades comerciais.',
       highlights: [
@@ -57,7 +57,7 @@ export class FeaturedComponent {
     },
     {
       id: 4,
-      icon: '🎓',
+      icon: 'as fa-graduation-cap',
       title: 'Gestão do Conhecimento',
       description: 'Sistematização e compartilhamento de experiências e tecnologias para o desenvolvimento rural.',
       highlights: [
@@ -69,7 +69,7 @@ export class FeaturedComponent {
     },
     {
       id: 5,
-      icon: '💧',
+      icon: 'fas fa-tint',
       title: 'Sustentabilidade Ambiental',
       description: 'Implementação de práticas agrícolas sustentáveis e conservação dos recursos naturais.',
       highlights: [
@@ -81,7 +81,7 @@ export class FeaturedComponent {
     },
     {
       id: 6,
-      icon: '👨‍👩‍👧‍👦',
+      icon: 'fas fa-users',
       title: 'Agricultura Familiar',
       description: 'Apoio integral às famílias agricultoras com assistência técnica e financiamento adequado.',
       highlights: [

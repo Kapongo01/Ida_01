@@ -279,14 +279,14 @@
     .initiative-arrow .arrow-icon {
       transform: rotate(45deg);
       color: var(--primary-green);
-      
+
     }
 
     .initiative-features {
       max-height: 500px;
       opacity: 1;
       margin-top: 20px;
-      
+
     }
   }
 
@@ -313,6 +313,8 @@
   .icon-emoji {
     font-size: 1.8rem;
     filter: grayscale(0.1);
+    color: white; /* ícone branco */
+   // filter: none; /* remove efeito de escala de cinza se quiser */
   }
 }
 
@@ -412,7 +414,7 @@
   }
 }
 
-// CTA Section 
+// CTA Section
 .initiatives-cta {
   background: var(--text-light);
   border-radius: 20px;
@@ -485,7 +487,7 @@
       transform: translateY(-2px);
     }
   }
-} 
+}
 
 /* Responsive Adjustments */
 @media (max-width: 1200px) {

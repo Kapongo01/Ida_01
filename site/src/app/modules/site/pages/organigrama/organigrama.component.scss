@@ -106,7 +106,8 @@
 }
 
 .organigram-container {
-  background: white;
+  //background: linear-gradient(135deg, #f4f4f4 0%, #c3e4d8 100%);
+  background: linear-gradient(135deg, #f3f6f6 0%, #f8f9fa 100%);
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   border: 1px solid #e2e8f0;
@@ -218,6 +219,7 @@
 .node-icon {
   font-size: 2rem;
   flex-shrink: 0;
+  color: #059669;
 }
 
 .node-info {

@@ -14,7 +14,7 @@ on:
 
 jobs:
   backend-ci:
-    name: 🚀 Laravel CI Full Pipeline
+    name: <i class="fas fa-rocket"></i> Laravel CI Full Pipeline
     runs-on: ubuntu-latest
 
     steps:
@@ -49,7 +49,7 @@ jobs:
           cd backend
           composer install --no-interaction --prefer-dist --optimize-autoloader
 
-      - name: 🔄 Dump Autoload (PSR-4 safe)
+      - name: <i class="fas fa-sync-alt"></i> Dump Autoload (PSR-4 safe)
         run: |
           cd backend
           composer dump-autoload -o
@@ -85,4 +85,4 @@ jobs:
           php artisan test
 
       - name: ✅ CI Completed
-        run: echo "🚀 Backend CI finalizado com sucesso!"
+        run: echo "<i class="fas fa-rocket"></i> Backend CI finalizado com sucesso!"

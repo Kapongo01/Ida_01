@@ -56,7 +56,7 @@
         <div class="filter-group">
           <label class="filter-label">Categoria</label>
           <select [(ngModel)]="selectedCategory" class="filter-select" (change)="aplicarFiltros()">
-            <option value="all">🎯 Todas as Categorias</option>
+            <option value="all"><i class="fas fa-bullseye"></i> Todas as Categorias</option>
             <option value="feira">🏆 Feira</option>
             <option value="congresso">🎓 Congresso</option>
             <option value="workshop">🔧 Workshop</option>
@@ -72,7 +72,7 @@
           <select [(ngModel)]="selectedStatus" class="filter-select" (change)="aplicarFiltros()">
             <option value="all">📅 Todos</option>
             <option value="proximo">⏰ Próximos</option>
-            <option value="decorrer">🎯 Em Curso</option>
+            <option value="decorrer"><i class="fas fa-bullseye"></i> Em Curso</option>
             <option value="realizado">✅ Realizados</option>
             <option value="cancelado">❌ Cancelados</option>
           </select>
@@ -94,7 +94,7 @@
             <option value="proximos">📅 Próximos Primeiro</option>
             <option value="recentes">🆕 Mais Recentes</option>
             <option value="titulo">🔤 Título A-Z</option>
-            <option value="participantes">👥 Mais Participantes</option>
+            <option value="participantes"><i class="fas fa-users"></i> Mais Participantes</option>
           </select>
         </div>
 
@@ -115,7 +115,7 @@
         </span>
 
         <span *ngIf="selectedLocation !== 'all'" class="filter-tag">
-          📍 {{ selectedLocation }}
+          <i class="fas fa-map-marker-alt"></i> {{ selectedLocation }}
           <button (click)="selectedLocation = 'all'; aplicarFiltros()">×</button>
         </span>
       </div>
@@ -138,7 +138,7 @@
           📅 Exportar Calendário
         </button>
         <button class="export-btn" (click)="alternarVista()" style="margin-left: 10px;">
-          {{ vistaCalendario ? '📋 Vista em Lista' : '📅 Vista em Calendário' }}
+          {{ vistaCalendario ? '<i class="fas fa-clipboard-list"></i> Vista em Lista' : '📅 Vista em Calendário' }}
         </button>
       </div>
     </div>
@@ -224,11 +224,11 @@
           <!-- Event Meta -->
           <div class="project-meta">
             <div class="meta-item">
-              <span class="meta-icon">📍</span>
+              <span class="meta-icon"><i class="fas fa-map-marker-alt"></i></span>
               <span class="meta-text">{{ evento.online ? 'Online' : evento.local }}</span>
             </div>
             <div class="meta-item">
-              <span class="meta-icon">👥</span>
+              <span class="meta-icon"><i class="fas fa-users"></i></span>
               <span class="meta-text">{{ evento.inscritos }} inscritos</span>
             </div>
             <div class="meta-item">
@@ -288,7 +288,7 @@
       </p>
       <div class="cta-actions">
         <button class="cta-btn primary" (click)="sugerirEvento()">
-          🎯 Sugerir Evento
+          <i class="fas fa-bullseye"></i> Sugerir Evento
         </button>
         <a href="/contactos" class="cta-btn secondary">
           📞 Falar com a Equipa
@@ -356,13 +356,13 @@
               </span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">📍 Localização</span>
+              <span class="detail-label"><i class="fas fa-map-marker-alt"></i> Localização</span>
               <span class="detail-value">
                 {{ selectedEvent.online ? '🌐 Evento Online' : selectedEvent.local }}
               </span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">🎯 Categoria</span>
+              <span class="detail-label"><i class="fas fa-bullseye"></i> Categoria</span>
               <span class="detail-value">
                 {{ getCategoryIcon(selectedEvent.categoria) }}
                 {{ getCategoryLabel(selectedEvent.categoria) }}
@@ -377,7 +377,7 @@
               <span class="detail-value">{{ selectedEvent.organizador }}</span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">👥 Vagas</span>
+              <span class="detail-label"><i class="fas fa-users"></i> Vagas</span>
               <span class="detail-value">{{ selectedEvent.vagas }} participantes</span>
             </div>
           </div>
@@ -439,7 +439,7 @@
               *ngIf="selectedEvent.status === 'proximo' || selectedEvent.status === 'decorrer'"
               (click)="inscreverEvento(selectedEvent)"
               [disabled]="selectedEvent.inscrito || selectedEvent.inscritos >= selectedEvent.vagas">
-        {{ selectedEvent.inscrito ? '✅ Inscrito' : '🎯 Inscrever-se' }}
+        {{ selectedEvent.inscrito ? '✅ Inscrito' : '<i class="fas fa-bullseye"></i> Inscrever-se' }}
       </button>
       <button class="btn primary" (click)="compartilharEvento(selectedEvent)">
         🔗 Compartilhar

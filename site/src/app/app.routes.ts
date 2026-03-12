@@ -12,7 +12,7 @@ export const routes: Routes = [
         loadChildren: () =>
           import('./modules/site/site.routes').then(m => m.SITE_ROUTES),
       },
-      
+
     ],
   },
 

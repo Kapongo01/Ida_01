@@ -261,6 +261,7 @@
 .organ-icon {
   font-size: 2rem;
   margin-bottom: 1rem;
+
 }
 
 .structure-list {
@@ -332,7 +333,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   margin-top: 3rem;
-  
+
 }
 
 .document-card {
@@ -357,6 +358,7 @@
 .document-icon {
   font-size: 3rem;
   margin-bottom: 1rem;
+  color: #059669;
 }
 
 .document-card h3 {

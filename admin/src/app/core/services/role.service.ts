@@ -31,7 +31,7 @@ export class RoleService {
       return of(this.rolesCache);
     }
 
-    console.log('👥 [RoleService] Buscando roles da API...');
+    console.log('<i class="fas fa-users"></i> [RoleService] Buscando roles da API...');
 
     // Tenta buscar da API - ajuste a URL conforme sua API Laravel
     return this.http.get<{data: Role[]}>(`${this.apiUrl}/v1/roles`).pipe(

@@ -35,6 +35,7 @@ interface Category {
   styleUrls: ['./news.component.scss']
 })
 export class NewsComponent {
+
   pageData = {
     hero: {
       title: 'Notícias do IDA',
@@ -42,6 +43,54 @@ export class NewsComponent {
       backgroundImage: 'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80'
     }
   };
+
+// HERO
+
+currentIndex = 0;
+interval: any;
+
+
+slides = [
+  {
+    image: 'assets/hero/tec-agro1.jpg',
+    title: 'Agricultura Inteligente em Angola',
+    subtitle: 'Tecnologia a impulsionar o campo'
+  },
+  {
+    image: 'assets/hero/tec-agro2.jpg',
+    title: 'Novos Projetos do IDA',
+    subtitle: 'Desenvolvimento rural sustentável'
+  },
+  {
+    image: 'assets/hero/tec-agro3.jpg',
+    title: 'Inovação no Setor Agrícola',
+    subtitle: 'Sensores e automação no campo'
+  }
+];
+
+ngOnInit() {
+  this.startAutoSlide();
+}
+
+ngOnDestroy() {
+  clearInterval(this.interval);
+}
+
+startAutoSlide() {
+  this.interval = setInterval(() => {
+    this.nextSlide();
+  }, 5000);
+}
+
+nextSlide() {
+  this.currentIndex = (this.currentIndex + 1) % this.slides.length;
+}
+
+prevSlide() {
+  this.currentIndex =
+    (this.currentIndex - 1 + this.slides.length) % this.slides.length;
+}
+
 
   // Filtros e pesquisa
   searchTerm: string = '';
@@ -60,7 +109,7 @@ export class NewsComponent {
       author: 'Ministério da Agricultura',
       date: '2024-01-15',
       readTime: '3 min',
-      image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      image: 'assets/hero/pessoas-africanas-colhendo-legumes.jpg',
       featured: true,
       tags: ['Crédito', 'Agricultura Familiar', 'Financiamento'],
       views: 1245,
@@ -75,7 +124,7 @@ export class NewsComponent {
       author: 'Departamento de Pesquisa',
       date: '2024-01-12',
       readTime: '4 min',
-      image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      image: 'assets/hero/tec-agro2.jpg',
       featured: true,
       tags: ['Tecnologia', 'Irrigação', 'Inovação'],
       views: 987,
@@ -90,7 +139,7 @@ export class NewsComponent {
       author: 'Comité de Eventos IDA',
       date: '2024-01-10',
       readTime: '2 min',
-      image: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      image: 'assets/hero/W-A.jpg',
       featured: false,
       tags: ['Workshop', 'Sustentabilidade', 'Evento'],
       views: 456,
@@ -105,7 +154,7 @@ export class NewsComponent {
       author: 'Associação de Cafeicultores',
       date: '2024-01-08',
       readTime: '3 min',
-      image: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      image: 'assets/hero/cafe.jpg',
       featured: false,
       tags: ['Café', 'Produção', 'Recorde'],
       views: 789,
@@ -120,7 +169,7 @@ export class NewsComponent {
       author: 'Ministério do Comércio',
       date: '2024-01-05',
       readTime: '2 min',
-      image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      image: 'assets/hero/politica-expo-agro.png',
       featured: false,
       tags: ['Exportação', 'Política', 'Comércio'],
       views: 634,
@@ -135,7 +184,7 @@ export class NewsComponent {
       author: 'Departamento de Energia',
       date: '2024-01-03',
       readTime: '4 min',
-      image: 'https://images.unsplash.com/photo-1509391366360-2e959784a276?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      image: 'assets/hero/solar.jpg',
       featured: false,
       tags: ['Energia Solar', 'Sustentabilidade', 'Comunidades'],
       views: 523,
@@ -150,7 +199,7 @@ export class NewsComponent {
       author: 'Comité da Feira',
       date: '2024-01-02',
       readTime: '2 min',
-      image: 'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      image: 'assets/hero/IMG-.jpg',
       featured: false,
       tags: ['Feira', 'Internacional', 'Evento'],
       views: 412,
@@ -165,7 +214,7 @@ export class NewsComponent {
       author: 'Departamento de TI',
       date: '2023-12-28',
       readTime: '3 min',
-      image: 'https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+      image: 'assets/hero/aplicativos-agro.png',
       featured: false,
       tags: ['App', 'Tecnologia', 'Connect'],
       views: 891,
@@ -175,12 +224,12 @@ export class NewsComponent {
 
   // CATEGORIAS COM PROPRIEDADE COLOR ADICIONADA
   categories: Category[] = [
-    { value: 'all', label: 'Todas Categorias', icon: '📰', color: 'default' },
-    { value: 'agriculture', label: 'Agricultura', icon: '🌾', color: 'green' },
-    { value: 'technology', label: 'Tecnologia', icon: '💻', color: 'blue' },
-    { value: 'policy', label: 'Políticas', icon: '🏛️', color: 'purple' },
-    { value: 'sustainability', label: 'Sustentabilidade', icon: '🌿', color: 'teal' },
-    { value: 'events', label: 'Eventos', icon: '🎪', color: 'orange' }
+    { value: 'all', label: 'Todas Categorias', icon: '', color: 'default' },
+    { value: 'agriculture', label: 'Agricultura', icon: '', color: 'green' },
+    { value: 'technology', label: 'Tecnologia', icon: '', color: 'blue' },
+    { value: 'policy', label: 'Políticas', icon: '', color: 'purple' },
+    { value: 'sustainability', label: 'Sustentabilidade', icon: '', color: 'teal' },
+    { value: 'events', label: 'Eventos', icon: '', color: 'orange' }
   ];
 
   periods = [

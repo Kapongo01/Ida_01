@@ -3,7 +3,7 @@
 
     <!-- Header Section -->
     <div class="news-header">
-      
+
       <h2 class="section-title">
         Últimas Notícias
       </h2>
@@ -28,7 +28,9 @@
             <img [src]="news.image" [alt]="news.title" class="news-img">
             <div class="featured-overlay"></div>
             <div class="featured-badge">
-              <span class="badge-icon">⭐</span>
+              <span class="badge-icon">
+  <i class="fas fa-star"></i>
+</span>
               Destaque
             </div>
           </div>
@@ -67,11 +69,11 @@
 
               <div class="news-actions">
                 <button class="share-btn">
-                  <span class="btn-icon">📤</span>
+                  <span class="btn-icon"><i class="fas fa-paper-plane"></i></span>
                   Partilhar
                 </button>
                 <button class="read-btn">
-                  <span class="btn-icon">📖</span>
+                  <span class="btn-icon"><i class="fas fa-book-open"></i></span>
                   Ler Mais
                 </button>
               </div>
@@ -128,11 +130,11 @@
 
             <div class="news-actions">
               <button class="share-btn">
-                <span class="btn-icon">📤</span>
+                <span class="btn-icon"><i class="fas fa-paper-plane"></i></span>
                 Partilhar
               </button>
               <button class="read-btn">
-                <span class="btn-icon">📖</span>
+                <span class="btn-icon"><i class="fas fa-book-open"></i></span>
                 Ler Mais
               </button>
             </div>
@@ -156,7 +158,7 @@
     <!-- Load More Button -->
     <div class="news-actions" *ngIf="!showAllNews && filteredNews.length >= 4">
       <button class="load-more-btn" (click)="toggleShowAll()">
-        <span class="btn-icon">📰</span>
+        <span class="btn-icon"><i class="fas fa-newspaper"></i></span>
         Carregar Mais Notícias
       </button>
     </div>
@@ -185,7 +187,7 @@
 
         <div class="partner-card from-right">
           <img src="assets/hero/transferirbm.jpg" alt="Parceiro 3" />
-          <span class="fonte">BANCO MUNDIAL</span>
+          <span class="fonte">Banco Mundial</span>
         </div>
 
         <div class="partner-card from-right">

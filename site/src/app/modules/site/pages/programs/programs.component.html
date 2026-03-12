@@ -28,7 +28,7 @@
 
       <!-- Search Bar -->
       <div class="search-box">
-        <div class="search-icon">🔍</div>
+        <i class="fa-solid fa-search"></i>
         <input
           type="text"
           [(ngModel)]="searchTerm"
@@ -45,7 +45,7 @@
           <label class="filter-label">Categoria</label>
           <select [(ngModel)]="selectedCategory" class="filter-select">
             <option *ngFor="let cat of categories" [value]="cat.value">
-              {{ cat.icon }} {{ cat.label }}
+               {{ cat.label }}
             </option>
           </select>
         </div>
@@ -55,7 +55,7 @@
           <label class="filter-label">Estado</label>
           <select [(ngModel)]="selectedStatus" class="filter-select">
             <option *ngFor="let status of statuses" [value]="status.value">
-              {{ status.icon }} {{ status.label }}
+               {{ status.label }}
             </option>
           </select>
         </div>
@@ -104,7 +104,7 @@
       </h2>
       <div class="results-actions">
         <button class="export-btn">
-          📊 Exportar Lista
+          <i class="fa-solid fa-chart-column"></i> Exportar Lista
         </button>
       </div>
     </div>
@@ -119,17 +119,17 @@
         <!-- Program Header -->
         <div class="program-header">
           <div class="program-icon">
-            <span class="icon-emoji">{{ program.icon }}</span>
+            <i [class]="program.icon"></i>
           </div>
 
           <div class="program-badges">
             <div class="status-badge" [class]="'status-' + getStatusInfo(program.status).color">
-              {{ getStatusInfo(program.status).icon }}
+              <i [class]="getStatusInfo(program.status).icon"></i>
               {{ getStatusInfo(program.status).label }}
             </div>
 
             <div class="category-badge" [class]="'category-' + getCategoryInfo(program.category).color">
-              {{ getCategoryInfo(program.category).icon }}
+              <i [class]="getCategoryInfo(program.category).icon"></i>
               {{ getCategoryInfo(program.category).label }}
             </div>
           </div>
@@ -158,15 +158,15 @@
           <!-- Program Meta -->
           <div class="program-meta">
             <div class="meta-item">
-              <span class="meta-icon">⏱️</span>
+              <i class="fa-regular fa-clock"></i>
               <span class="meta-text">{{ program.duration }}</span>
             </div>
             <div class="meta-item">
-              <span class="meta-icon">👥</span>
+              <i class="fa-solid fa-users"></i>
               <span class="meta-text">{{ program.beneficiaries }}</span>
             </div>
             <div class="meta-item">
-              <span class="meta-icon">💰</span>
+              <i class="fa-solid fa-money-bill"></i>
               <span class="meta-text">{{ program.budget }}</span>
             </div>
           </div>
@@ -213,7 +213,7 @@
 
     <!-- No Results -->
     <div *ngIf="filteredPrograms.length === 0" class="no-results">
-      <div class="no-results-icon">🔍</div>
+      <i class="fa-solid fa-magnifying-glass"></i>
       <h3>Nenhum programa encontrado</h3>
       <p>Tente ajustar os filtros ou termos de pesquisa</p>
       <button class="clear-filters-btn" (click)="clearFilters()">
@@ -235,13 +235,13 @@
       </p>
       <div class="cta-actions">
         <a href="/candidaturas" class="cta-btn primary">
-          📝 Inscrever-se num Programa
+          <i class="fa-regular fa-pen-to-square"></i> Inscrever-se num Programa
         </a>
         <a href="/duvidas" class="cta-btn secondary">
-          ❓ Perguntas Frequentes
+          <i class="fa-regular fa-circle-question"></i> Perguntas Frequentes
         </a>
         <a href="/contactos" class="cta-btn outline">
-          📞 Falar com Consultor
+          <i class="fa-solid fa-phone"></i> Falar com Consultor
         </a>
       </div>
     </div>
@@ -256,7 +256,7 @@
     <div class="modal-header">
       <div class="modal-title-section">
         <div class="program-icon-large">
-          <span class="icon-emoji">{{ selectedProgram.icon }}</span>
+         <i [class]="selectedProgram.icon"></i>
         </div>
         <div>
           <h2 class="modal-title">{{ selectedProgram.title }}</h2>
@@ -357,7 +357,7 @@
           <h3>Cobertura Geográfica</h3>
           <div class="coverage-list">
             <span *ngFor="let area of selectedProgram.coverage" class="coverage-item">
-              📍 {{ area }}
+              <i class="fas fa-map-marker-alt"></i> {{ area }}
             </span>
           </div>
         </div>

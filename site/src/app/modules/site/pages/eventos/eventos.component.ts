@@ -267,7 +267,7 @@ export class EventosComponent implements OnInit {
       'dia-campo': '🌾',
       'seminario': '💬'
     };
-    return icons[categoria] || '🎯';
+    return icons[categoria] || '<i class="fas fa-bullseye"></i>';
   }
 
   getCategoryLabel(categoria: string): string {
@@ -285,7 +285,7 @@ export class EventosComponent implements OnInit {
   getStatusIcon(status: string): string {
     const icons: {[key: string]: string} = {
       'proximo': '⏰',
-      'decorrer': '🎯',
+      'decorrer': '<i class="fas fa-bullseye"></i>',
       'realizado': '✅',
       'cancelado': '❌'
     };
@@ -319,9 +319,9 @@ export class EventosComponent implements OnInit {
   getActionButtonText(evento: Evento): string {
     if (evento.inscrito) return '✅ Inscrito';
     if (evento.inscritos >= evento.vagas) return '❌ Lotado';
-    if (evento.status === 'proximo') return '🎯 Inscrever-se';
-    if (evento.status === 'decorrer') return '🎯 Participar';
-    return '📋 Ver Detalhes';
+    if (evento.status === 'proximo') return '<i class="fas fa-bullseye"></i> Inscrever-se';
+    if (evento.status === 'decorrer') return '<i class="fas fa-bullseye"></i> Participar';
+    return '<i class="fas fa-clipboard-list"></i> Ver Detalhes';
   }
 
   // Métodos de estatísticas

@@ -35,6 +35,9 @@ interface Program {
   styleUrls: ['./programs.component.scss']
 })
 export class ProgramsComponent {
+
+
+
   // Dados da página
   pageData = {
     hero: {
@@ -48,7 +51,7 @@ export class ProgramsComponent {
         { number: '15+', label: 'Programas Activos' },
         { number: '120K+', label: 'Agricultores Beneficiados' },
         { number: '18', label: 'Províncias Cobertas' },
-        { number: 'R$ 1.8Bi', label: 'Investimento Anual' }
+        { number: 'KZ 1.8B', label: 'Investimento Anual' }
       ]
     }
   };
@@ -69,7 +72,7 @@ export class ProgramsComponent {
       category: 'development',
       status: 'active',
       duration: '5 anos',
-      budget: 'R$ 500.000.000',
+      budget: 'KZ 500.000.000',
       beneficiaries: '50.000 famílias',
       coverage: ['Todas as províncias', 'Ênfase em zonas rurais'],
       objectives: [
@@ -82,7 +85,7 @@ export class ProgramsComponent {
         '45.000 famílias já beneficiadas',
         '35% de aumento médio na produtividade',
         '2.500 associações formadas',
-        'R$ 120M em crédito concedido'
+        'KZ 120M em crédito concedido'
       ],
       requirements: [
         'Ser agricultor familiar',
@@ -92,7 +95,7 @@ export class ProgramsComponent {
       ],
       partners: ['MINAGRIF', 'BDA', 'Associações de Produtores'],
       image: 'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-      icon: '👨‍👩‍👧‍👦',
+      icon: 'fa-solid fa-people-group',
       progress: 85,
       startDate: '2022-01-01',
       endDate: '2026-12-31'
@@ -105,7 +108,7 @@ export class ProgramsComponent {
       category: 'training',
       status: 'active',
       duration: '4 anos',
-      budget: 'R$ 200.000.000',
+      budget: 'KZ 200.000.000',
       beneficiaries: '120.000 agricultores',
       coverage: ['18 províncias', '500 comunidades'],
       objectives: [
@@ -128,7 +131,7 @@ export class ProgramsComponent {
       ],
       partners: ['INIA', 'Universidades', 'ONGs Locais'],
       image: 'https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-      icon: '🌾',
+      icon: 'fa-solid fa-wheat-awn',
       progress: 70,
       startDate: '2023-03-01',
       endDate: '2026-12-31'
@@ -141,7 +144,7 @@ export class ProgramsComponent {
       category: 'sustainability',
       status: 'active',
       duration: '5 anos',
-      budget: 'R$ 350.000.000',
+      budget: 'KZ 350.000.000',
       beneficiaries: '300.000 pessoas',
       coverage: ['Províncias com insegurança alimentar', 'Zonas semiáridas'],
       objectives: [
@@ -164,7 +167,7 @@ export class ProgramsComponent {
       ],
       partners: ['PAM', 'FAO', 'MINSA'],
       image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-      icon: '🛡️',
+      icon: 'fa-solid fa-shield-halved',
       progress: 65,
       startDate: '2022-06-01',
       endDate: '2026-12-31'
@@ -177,7 +180,7 @@ export class ProgramsComponent {
       category: 'infrastructure',
       status: 'active',
       duration: '6 anos',
-      budget: 'R$ 800.000.000',
+      budget: 'KZ 800.000.000',
       beneficiaries: '500 comunidades',
       coverage: ['Todas as províncias', 'Prioridade zonas produtoras'],
       objectives: [
@@ -200,7 +203,7 @@ export class ProgramsComponent {
       ],
       partners: ['MINOT', 'Governos Provinciais', 'Comunidades'],
       image: 'https://images.unsplash.com/photo-1574943320219-553eb213f72d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-      icon: '🏗️',
+      icon: 'fa-solid fa-building',
       progress: 55,
       startDate: '2021-01-01',
       endDate: '2026-12-31'
@@ -213,7 +216,7 @@ export class ProgramsComponent {
       category: 'training',
       status: 'active',
       duration: '4 anos',
-      budget: 'R$ 120.000.000',
+      budget: 'KZ 120.000.000',
       beneficiaries: '5.000 técnicos',
       coverage: ['Centros regionais', 'Formação descentralizada'],
       objectives: [
@@ -236,7 +239,7 @@ export class ProgramsComponent {
       ],
       partners: ['Universidades', 'Escolas Agrárias', 'ONGs Internacionais'],
       image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-      icon: '🎓',
+      icon: 'fa-solid fa-graduation-cap',
       progress: 80,
       startDate: '2023-01-15',
       endDate: '2026-12-31'
@@ -249,7 +252,7 @@ export class ProgramsComponent {
       category: 'research',
       status: 'active',
       duration: '5 anos',
-      budget: 'R$ 180.000.000',
+      budget: 'KZ 180.000.000',
       beneficiaries: 'Todos os produtores',
       coverage: ['Centros de pesquisa', 'Campos experimentais'],
       objectives: [
@@ -272,7 +275,7 @@ export class ProgramsComponent {
       ],
       partners: ['INIA', 'Universidades', 'Centros Internacionais'],
       image: 'https://images.unsplash.com/photo-1464226184884-fa280b87c399?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-      icon: '🔬',
+      icon: 'fa-solid fa-flask',
       progress: 60,
       startDate: '2022-09-01',
       endDate: '2026-12-31'
@@ -285,7 +288,7 @@ export class ProgramsComponent {
       category: 'development',
       status: 'upcoming',
       duration: '3 anos',
-      budget: 'R$ 90.000.000',
+      budget: 'KZ 90.000.000',
       beneficiaries: '10.000 jovens',
       coverage: ['Todo o território nacional', 'Foco em áreas urbanas e rurais'],
       objectives: [
@@ -303,7 +306,7 @@ export class ProgramsComponent {
       ],
       partners: ['INEFOP', 'Bancos Comerciais', 'Incubadoras'],
       image: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-      icon: '🚀',
+      icon: 'fa-solid fa-rocket',
       startDate: '2024-09-01',
       endDate: '2027-08-31'
     },
@@ -315,7 +318,7 @@ export class ProgramsComponent {
       category: 'sustainability',
       status: 'completed',
       duration: '4 anos',
-      budget: 'R$ 150.000.000',
+      budget: 'KZ 150.000.000',
       beneficiaries: '25.000 agricultores',
       coverage: ['Biomas diversos', 'Sistemas de produção variados'],
       objectives: [
@@ -338,7 +341,7 @@ export class ProgramsComponent {
       ],
       partners: ['GEF', 'PNUD', 'Organizações Ambientais'],
       image: 'https://images.unsplash.com/photo-1416879595882-3373a0480b5b?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80',
-      icon: '🌿',
+      icon: 'fa-solid fa-leaf',
       progress: 100,
       startDate: '2019-01-01',
       endDate: '2022-12-31'
@@ -347,20 +350,20 @@ export class ProgramsComponent {
 
   // Categorias disponíveis
   categories = [
-    { value: 'all', label: 'Todas Categorias', icon: '📁' },
-    { value: 'development', label: 'Desenvolvimento', icon: '🚀' },
-    { value: 'training', label: 'Capacitação', icon: '🎓' },
-    { value: 'infrastructure', label: 'Infraestrutura', icon: '🏗️' },
-    { value: 'sustainability', label: 'Sustentabilidade', icon: '🌿' },
-    { value: 'research', label: 'Investigação', icon: '🔬' }
+    { value: 'all', label: 'Todas Categorias', icon: 'fa-regular fa-folder' },
+    { value: 'development', label: 'Desenvolvimento', icon: 'fa-solid fa-rocket' },
+    { value: 'training', label: 'Capacitação', icon: 'fa-solid fa-graduation-cap' },
+    { value: 'infrastructure', label: 'Infraestrutura', icon: 'fa-solid fa-building' },
+    { value: 'sustainability', label: 'Sustentabilidade', icon: 'fa-solid fa-leaf' },
+    { value: 'research', label: 'Investigação', icon: 'fa-solid fa-flask' }
   ];
 
   // Estados disponíveis
   statuses = [
-    { value: 'all', label: 'Todos Estados', icon: '📊' },
-    { value: 'active', label: 'Activos', icon: '🟢' },
-    { value: 'completed', label: 'Concluídos', icon: '✅' },
-    { value: 'upcoming', label: 'Em Breve', icon: '📅' }
+    { value: 'all', label: 'Todos Estados', icon: 'fa-solid fa-chart-column' },
+    { value: 'active', label: 'Activos', icon: 'fa-solid fa-circle' },
+    { value: 'completed', label: 'Concluídos', icon: 'fa-solid fa-check' },
+    { value: 'upcoming', label: 'Em Breve', icon: 'fa-solid fa-calendar' }
   ];
 
   // Opções de ordenação
@@ -420,7 +423,7 @@ export class ProgramsComponent {
 
   // Parse budget string to number
   private parseBudget(budget: string): number {
-    const clean = budget.replace('R$ ', '').replace('.', '').replace(',', '.');
+    const clean = budget.replace('KZ ', '').replace('.', '').replace(',', '.');
     return parseFloat(clean) || 0;
   }
 
@@ -449,7 +452,7 @@ export class ProgramsComponent {
   // Get category info
   getCategoryInfo(category: ProgramCategory) {
     const categoryMap = {
-      'development': { label: 'Desenvolvimento', color: 'purple', icon: '🚀' },
+      'development': { label: 'Desenvolvimento', color: 'purple', icon: '<i class="fas fa-rocket"></i>' },
       'training': { label: 'Capacitação', color: 'blue', icon: '🎓' },
       'infrastructure': { label: 'Infraestrutura', color: 'orange', icon: '🏗️' },
       'sustainability': { label: 'Sustentabilidade', color: 'green', icon: '🌿' },
@@ -481,4 +484,5 @@ export class ProgramsComponent {
   applyToProgram(program: Program) {
     alert(`Candidatura ao programa "${program.title}" enviada com sucesso!`);
   }
+
 }

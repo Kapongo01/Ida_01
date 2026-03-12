@@ -8,7 +8,7 @@
         <div class="footer-column">
           <img [src]="footerData.logo.src" [alt]="footerData.logo.alt" class="logo-img">
           <div class="logo-text mt-2">{{ footerData.logo.text }}</div>
-          <p class="footer-description">{{ footerData.description }}</p> 
+          <p class="footer-description">{{ footerData.description }}</p>
 
           <div class="social-icons">
             <a *ngFor="let social of footerData.socialMedia"
@@ -47,15 +47,15 @@
         <div class="footer-column">
           <h4 class="footer-title">Contactos</h4>
           <div class="contact-line">
-            <span class="contact-icon">📍</span>
+        <span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
             {{ footerData.contact.address }}
           </div>
           <div class="contact-line">
-            <span class="contact-icon">📞</span>
+            <span class="contact-icon"><i class="fas fa-phone"></i></span>
             {{ footerData.contact.phone }}
           </div>
           <div class="contact-line">
-            <span class="contact-icon">✉️</span>
+            <span class="contact-icon"><i class="fas fa-envelope"></i></span>
             {{ footerData.contact.email }}
           </div>
         </div>

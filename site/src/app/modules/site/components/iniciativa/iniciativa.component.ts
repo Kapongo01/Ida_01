@@ -24,7 +24,7 @@ export class IniciativaComponent {
     initiatives: [
       {
         id: 1,
-        icon: '🎯',
+        icon: 'fas fa-bullseye',
         title: 'Nossa Missão',
         description: 'Promover o desenvolvimento agrário sustentável através da implementação de políticas, programas e projetos inovadores.',
         features: [
@@ -32,12 +32,12 @@ export class IniciativaComponent {
           'Melhorar a segurança alimentar',
           'Elevar a qualidade de vida rural',
           'Implementar políticas agrícolas eficazes' */
-        ], 
+        ],
         status: 'active'
       },
       {
         id: 2,
-        icon: '👁️',
+        icon: 'fas fa-eye',
         title: 'Nossa Visão',
         description: 'Ser referência nacional no desenvolvimento agrário, contribuindo para uma Angola auto-suficiente em produção agrícola.',
         features: [
@@ -50,7 +50,7 @@ export class IniciativaComponent {
       },
       {
         id: 3,
-        icon: '💎',
+        icon: 'fas fa-gem',
         title: 'Nossos Valores',
         description: 'Princípios éticos e profissionais que orientam todas as nossas ações institucionais.',
         features: [
@@ -63,7 +63,7 @@ export class IniciativaComponent {
       },
       {
         id: 4,
-        icon: '🏛️',
+        icon: 'fas fa-university',
         title: 'Nossa História',
         description: '15 anos de experiência e dedicação ao desenvolvimento rural sustentável em Angola.',
         features: [

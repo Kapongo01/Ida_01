@@ -81,15 +81,15 @@ export class PerfilComponent implements OnInit, OnDestroy {
 
   ngOnInit() {
     this.userSubscription = this.userStore.currentUser$.subscribe(user => {
-      console.log('🔄 Perfil: Usuário atualizado via Store', user?.name);
+      console.log('<i class="fas fa-sync-alt"></i> Perfil: Usuário atualizado via Store', user?.name);
       this.updateProfileFromUser(user);
     });
 
     this.eventSubscription = this.eventService.events$.subscribe(event => {
-      console.log('🎯 Perfil: Recebeu evento', event.type);
-      
+      console.log('<i class="fas fa-bullseye"></i> Perfil: Recebeu evento', event.type);
+
       if (event.type === EventService.CURRENT_USER_UPDATED) {
-        console.log('🔄 Perfil: Atualizando via evento', (event.payload as User)?.name);
+        console.log('<i class="fas fa-sync-alt"></i> Perfil: Atualizando via evento', (event.payload as User)?.name);
         this.updateProfileFromUser(event.payload as User);
       }
     });

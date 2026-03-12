@@ -165,14 +165,14 @@ export class VideosComponent {
     }
   ];
 
-  categories: Category[] = [
-    { value: 'all', label: 'Todas Categorias', icon: '📹', color: 'default' },
-    { value: 'tutorials', label: 'Tutoriais', icon: '🎓', color: 'blue' },
-    { value: 'reports', label: 'Reportagens', icon: '📰', color: 'green' },
-    { value: 'interviews', label: 'Entrevistas', icon: '🎤', color: 'purple' },
-    { value: 'events', label: 'Eventos', icon: '🎪', color: 'orange' },
-    { value: 'technology', label: 'Tecnologia', icon: '💻', color: 'teal' }
-  ];
+categories: Category[] = [
+  { value: 'all', label: 'Todas Categorias', icon: 'fas fa-video', color: 'default' },
+  { value: 'tutorials', label: 'Tutoriais', icon: 'fas fa-graduation-cap', color: 'blue' },
+  { value: 'reports', label: 'Reportagens', icon: 'fas fa-newspaper', color: 'green' },
+  { value: 'interviews', label: 'Entrevistas', icon: 'fas fa-microphone', color: 'purple' },
+  { value: 'events', label: 'Eventos', icon: 'fas fa-calendar-alt', color: 'orange' },
+  { value: 'technology', label: 'Tecnologia', icon: 'fas fa-laptop', color: 'teal' }
+];
 
   sortOptions = [
     { value: 'newest', label: 'Mais Recentes' },

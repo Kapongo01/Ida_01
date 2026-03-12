@@ -42,14 +42,14 @@ export class PhotosComponent {
   lightboxActive: boolean = false;
   currentPhotoIndex: number = 0;
 
-  categories: Category[] = [
-    { value: 'all', label: 'Todos os Álbuns', icon: '📸' },
-    { value: 'projects', label: 'Projectos', icon: '🚜' },
-    { value: 'events', label: 'Eventos', icon: '🎪' },
-    { value: 'training', label: 'Formações', icon: '🎓' },
-    { value: 'infrastructure', label: 'Infraestruturas', icon: '🏗️' },
-    { value: 'community', label: 'Comunidades', icon: '👨‍👩‍👧‍👦' }
-  ];
+categories: Category[] = [
+  { value: 'all', label: 'Todos os Álbuns', icon: 'fas fa-camera' },
+  { value: 'projects', label: 'Projectos', icon: 'fas fa-tractor' },
+  { value: 'events', label: 'Eventos', icon: 'fas fa-calendar-alt' },
+  { value: 'training', label: 'Formações', icon: 'fas fa-graduation-cap' },
+  { value: 'infrastructure', label: 'Infraestruturas', icon: 'fas fa-hard-hat' },
+  { value: 'community', label: 'Comunidades', icon: 'fas fa-users' }
+];
 
   albums: PhotoAlbum[] = [
     {
@@ -57,15 +57,15 @@ export class PhotosComponent {
       title: 'Inauguração do Centro de Formação Agrária',
       description: 'Cerimónia de inauguração do novo centro de formação em técnicas agrícolas modernas',
       category: 'infrastructure',
-      coverImage: 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-      photoCount: 24,
+      coverImage: 'assets/galeria/fotos/centro_de_formacao/centro.jpg',
+      photoCount: 10,
       date: '2024-01-15',
       featured: true,
       photos: [
-        'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1560493676-04071c5f467b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1586771107445-d3ca888129ff?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1585829365295-ab7cd400c167?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+        'assets/galeria/fotos/centro_de_formacao/transformacaoagricola.jpg',
+        'assets/galeria/fotos/centro_de_formacao/cursooperadormaquina.jpg',
+        'assets/galeria/fotos/centro_de_formacao/formacaoagricolacolheita.png',
+        'assets/galeria/fotos/centro_de_formacao/institutoMedioAgrarioHuambo.jpg'
       ]
     },
     {
@@ -73,13 +73,15 @@ export class PhotosComponent {
       title: 'Workshop de Agricultura Sustentável',
       description: 'Formação prática sobre técnicas de agricultura sustentável para pequenos produtores',
       category: 'training',
-      coverImage: 'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-      photoCount: 18,
+      coverImage: 'assets/galeria/fotos/workshop/fertilizantes-e-agrominerais.jpg',
+      photoCount: 14,
       date: '2024-01-12',
       featured: true,
       photos: [
-        'https://images.unsplash.com/photo-1581579438747-1dc8d17bbce4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
-        'https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+        'assets/galeria/fotos/workshop/ecoangola.jpg',
+        'assets/galeria/fotos/workshop/cafecuanzanorte.jpeg',
+        'assets/galeria/fotos/workshop/triobo_sustentavel.jpg',
+        'assets/galeria/fotos/workshop/IMG_8865.jpg'
       ]
     },
     {
@@ -87,12 +89,14 @@ export class PhotosComponent {
       title: 'Projecto de Irrigação em Malanje',
       description: 'Implementação de sistema de irrigação em comunidades rurais da província de Malanje',
       category: 'projects',
-      coverImage: 'https://images.unsplash.com/photo-1598301257982-0cf01499abb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-      photoCount: 32,
+      coverImage: 'assets/galeria/fotos/irrigacao/irrigacaoagro7.jpg',
+      photoCount: 3,
       date: '2024-01-10',
       featured: false,
       photos: [
-        'https://images.unsplash.com/photo-1598301257982-0cf01499abb2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+          'assets/galeria/fotos/irrigacao/irrigacaoagro2.jpg',
+          'assets/galeria/fotos/irrigacao/irrigacaoagro5.jpg',
+          'assets/galeria/fotos/irrigacao/irrigacaoagro7.jpg'
       ]
     },
     {
@@ -100,12 +104,16 @@ export class PhotosComponent {
       title: 'Feira Agrária Nacional 2024',
       description: 'Participação do IDA na maior feira agrária do país com stands e demonstrações',
       category: 'events',
-      coverImage: 'https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-      photoCount: 45,
+      coverImage:'assets/galeria/fotos/feira/feira1.jpeg',
+      photoCount: 5,
       date: '2024-01-08',
       featured: false,
       photos: [
-        'https://images.unsplash.com/photo-1500595046743-cd271d694d30?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+        'assets/galeria/fotos/feira/feira5.jpg',
+        'assets/galeria/fotos/feira/feira3.jpg',
+        'assets/galeria/fotos/feira/feira2.jpeg',
+        'assets/galeria/fotos/feira/feira-agricultura.jpg',
+        'assets/galeria/fotos/feira/feira4.jpeg'
       ]
     },
     {
@@ -113,12 +121,18 @@ export class PhotosComponent {
       title: 'Visita às Comunidades Rurais do Huambo',
       description: 'Registo do trabalho desenvolvido com comunidades agrícolas tradicionais',
       category: 'community',
-      coverImage: 'https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-      photoCount: 28,
+      coverImage:'assets/galeria/fotos/comunidade/comunidade1.jpeg',
+      photoCount: 6,
       date: '2024-01-05',
       featured: false,
       photos: [
-        'https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+        'assets/galeria/fotos/comunidade/comunidade2.jpeg',
+        'assets/galeria/fotos/comunidade/comunidade3.jpeg',
+        'assets/galeria/fotos/comunidade/comunidade5.png',
+        'assets/galeria/fotos/comunidade/comunidade4.jpg',
+        'assets/galeria/fotos/comunidade/comunidadeteste.jpg',
+        'assets/galeria/fotos/comunidade/comunidade7.png'
+
       ]
     },
     {
@@ -126,12 +140,12 @@ export class PhotosComponent {
       title: 'Construção de Armazéns Comunitários',
       description: 'Desenvolvimento de infraestruturas de armazenamento para produtos agrícolas',
       category: 'infrastructure',
-      coverImage: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
-      photoCount: 22,
+      coverImage: 'assets/galeria/fotos/armazem/armazem1.jpeg',
+      photoCount: 2,
       date: '2024-01-03',
       featured: false,
       photos: [
-        'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80'
+        'assets/galeria/fotos/armazem/armazem2.jpeg'
       ]
     }
   ];

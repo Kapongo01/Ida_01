@@ -4,7 +4,9 @@
     <!-- Header Section -->
     <div class="features-header">
       <div class="header-badge">
-        <span class="badge-icon">⭐</span>
+        <span class="badge-icon">
+  <i class="fas fa-star"></i>
+</span>
         <span class="badge-text">Nossas Áreas de Atuação</span>
       </div>
 
@@ -32,7 +34,7 @@
           <div
             class="feature-icon"
             [style.background]="getIconGradient(feature.gradient)">
-            <span class="icon-emoji">{{ feature.icon }}</span>
+            <span class="icon-emoji"><i [class]="feature.icon"></i></span>
           </div>
         </div>
 

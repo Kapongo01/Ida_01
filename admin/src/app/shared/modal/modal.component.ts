@@ -84,11 +84,11 @@ export class ModalComponent implements OnInit {
           }
         });
 
-        console.log('📤 Enviando FormData com arquivos:', Object.keys(this.selectedFiles));
+        console.log('<i class="fas fa-paper-plane"></i> Enviando FormData com arquivos:', Object.keys(this.selectedFiles));
         this.submitForm.emit(formData);
       } else {
         // Sem arquivos, enviar objeto normal
-        console.log('📤 Enviando dados normais:', this.form.value);
+        console.log('<i class="fas fa-paper-plane"></i> Enviando dados normais:', this.form.value);
         this.submitForm.emit(this.form.value);
       }
     } else {

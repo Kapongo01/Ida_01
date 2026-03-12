@@ -31,8 +31,8 @@ export class EventService {
       entity,
       timestamp: new Date()
     };
-    
-    console.log('🎯 EventService: Emitindo evento', event);
+
+    console.log('<i class="fas fa-bullseye"></i> EventService: Emitindo evento', event);
     this.eventSubject.next(event);
   }
 

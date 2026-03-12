@@ -76,7 +76,7 @@ export class LayoutComponent implements OnInit {
   }
 
   /**
-   * 🔄 Converte UserData (do token) para User (usado no HeaderComponent)
+   * <i class="fas fa-sync-alt"></i> Converte UserData (do token) para User (usado no HeaderComponent)
    */
   private mapAuthToUser(authData: UserData | null): User | null {
     if (!authData) return null;

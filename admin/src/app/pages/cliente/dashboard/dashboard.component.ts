@@ -116,26 +116,26 @@ export class DashboardComponent implements OnDestroy {
 
   constructor() {
     this.userSubscription = this.userStore.currentUser$.subscribe(user => {
-      console.log('🔄 Dashboard: Usuário atualizado via Store', user?.name);
+      console.log('<i class="fas fa-sync-alt"></i> Dashboard: Usuário atualizado via Store', user?.name);
       this.currentUser.set(user);
     });
 
     this.eventSubscription = this.eventService.events$.subscribe(event => {
-      console.log('🎯 Dashboard: Recebeu evento', event.type);
-      
+      console.log('<i class="fas fa-bullseye"></i> Dashboard: Recebeu evento', event.type);
+
       if (event.type === EventService.CURRENT_USER_UPDATED) {
-        console.log('🔄 Dashboard: Atualizando usuário via evento', (event.payload as User)?.name);
+        console.log('<i class="fas fa-sync-alt"></i> Dashboard: Atualizando usuário via evento', (event.payload as User)?.name);
         this.currentUser.set(event.payload as User);
       }
-      
+
       if (event.type === EventService.USER_UPDATED) {
         const updatedUser = event.payload as User;
         const currentUser = this.currentUser();
-        
+
         if (currentUser && currentUser.id === updatedUser.id) {
-          console.log('🔄 Dashboard: Atualizando usuário logado via USER_UPDATED');
-          const updatedCurrentUser = { 
-            ...currentUser, 
+          console.log('<i class="fas fa-sync-alt"></i> Dashboard: Atualizando usuário logado via USER_UPDATED');
+          const updatedCurrentUser = {
+            ...currentUser,
             ...updatedUser,
             token: currentUser.token
           };

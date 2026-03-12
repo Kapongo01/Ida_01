@@ -31,28 +31,28 @@ export class MissionComponent {
     pillars: [
       {
         id: 1,
-        icon: '🌱',
+        icon: '<i class="fas fa-seedling"></i>',
         title: 'Sustentabilidade',
         description: 'Implementar práticas agrícolas que preservem os recursos naturais e garantam a viabilidade econômica das propriedades rurais.',
         color: 'green'
       },
       {
         id: 2,
-        icon: '👨‍🌾',
+        icon: '<i class="fas fa-user-farmer"></i>',
         title: 'Agricultura Familiar',
         description: 'Fortalecer a base da produção agrícola nacional através do apoio técnico e financeiro às famílias rurais.',
         color: 'blue'
       },
       {
         id: 3,
-        icon: '🏛️',
+        icon: '<i class="fas fa-university"></i>',
         title: 'Governança',
         description: 'Estabelecer processos transparentes e participativos na gestão das políticas públicas para o campo.',
         color: 'purple'
       },
       {
         id: 4,
-        icon: '🚀',
+        icon: '<i class="fas fa-rocket"></i>',
         title: 'Inovação',
         description: 'Incorporar tecnologias e conhecimentos modernos para aumentar a produtividade e competitividade rural.',
         color: 'orange'
@@ -61,7 +61,7 @@ export class MissionComponent {
     values: [
       {
         id: 1,
-        icon: '🤝',
+        icon: '<i class="fas fa-handshake"></i>',
         title: 'Transparência',
         description: 'Atuamos com honestidade e clareza em todas as nossas ações e processos.'
       },
@@ -73,25 +73,25 @@ export class MissionComponent {
       },
       {
         id: 3,
-        icon: '💪',
+        icon: '<i class="fas fa-dumbbell"></i>',
         title: 'Equidade',
         description: 'Promovemos igualdade de oportunidades para todos os agricultores.'
       },
       {
         id: 4,
-        icon: '🎯',
+        icon: '<i class="fas fa-bullseye"></i>',
         title: 'Excelência',
         description: 'Comprometemo-nos com a qualidade e eficiência em todos os serviços prestados.'
       },
       {
         id: 5,
-        icon: '❤️',
+        icon: '<i class="fas fa-heart"></i>',
         title: 'Compromisso Social',
         description: 'Trabalhamos para melhorar a qualidade de vida das comunidades rurais.'
       },
       {
         id: 6,
-        icon: '🔄',
+        icon: '<i class="fas fa-sync-alt"></i>',
         title: 'Inovação Contínua',
         description: 'Buscamos constantemente novas soluções para os desafios do campo.'
       }

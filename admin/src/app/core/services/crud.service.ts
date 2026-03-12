@@ -33,9 +33,9 @@ export class CrudService {
   create<T>(endpoint: string, data: Partial<T> | FormData): Observable<T> {
     const url = this.config.getApiUrl(endpoint); // ✅ MÉTODO SIMPLES
     const body = data instanceof FormData ? data : this.toFormData(data);
-    
-    console.log('📤 CREATE URL:', url);
-    
+
+    console.log('<i class="fas fa-paper-plane"></i> CREATE URL:', url);
+
     return this.http.post<T>(url, body, { headers: this.getHeaders() })
       .pipe(
         tap(() => this.toastr.success('Criado com sucesso')),
@@ -45,9 +45,9 @@ export class CrudService {
 
   update<T>(endpoint: string, id: number | string, data: Partial<T> | FormData): Observable<T> {
     const url = `${this.config.getApiUrl(endpoint)}/${id}`; // ✅ MÉTODO SIMPLES
-    
-    console.log('📤 UPDATE URL:', url);
-    
+
+    console.log('<i class="fas fa-paper-plane"></i> UPDATE URL:', url);
+
     let body: FormData | (Partial<T> & { _method: string });
 
     if (data instanceof FormData) {
@@ -69,9 +69,9 @@ export class CrudService {
 
   list<T>(endpoint: string): Observable<T[]> {
     const url = this.config.getApiUrl(endpoint); // ✅ MÉTODO SIMPLES
-    
-    console.log('📤 LIST URL:', url);
-    
+
+    console.log('<i class="fas fa-paper-plane"></i> LIST URL:', url);
+
     return this.http.get<T[]>(url, { headers: this.getHeaders() })
       .pipe(catchError(err => this.handleError(err, 'listagem')));
   }
@@ -81,9 +81,9 @@ export class CrudService {
     params?: Record<string, string>
   ): Observable<PaginatedResponse<T>> {
     const url = this.config.getApiUrl(endpoint); // ✅ MÉTODO SIMPLES
-    
-    console.log('📤 LIST PAGINATED URL:', url);
-    
+
+    console.log('<i class="fas fa-paper-plane"></i> LIST PAGINATED URL:', url);
+
     return this.http.get<PaginatedResponse<T>>(url, {
       headers: this.getHeaders(),
       params
@@ -94,18 +94,18 @@ export class CrudService {
 
   getById<T>(endpoint: string, id: number | string): Observable<T> {
     const url = `${this.config.getApiUrl(endpoint)}/${id}`; // ✅ MÉTODO SIMPLES
-    
-    console.log('📤 GET BY ID URL:', url);
-    
+
+    console.log('<i class="fas fa-paper-plane"></i> GET BY ID URL:', url);
+
     return this.http.get<T>(url, { headers: this.getHeaders() })
       .pipe(catchError(err => this.handleError(err, 'busca')));
   }
 
   delete(endpoint: string, id: number | string): Observable<void> {
     const url = `${this.config.getApiUrl(endpoint)}/${id}`; // ✅ MÉTODO SIMPLES
-    
-    console.log('📤 DELETE URL:', url);
-    
+
+    console.log('<i class="fas fa-paper-plane"></i> DELETE URL:', url);
+
     return this.http.delete<void>(url, { headers: this.getHeaders() })
       .pipe(
         tap(() => this.toastr.success('Removido com sucesso')),
@@ -115,9 +115,9 @@ export class CrudService {
 
   uploadFile(file: File, endpoint: string, fieldName: string): Observable<{ url: string }> {
     const url = this.config.getApiUrl(endpoint); // ✅ MÉTODO SIMPLES
-    
-    console.log('📤 UPLOAD URL:', url);
-    
+
+    console.log('<i class="fas fa-paper-plane"></i> UPLOAD URL:', url);
+
     const formData = new FormData();
     formData.append(fieldName, file, file.name);
     return this.http.post<{ url: string }>(url, formData, { headers: this.getHeaders() })
@@ -148,12 +148,12 @@ export class CrudService {
   private handleError(error: unknown, operation: string): Observable<never> {
     console.error(`❌ Erro durante ${operation}:`, error);
     let message = `Erro desconhecido durante ${operation}`;
-    
+
     if (error && typeof error === 'object' && 'message' in error) {
       const httpError = error as { message: string };
       message = httpError.message;
     }
-    
+
     this.toastr.error(message);
     return throwError(() => error);
   }

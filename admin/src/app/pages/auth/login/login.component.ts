@@ -93,7 +93,7 @@ submit() {
 
 private redirectByRole(role: string): void {
   const normalizedRole = role.toLowerCase();
-  console.log('🔄 Redirecionando por role:', normalizedRole);
+  console.log('<i class="fas fa-sync-alt"></i> Redirecionando por role:', normalizedRole);
 
   // ✅ VERIFICAÇÃO FINAL ANTES DE REDIRECIONAR
   const token = this.tokenService.getAuthToken();
@@ -104,12 +104,12 @@ private redirectByRole(role: string): void {
 
   switch (normalizedRole) {
     case 'admin':
-      console.log('🎯 Redirecionando para /admin');
+      console.log('<i class="fas fa-bullseye"></i> Redirecionando para /admin');
       this.router.navigate(['/admin']);
       break;
     case 'user':
     case 'cliente':
-      console.log('🎯 Redirecionando para /cliente');
+      console.log('<i class="fas fa-bullseye"></i> Redirecionando para /cliente');
       this.router.navigate(['/cliente']);
       break;
     default:
