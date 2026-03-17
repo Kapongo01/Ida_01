@@ -28,7 +28,7 @@
 
       <!-- Search Bar -->
       <div class="search-box">
-        <i class="fa-solid fa-search"></i>
+        <div class="search-icon"><i class="fas fa-magnifying-glass"></i></div> 
         <input
           type="text"
           [(ngModel)]="searchTerm"
@@ -384,11 +384,11 @@
         *ngIf="selectedProgram.status === 'active' || selectedProgram.status === 'upcoming'"
         class="btn primary"
         (click)="applyToProgram(selectedProgram)">
-        📝 Candidatar-se a este Programa
+        <i class="fas fa-pen"></i> Candidatar-se a este Programa
       </button>
 
       <a [href]="'/programa/' + selectedProgram.id" class="btn outline">
-        📄 Ver Documentação Completa
+        <i class="fas fa-file-alt"></i> Ver Documentação Completa
       </a>
     </div>
 

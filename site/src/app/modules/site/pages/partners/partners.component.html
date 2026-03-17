@@ -32,7 +32,7 @@
 
       <!-- Search Bar -->
       <div class="search-box">
-        <div class="search-icon">🔍</div>
+        <div class="search-icon"><i class="fas fa-magnifying-glass"></i></div>
         <input
           type="text"
           [(ngModel)]="searchTerm"
@@ -152,7 +152,7 @@
 
     <!-- No Results -->
     <div *ngIf="filteredPartners.length === 0" class="no-results">
-      <div class="no-results-icon">🔍</div>
+      <div class="no-results-icon"><i class="fas fa-magnifying-glass"></i></div>
       <h3>Nenhum parceiro encontrado</h3>
       <p>Tente ajustar os filtros ou termos de pesquisa</p>
       <button class="clear-filters-btn" (click)="clearFilters()">
@@ -177,7 +177,7 @@
           <i class="fas fa-handshake"></i> Tornar-se Parceiro
         </a>
         <a href="/contactos" class="cta-btn secondary">
-          📞 Falar com a Equipa
+          <i class="fas fa-phone"></i> Falar com a Equipa
         </a>
       </div>
     </div>
@@ -198,7 +198,7 @@
           <h2 class="modal-title">{{ selectedPartner.name }}</h2>
           <div class="modal-subtitle">
             <span class="type-badge" [class]="'type-' + getPartnerTypeInfo(selectedPartner.type).color">
-              {{ getPartnerTypeInfo(selectedPartner.type).icon }}
+              <i [class]=" getPartnerTypeInfo(selectedPartner.type).icon "></i>
               {{ getPartnerTypeInfo(selectedPartner.type).label }}
             </span>
             <span class="partnership-years">
@@ -227,19 +227,19 @@
           <h3>Informações de Contacto</h3>
           <div class="contact-grid">
             <div class="contact-item">
-              <span class="contact-icon">🌐</span>
+              <span class="contact-icon"><i class="fas fa-globe"></i> </span>
               <a [href]="selectedPartner.website" target="_blank" class="contact-link">
                 {{ selectedPartner.website }}
               </a>
             </div>
             <div class="contact-item">
-              <span class="contact-icon">📧</span>
+              <span class="contact-icon"><i class="fas fa-envelope"></i></span>
               <a [href]="'mailto:' + selectedPartner.contact.email" class="contact-link">
                 {{ selectedPartner.contact.email }}
               </a>
             </div>
             <div class="contact-item">
-              <span class="contact-icon">📞</span>
+              <span class="contact-icon"><i class="fas fa-phone"></i></span>
               <a [href]="'tel:' + selectedPartner.contact.phone" class="contact-link">
                 {{ selectedPartner.contact.phone }}
               </a>
@@ -277,10 +277,10 @@
     <div class="modal-footer">
       <button class="btn secondary" (click)="closePartnerModal()">Fechar</button>
       <a [href]="selectedPartner.website" target="_blank" class="btn primary">
-        🌐 Visitar Website
+        <i class="fas fa-globe"></i> Visitar Website
       </a>
       <a [href]="'/parceiro/' + selectedPartner.id" class="btn outline">
-        📄 Ver Detalhes Completos
+        <i class="fas fa-file-alt"></i> Ver Detalhes Completos
       </a>
     </div>
 

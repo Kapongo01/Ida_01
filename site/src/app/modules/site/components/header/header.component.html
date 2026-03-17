@@ -205,7 +205,7 @@
 
               <div class="mega-feature">
                 <div class="feature-card highlight">
-                  <div class="feature-icon">🚜</div>
+                  <div class="feature-icon"><i class="fas fa-tractor"></i></div>
                   <h4>Programa Agro-Jovem</h4>
                   <p>Incentivo à participação dos jovens no sector agrário</p>
                   <a routerLink="/agro-jovem" class="feature-link">Participar →</a>
@@ -284,7 +284,7 @@
 
               <div class="mega-feature">
                 <div class="feature-card">
-                  <div class="feature-icon">📱</div>
+                  <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
                   <h4>App IDA Mobile</h4>
                   <p>Aceda a todos os conteúdos através da nossa aplicação móvel</p>
                   <a routerLink="/app-download" class="feature-link">Download →</a>
@@ -294,11 +294,12 @@
           </div>
         </div>
 
+         
       </nav>
 
       <!-- Botões Desktop -->
       <div class="nav-buttons">
-        <a routerLink="/eventos-agro" class="nav-btn secondary">
+        <a routerLink="/eventos" class="nav-btn secondary">
           Eventos Agro
         </a>
 
@@ -310,7 +311,7 @@
       <!-- Mobile Menu Toggle -->
       <div class="mobile-toggle">
         <button class="menu-toggle" (click)="toggleMobileMenu()">
-          <span class="menu-icon">☰</span>
+          <span class="menu-icon"><i class="fas fa-bars"></i></span>
         </button>
       </div>
     </div>
@@ -397,7 +398,7 @@
           </div>
         </div>
 
-        <a routerLink="/eventos-agro" class="mobile-nav-item" (click)="closeMobileMenu()">
+        <a routerLink="/eventos" class="mobile-nav-item" (click)="closeMobileMenu()">
           Eventos Agro
         </a>
 

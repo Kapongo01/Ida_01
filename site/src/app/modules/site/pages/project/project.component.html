@@ -27,12 +27,8 @@
 
       <!-- Search Bar -->
       <div class="search-box">
-        <div class="search-icon">🔍</div>
-        <input
-          type="text"
-          [(ngModel)]="searchTerm"
-          placeholder="Pesquisar projectos..."
-          class="search-input">
+        <div class="search-icon"><i class="fas fa-magnifying-glass"></i></div>
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Pesquisar projectos..." class="search-input">
         <button class="search-btn" (click)="clearFilters()">Limpar</button>
       </div>
 
@@ -44,7 +40,7 @@
           <label class="filter-label">Categoria</label>
           <select [(ngModel)]="selectedCategory" class="filter-select">
             <option *ngFor="let cat of categories" [value]="cat.value">
-              {{ cat.icon }} {{ cat.label }}
+              {{ cat.label }}
             </option>
           </select>
         </div>
@@ -54,7 +50,7 @@
           <label class="filter-label">Estado</label>
           <select [(ngModel)]="selectedStatus" class="filter-select">
             <option *ngFor="let status of statuses" [value]="status.value">
-              {{ status.icon }} {{ status.label }}
+             <i [class]="status.icon"></i> {{ status.label }}
             </option>
           </select>
         </div>
@@ -82,7 +78,8 @@
       </div>
 
       <!-- Active Filters -->
-      <div class="active-filters" *ngIf="selectedCategory !== 'all' || selectedStatus !== 'all' || selectedLocation !== 'all'">
+      <div class="active-filters"
+        *ngIf="selectedCategory !== 'all' || selectedStatus !== 'all' || selectedLocation !== 'all'">
         <span class="filters-label">Filtros activos:</span>
 
         <span *ngIf="selectedCategory !== 'all'" class="filter-tag">
@@ -92,9 +89,9 @@
 
 
         <span *ngIf="selectedStatus !== 'all'" class="filter-tag">
-  {{ getStatusInfo(selectedStatus).icon }} {{ getStatusInfo(selectedStatus).label }}
-  <button (click)="selectedStatus = 'all'">×</button>
-      </span>
+          {{ getStatusInfo(selectedStatus).icon }} {{ getStatusInfo(selectedStatus).label }}
+          <button (click)="selectedStatus = 'all'">×</button>
+        </span>
 
 
         <span *ngIf="selectedLocation !== 'all'" class="filter-tag">
@@ -114,7 +111,8 @@
     <!-- Results Header -->
     <div class="results-header">
       <h2 class="results-title">
-        {{ filteredProjects.length }} Projecto{{ filteredProjects.length !== 1 ? 's' : '' }} Encontrado{{ filteredProjects.length !== 1 ? 's' : '' }}
+        {{ filteredProjects.length }} Projecto{{ filteredProjects.length !== 1 ? 's' : '' }} Encontrado{{
+        filteredProjects.length !== 1 ? 's' : '' }}
       </h2>
       <div class="results-actions">
         <button class="export-btn">
@@ -125,10 +123,7 @@
 
     <!-- Projects Grid -->
     <div class="projects-grid">
-      <div
-        *ngFor="let project of filteredProjects"
-        class="project-card"
-        (click)="openProjectModal(project)">
+      <div *ngFor="let project of filteredProjects" class="project-card" (click)="openProjectModal(project)">
 
         <!-- Project Image -->
         <div class="project-image">
@@ -137,7 +132,7 @@
 
           <!-- Status Badge -->
           <div class="status-badge" [class]="'status-' + getStatusInfo(project.status).color">
-            {{ getStatusInfo(project.status).icon }}
+            <i [class]="'fas ' + getStatusInfo(project.status).icon"></i>
             {{ getStatusInfo(project.status).label }}
           </div>
 
@@ -153,7 +148,7 @@
 
           <!-- Category -->
           <div class="project-category">
-            <span class="category-icon">{{ getCategoryInfo(project.category).icon }}</span>
+            <span class="category-icon"><i [class]="'fas ' + getCategoryInfo(project.category).icon"></i></span>
             {{ getCategoryInfo(project.category).label }}
           </div>
 
@@ -174,7 +169,7 @@
               <span class="meta-text">{{ project.beneficiaries }}</span>
             </div>
             <div class="meta-item">
-              <span class="meta-icon">💰</span>
+              <span class="meta-icon"><i class="fas fa-money-bill-wave"></i></span>
               <span class="meta-text">{{ project.budget }}</span>
             </div>
           </div>
@@ -204,7 +199,7 @@
 
     <!-- No Results -->
     <div *ngIf="filteredProjects.length === 0" class="no-results">
-      <div class="no-results-icon">🔍</div>
+      <div class="no-results-icon">fas fa-magnifying-glass</div>
       <h3>Nenhum projecto encontrado</h3>
       <p>Tente ajustar os filtros ou termos de pesquisa</p>
       <button class="clear-filters-btn" (click)="clearFilters()">
@@ -229,7 +224,7 @@
           <i class="fas fa-lightbulb"></i> Propor um Projecto
         </a>
         <a href="/contactos" class="cta-btn secondary">
-          📞 Falar com a Equipa
+          <i class="fas fa-phone"></i> Falar com a Equipa
         </a>
       </div>
     </div>
@@ -295,11 +290,11 @@
               <span class="detail-value">{{ selectedProject.beneficiaries }}</span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">💰 Orçamento</span>
+              <span class="detail-label"><i class="fas fa-money-bill-wave"></i> Orçamento</span>
               <span class="detail-value">{{ selectedProject.budget }}</span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">📅 Período</span>
+              <span class="detail-label"><i class="fas fa-calendar-day"></i> Período</span>
               <span class="detail-value">
                 {{ selectedProject.startDate | date:'MMM y' }} - {{ selectedProject.endDate | date:'MMM y' }}
               </span>
@@ -347,7 +342,7 @@
     <div class="modal-footer">
       <button class="btn secondary" (click)="closeProjectModal()">Fechar</button>
       <a [href]="'/projecto/' + selectedProject.id" class="btn primary">
-        📄 Ver Relatório Completo
+       <i class="fas fa-file-alt"></i> Ver Relatório Completo
       </a>
     </div>
 

@@ -17,12 +17,13 @@ import { PhotosComponent } from './modules/site/pages/photos/photos.component';
 import { VideosComponent } from './modules/site/pages/videos/videos.component';
 import { PodcastComponent } from './modules/site/pages/podcast/podcast.component';
 import { BoletimComponent } from './modules/site/pages/boletim/boletim.component';
+import { EventosComponent } from './modules/site/pages/eventos/eventos.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   imports: [RouterOutlet, HeaderComponent, FooterComponent, EstatutoComponent, OrganigramaComponent, AboutComponent, TitularComponent, DirectivoComponent, HistoricoComponent,
-    ProgramsComponent, ProjectComponent, PartnersComponent, NewsComponent, PublicacaoComponent, PhotosComponent, VideosComponent, PodcastComponent, BoletimComponent
+    ProgramsComponent, ProjectComponent, PartnersComponent, NewsComponent, PublicacaoComponent, PhotosComponent, VideosComponent, PodcastComponent, BoletimComponent, EventosComponent
     
   ],
   templateUrl: './app.component.html',

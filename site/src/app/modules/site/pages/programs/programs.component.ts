@@ -444,7 +444,7 @@ export class ProgramsComponent {
     const statusMap = {
       'active': { label: 'Em Execução', color: 'green', icon: '🟢' },
       'completed': { label: 'Concluído', color: 'blue', icon: '✅' },
-      'upcoming': { label: 'Em Breve', color: 'orange', icon: '📅' }
+      'upcoming': { label: 'Em Breve', color: 'orange', icon: '<i class="fas fa-calendar-day"></i> Período' }
     };
     return statusMap[status];
   }

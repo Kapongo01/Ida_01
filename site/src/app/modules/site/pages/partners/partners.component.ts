@@ -24,7 +24,7 @@ interface Partner {
 @Component({
   selector: 'app-partners-page',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './partners.component.html',
   styleUrls: ['./partners.component.scss']
 })
@@ -217,12 +217,12 @@ export class PartnersComponent {
 
   getPartnerTypeInfo(type: PartnerType) {
     const typeMap = {
-      'government': { label: 'Governamental', color: 'blue', icon: '<i class="fas fa-university"></i>' },
-      'international': { label: 'Internacional', color: 'green', icon: '🌍' },
-      'private': { label: 'Privado', color: 'purple', icon: '💼' },
-      'academic': { label: 'Académico', color: 'orange', icon: '🎓' },
-      'community': { label: 'Comunitário', color: 'teal', icon: '<i class="fas fa-users"></i>' },
-      'all': { label: 'Todos', color: 'gray', icon: '🏢' }
+      'government': { label: 'Governamental', color: 'blue', icon: 'fas fa-university' },
+      'international': { label: 'Internacional', color: 'green', icon: 'fas fa-globe' },
+      'private': { label: 'Privado', color: 'purple', icon: 'fas fa-briefcase' },
+      'academic': { label: 'Académico', color: 'orange', icon: 'fas fa-graduation-cap' },
+      'community': { label: 'Comunitário', color: 'teal', icon: 'fas fa-users' },
+      'all': { label: 'Todos', color: 'gray', icon: 'fas fa-building' }
     };
     return typeMap[type];
   }

@@ -150,18 +150,15 @@
 }
 
 .search-icon {
-  padding: 0 12px;
+  padding: 0 1rem;
   font-size: 1.1rem;
   opacity: 0.6;
-    margin-right: 10px; /* espaçamento à direita */
-
 }
 
 .search-icon i {
   color: #9ca3af;
   font-size: 18px;
   opacity: 0.7; /* deixa mais leve */
-  margin-right: 10px; /* espaçamento à direita */
 }
 
 
@@ -387,6 +384,9 @@ i {
   font-size: 20px;
 }
 
+.export-btn i{
+  color: #166534;
+}
 .meta-item i {
   color: #9ca3af;
 }

@@ -101,6 +101,11 @@ export const SITE_ROUTES: Routes = [
           import('./pages/boletim/boletim.component').then(m => m.BoletimComponent),
       },
 
+      {
+        path: 'eventos',
+        loadComponent: () =>
+          import('./pages/eventos/eventos.component').then(m => m.EventosComponent),
+      },
 
 
 

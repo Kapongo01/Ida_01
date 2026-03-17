@@ -50,9 +50,9 @@ interface DiaCalendario {
 @Component({
   selector: 'app-eventos',
   standalone: true,
-  imports: [CommonModule,FormsModule],
+  imports: [CommonModule, FormsModule],
   templateUrl: './eventos.component.html',
-  styleUrl: './eventos.component.css'
+  styleUrl: './eventos.component.scss' // styleUrl: './eventos.component.scss'
 })
 export class EventosComponent implements OnInit {
   eventos: Evento[] = [];
@@ -99,7 +99,7 @@ export class EventosComponent implements OnInit {
         inscritos: 245,
         vagas: 1000,
         inscrito: false,
-        imagem: '/assets/images/feira-agro.jpg',
+        imagem: 'assets/hero/IMG-.jpg',
         galeria: [],
         linkEvento: 'https://exemplo.com/feira-agro',
         programa: [
@@ -133,7 +133,7 @@ export class EventosComponent implements OnInit {
         inscritos: 32,
         vagas: 40,
         inscrito: true,
-        imagem: '/assets/images/workshop-precision.jpg',
+        imagem: 'assets/galeria/fotos/workshop/fertilizantes-e-agrominerais.jpg',
         galeria: [],
         programa: [
           { hora: '09:00', titulo: 'Introdução à Agricultura de Precisão', palestrante: 'Eng. Maria Santos' },
@@ -166,7 +166,7 @@ export class EventosComponent implements OnInit {
         inscritos: 156,
         vagas: 500,
         inscrito: false,
-        imagem: '/assets/images/congresso-sustentabilidade.jpg',
+        imagem: '/assets/eventos/congresso.jpg',
         galeria: [],
         linkEvento: 'https://exemplo.com/congresso-sustentabilidade',
         programa: [],
@@ -189,7 +189,7 @@ export class EventosComponent implements OnInit {
         inscritos: 28,
         vagas: 50,
         inscrito: false,
-        imagem: '/assets/images/dia-campo-cafe.jpg',
+        imagem: '/assets/galeria/fotos/workshop/cafecuanzanorte.jpeg',
         galeria: [],
         programa: [
           { hora: '07:00', titulo: 'Recepção e Café da Manhã' },
@@ -258,20 +258,20 @@ export class EventosComponent implements OnInit {
   }
 
   // Métodos auxiliares
-  getCategoryIcon(categoria: string): string {
-    const icons: {[key: string]: string} = {
-      'feira': '🏆',
-      'congresso': '🎓',
-      'workshop': '🔧',
-      'curso': '📚',
-      'dia-campo': '🌾',
-      'seminario': '💬'
-    };
-    return icons[categoria] || '<i class="fas fa-bullseye"></i>';
-  }
+getCategoryIcon(categoria: string): string {
+  const icons: { [key: string]: string } = {
+    'feira': 'fa-trophy',
+    'congresso': 'fa-graduation-cap',
+    'workshop': 'fa-screwdriver-wrench',
+    'curso': 'fa-book',
+    'dia-campo': 'fa-seedling',
+    'seminario': 'fa-comments'
+  };
+  return 'fas ' + (icons[categoria] || 'fa-bullseye');
+}
 
   getCategoryLabel(categoria: string): string {
-    const labels: {[key: string]: string} = {
+    const labels: { [key: string]: string } = {
       'feira': 'Feira',
       'congresso': 'Congresso',
       'workshop': 'Workshop',
@@ -283,17 +283,17 @@ export class EventosComponent implements OnInit {
   }
 
   getStatusIcon(status: string): string {
-    const icons: {[key: string]: string} = {
-      'proximo': '⏰',
-      'decorrer': '<i class="fas fa-bullseye"></i>',
-      'realizado': '✅',
-      'cancelado': '❌'
+    const icons: { [key: string]: string } = {
+      'proximo': 'fa-clock',
+      'decorrer': 'fa-bullseye',
+      'realizado': 'fa-circle-check',
+      'cancelado': 'fa-circle-xmark'
     };
-    return icons[status] || '📅';
+    return 'fas ' + (icons[status] || 'fa-calendar-day');
   }
 
   getStatusLabel(status: string): string {
-    const labels: {[key: string]: string} = {
+    const labels: { [key: string]: string } = {
       'proximo': 'Próximo',
       'decorrer': 'Em Curso',
       'realizado': 'Realizado',
@@ -303,7 +303,7 @@ export class EventosComponent implements OnInit {
   }
 
   getStatusColor(status: string): string {
-    const colors: {[key: string]: string} = {
+    const colors: { [key: string]: string } = {
       'proximo': 'green',
       'decorrer': 'blue',
       'realizado': 'gray',
@@ -316,13 +316,13 @@ export class EventosComponent implements OnInit {
     return evento.vagas > 0 ? (evento.inscritos / evento.vagas) * 100 : 0;
   }
 
-  getActionButtonText(evento: Evento): string {
-    if (evento.inscrito) return '✅ Inscrito';
-    if (evento.inscritos >= evento.vagas) return '❌ Lotado';
-    if (evento.status === 'proximo') return '<i class="fas fa-bullseye"></i> Inscrever-se';
-    if (evento.status === 'decorrer') return '<i class="fas fa-bullseye"></i> Participar';
-    return '<i class="fas fa-clipboard-list"></i> Ver Detalhes';
-  }
+ getActionButtonInfo(evento: Evento) {
+  if (evento.inscrito) return { icon: 'fa-circle-check', label: 'Inscrito', color: 'green' };
+  if (evento.inscritos >= evento.vagas) return { icon: 'fa-circle-xmark', label: 'Lotado', color: 'red' };
+  if (evento.status === 'proximo') return { icon: 'fa-bullseye', label: 'Inscrever-se', color: 'blue' };
+  if (evento.status === 'decorrer') return { icon: 'fa-bullseye', label: 'Participar', color: 'blue' };
+  return { icon: 'fa-clipboard-list', label: 'Ver Detalhes', color: 'gray' };
+}
 
   // Métodos de estatísticas
   contarProximosEventos(): number {
@@ -401,16 +401,16 @@ export class EventosComponent implements OnInit {
     return this.eventosFiltrados.filter(evento => {
       const dataEvento = new Date(evento.dataInicio);
       return dataEvento.getDate() === data.getDate() &&
-             dataEvento.getMonth() === data.getMonth() &&
-             dataEvento.getFullYear() === data.getFullYear();
+        dataEvento.getMonth() === data.getMonth() &&
+        dataEvento.getFullYear() === data.getFullYear();
     });
   }
 
   ehHoje(data: Date): boolean {
     const hoje = new Date();
     return data.getDate() === hoje.getDate() &&
-           data.getMonth() === hoje.getMonth() &&
-           data.getFullYear() === hoje.getFullYear();
+      data.getMonth() === hoje.getMonth() &&
+      data.getFullYear() === hoje.getFullYear();
   }
 
   mesAnterior() {

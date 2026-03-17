@@ -235,22 +235,22 @@ export class ProjectComponent {
   ];
 
   // Categorias disponíveis
-  categories = [
-    { value: 'all', label: 'Todas Categorias', icon: '📁' },
-    { value: 'infrastructure', label: 'Infraestrutura', icon: '🏗️' },
-    { value: 'technology', label: 'Tecnologia', icon: '💻' },
-    { value: 'training', label: 'Capacitação', icon: '🎓' },
-    { value: 'sustainability', label: 'Sustentabilidade', icon: '🌿' },
-    { value: 'research', label: 'Investigação', icon: '🔬' }
-  ];
+categories = [
+  { value: 'all', label: 'Todas Categorias', icon: 'faFolder' },
+  { value: 'infrastructure', label: 'Infraestrutura', icon: 'faBuilding' },
+  { value: 'technology', label: 'Tecnologia', icon: 'faLaptop' },
+  { value: 'training', label: 'Capacitação', icon: 'faGraduationCap' },
+  { value: 'sustainability', label: 'Sustentabilidade', icon: 'faLeaf' },
+  { value: 'research', label: 'Investigação', icon: 'faMicroscope' }
+];
 
   // Estados disponíveis
-  statuses = [
-    { value: 'all', label: 'Todos Estados', icon: '<i class="fas fa-chart-bar"></i>' },
-    { value: 'active', label: 'Em Execução', icon: '🟢' },
-    { value: 'completed', label: 'Concluídos', icon: '✅' },
-    { value: 'upcoming', label: 'Em Breve', icon: '📅' }
-  ];
+statuses = [
+  { value: 'all', label: 'Todos Estados', icon: 'faChartBar' },
+  { value: 'active', label: 'Em Execução', icon: 'faCircle' },
+  { value: 'completed', label: 'Concluídos', icon: 'faCircleCheck' },
+  { value: 'upcoming', label: 'Em Breve', icon: 'faCalendarDay' }
+];
 
   // Localizações disponíveis
   locations = [
@@ -333,25 +333,25 @@ export class ProjectComponent {
   // Get status info
   getStatusInfo(status: ProjectStatus) {
     const statusMap = {
-      'active': { label: 'Em Execução', color: 'green', icon: '🟢' },
-      'completed': { label: 'Concluído', color: 'blue', icon: '✅' },
-      'upcoming': { label: 'Em Breve', color: 'orange', icon: '📅' }
+      'active': { label: 'Em Execução', color: 'green', icon: 'fas fa-circle' },
+      'completed': { label: 'Concluído', color: 'blue', icon: 'fas fa-circle-check' },
+      'upcoming': { label: 'Em Breve', color: 'orange', icon: 'fas fa-calendar-day' }
     };
     return statusMap[status];
   }
 
   // Get category info
-  getCategoryInfo(category: ProjectCategory) {
-    const categoryMap = {
-      'infrastructure': { label: 'Infraestrutura', color: 'purple', icon: '🏗️' },
-      'technology': { label: 'Tecnologia', color: 'blue', icon: '💻' },
-      'training': { label: 'Capacitação', color: 'green', icon: '🎓' },
-      'sustainability': { label: 'Sustentabilidade', color: 'teal', icon: '🌿' },
-      'research': { label: 'Investigação', color: 'orange', icon: '🔬' },
-      'all': { label: 'Todas', color: 'gray', icon: '📁' }
-    };
-    return categoryMap[category];
-  }
+getCategoryInfo(category: ProjectCategory) {
+  const categoryMap = {
+    'infrastructure': { label: 'Infraestrutura', color: 'purple', icon: 'fa-building' },
+    'technology': { label: 'Tecnologia', color: 'blue', icon: 'fa-laptop' },
+    'training': { label: 'Capacitação', color: 'green', icon: 'fa-graduation-cap' },
+    'sustainability': { label: 'Sustentabilidade', color: 'teal', icon: 'fa-leaf' },
+    'research': { label: 'Investigação', color: 'orange', icon: 'fa-microscope' },
+    'all': { label: 'Todas', color: 'gray', icon: 'fa-folder' }
+  };
+  return categoryMap[category];
+}
 
   // Open project modal
   openProjectModal(project: Project) {

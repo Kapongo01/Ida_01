@@ -39,12 +39,8 @@
 
       <!-- Search Bar -->
       <div class="search-box">
-        <div class="search-icon">🔍</div>
-        <input
-          type="text"
-          [(ngModel)]="searchTerm"
-          placeholder="Pesquisar eventos..."
-          class="search-input"
+        <div class="search-icon"><i class="fas fa-magnifying-glass"></i></div>
+        <input type="text" [(ngModel)]="searchTerm" placeholder="Pesquisar eventos..." class="search-input"
           (input)="aplicarFiltros()">
         <button class="search-btn" (click)="clearFilters()">Limpar</button>
       </div>
@@ -57,12 +53,12 @@
           <label class="filter-label">Categoria</label>
           <select [(ngModel)]="selectedCategory" class="filter-select" (change)="aplicarFiltros()">
             <option value="all"><i class="fas fa-bullseye"></i> Todas as Categorias</option>
-            <option value="feira">🏆 Feira</option>
-            <option value="congresso">🎓 Congresso</option>
-            <option value="workshop">🔧 Workshop</option>
-            <option value="curso">📚 Curso</option>
-            <option value="dia-campo">🌾 Dia de Campo</option>
-            <option value="seminario">💬 Seminário</option>
+            <option value="feira">Feira</option>
+            <option value="congresso">Congresso</option>
+            <option value="workshop">Workshop</option>
+            <option value="curso">Curso</option>
+            <option value="dia-campo">Dia de Campo</option>
+            <option value="seminario">Seminário</option>
           </select>
         </div>
 
@@ -70,11 +66,11 @@
         <div class="filter-group">
           <label class="filter-label">Status</label>
           <select [(ngModel)]="selectedStatus" class="filter-select" (change)="aplicarFiltros()">
-            <option value="all">📅 Todos</option>
-            <option value="proximo">⏰ Próximos</option>
+            <option value="all"><i class="fas fa-calendar-day"></i> Período Todos</option>
+            <option value="proximo">Próximos</option>
             <option value="decorrer"><i class="fas fa-bullseye"></i> Em Curso</option>
-            <option value="realizado">✅ Realizados</option>
-            <option value="cancelado">❌ Cancelados</option>
+            <option value="realizado">Realizados</option>
+            <option value="cancelado">Cancelados</option>
           </select>
         </div>
 
@@ -82,7 +78,7 @@
         <div class="filter-group">
           <label class="filter-label">Localização</label>
           <select [(ngModel)]="selectedLocation" class="filter-select" (change)="aplicarFiltros()">
-            <option value="all">🌍 Todas as Localizações</option>
+            <option value="all">Todas as Localizações</option>
             <option *ngFor="let location of locations" [value]="location">{{ location }}</option>
           </select>
         </div>
@@ -91,9 +87,9 @@
         <div class="filter-group">
           <label class="filter-label">Ordenar por</label>
           <select [(ngModel)]="sortBy" class="filter-select" (change)="aplicarFiltros()">
-            <option value="proximos">📅 Próximos Primeiro</option>
-            <option value="recentes">🆕 Mais Recentes</option>
-            <option value="titulo">🔤 Título A-Z</option>
+            <option value="proximos"><i class="fas fa-calendar-day"></i> Período Próximos Primeiro</option>
+            <option value="recentes">Mais Recentes</option>
+            <option value="titulo">Título A-Z</option>
             <option value="participantes"><i class="fas fa-users"></i> Mais Participantes</option>
           </select>
         </div>
@@ -101,7 +97,8 @@
       </div>
 
       <!-- Active Filters -->
-      <div class="active-filters" *ngIf="selectedCategory !== 'all' || selectedStatus !== 'all' || selectedLocation !== 'all'">
+      <div class="active-filters"
+        *ngIf="selectedCategory !== 'all' || selectedStatus !== 'all' || selectedLocation !== 'all'">
         <span class="filters-label">Filtros activos:</span>
 
         <span *ngIf="selectedCategory !== 'all'" class="filter-tag">
@@ -131,14 +128,20 @@
     <!-- Results Header -->
     <div class="results-header">
       <h2 class="results-title">
-        {{ eventosFiltrados.length }} Event{{ eventosFiltrados.length !== 1 ? 'os' : 'o' }} Encontrado{{ eventosFiltrados.length !== 1 ? 's' : '' }}
+        {{ eventosFiltrados.length }} Event{{ eventosFiltrados.length !== 1 ? 'os' : 'o' }} Encontrado{{
+        eventosFiltrados.length !== 1 ? 's' : '' }}
       </h2>
       <div class="results-actions">
         <button class="export-btn" (click)="exportarCalendario()">
-          📅 Exportar Calendário
+          <i class="fas fa-calendar-day"></i> Período Exportar Calendário
         </button>
         <button class="export-btn" (click)="alternarVista()" style="margin-left: 10px;">
-          {{ vistaCalendario ? '<i class="fas fa-clipboard-list"></i> Vista em Lista' : '📅 Vista em Calendário' }}
+          <ng-container *ngIf="vistaCalendario; else lista">
+            <i class="fas fa-clipboard-list"></i> Vista em Lista
+          </ng-container>
+          <ng-template #lista>
+            <i class="fas fa-calendar-day"></i> Período Vista em Calendário
+          </ng-template>
         </button>
       </div>
     </div>
@@ -160,20 +163,14 @@
       <div class="calendario-grid">
         <div class="dia-semana" *ngFor="let dia of diasSemana">{{ dia }}</div>
 
-        <div *ngFor="let dia of diasCalendario"
-             class="dia-calendario"
-             [class.fora-mes]="!dia.doMes"
-             [class.hoje]="dia.hoje"
-             [class.com-eventos]="dia.eventos.length > 0">
+        <div *ngFor="let dia of diasCalendario" class="dia-calendario" [class.fora-mes]="!dia.doMes"
+          [class.hoje]="dia.hoje" [class.com-eventos]="dia.eventos.length > 0">
 
           <div class="dia-numero">{{ dia.data | date:'d' }}</div>
 
           <div class="eventos-dia">
-            <div *ngFor="let evento of dia.eventos"
-                 class="evento-marcador"
-                 [class]="evento.categoria"
-                 (click)="openEventModal(evento)"
-                 [title]="evento.titulo">
+            <div *ngFor="let evento of dia.eventos" class="evento-marcador" [class]="evento.categoria"
+              (click)="openEventModal(evento)" [title]="evento.titulo">
               ●
             </div>
           </div>
@@ -183,10 +180,7 @@
 
     <!-- Vista em Lista -->
     <div *ngIf="!vistaCalendario" class="projects-grid">
-      <div
-        *ngFor="let evento of eventosFiltrados"
-        class="project-card"
-        (click)="openEventModal(evento)">
+      <div *ngFor="let evento of eventosFiltrados" class="project-card" (click)="openEventModal(evento)">
 
         <!-- Event Image -->
         <div class="project-image">
@@ -195,7 +189,7 @@
 
           <!-- Status Badge -->
           <div class="status-badge" [class]="'status-' + getStatusColor(evento.status)">
-            {{ getStatusIcon(evento.status) }}
+            <i [class]="getStatusIcon(evento.status) "></i>
             {{ getStatusLabel(evento.status) }}
           </div>
 
@@ -211,7 +205,7 @@
 
           <!-- Category -->
           <div class="project-category">
-            <span class="category-icon">{{ getCategoryIcon(evento.categoria) }}</span>
+            <span class="category-icon"><i [class]="getCategoryIcon(evento.categoria)"></i></span>
             {{ getCategoryLabel(evento.categoria) }}
           </div>
 
@@ -232,7 +226,7 @@
               <span class="meta-text">{{ evento.inscritos }} inscritos</span>
             </div>
             <div class="meta-item">
-              <span class="meta-icon">💰</span>
+              <span class="meta-icon"><i class="fas fa-money-bill-wave"></i></span>
               <span class="meta-text">{{ evento.investimento }}</span>
             </div>
           </div>
@@ -256,7 +250,13 @@
           <!-- View Details -->
           <div class="project-actions">
             <button class="view-details-btn">
-              {{ getActionButtonText(evento) }}
+              <ng-container *ngIf="evento.inscrito; else inscrever">
+                <i class="fas fa-circle-check text-green-500"></i> Inscrito
+              </ng-container>
+
+              <ng-template #inscrever>
+                <i class="fas fa-bullseye"></i> Inscrever-se
+              </ng-template>
             </button>
           </div>
 
@@ -266,7 +266,7 @@
 
     <!-- No Results -->
     <div *ngIf="eventosFiltrados.length === 0 && !vistaCalendario" class="no-results">
-      <div class="no-results-icon">🔍</div>
+      <div class="no-results-icon"><i class="fas fa-magnifying-glass"></i></div>
       <h3>Nenhum evento encontrado</h3>
       <p>Tente ajustar os filtros ou termos de pesquisa</p>
       <button class="clear-filters-btn" (click)="clearFilters()">
@@ -291,7 +291,7 @@
           <i class="fas fa-bullseye"></i> Sugerir Evento
         </button>
         <a href="/contactos" class="cta-btn secondary">
-          📞 Falar com a Equipa
+          <i class="fas fa-phone"></i>Falar com a Equipa
         </a>
       </div>
     </div>
@@ -328,7 +328,7 @@
             <div class="detail-item">
               <span class="detail-label">Status</span>
               <span class="detail-value status-badge" [class]="'status-' + getStatusColor(selectedEvent.status)">
-                {{ getStatusIcon(selectedEvent.status) }}
+                <i [class]="getStatusIcon(selectedEvent.status)"></i>
                 {{ getStatusLabel(selectedEvent.status) }}
               </span>
             </div>
@@ -349,7 +349,7 @@
           <h4>Informações do Evento</h4>
           <div class="detail-grid">
             <div class="detail-item">
-              <span class="detail-label">📅 Data e Hora</span>
+              <span class="detail-label"><i class="fas fa-calendar-day"></i> Período Data e Hora</span>
               <span class="detail-value">
                 {{ selectedEvent.dataInicio | date:'dd/MM/yyyy HH:mm' }} -
                 {{ selectedEvent.dataFim | date:'dd/MM/yyyy HH:mm' }}
@@ -358,22 +358,27 @@
             <div class="detail-item">
               <span class="detail-label"><i class="fas fa-map-marker-alt"></i> Localização</span>
               <span class="detail-value">
-                {{ selectedEvent.online ? '🌐 Evento Online' : selectedEvent.local }}
+                <ng-container *ngIf="selectedEvent.online; else presencial">
+                  <i class="fas fa-globe"></i> Evento Online
+                </ng-container>
+                <ng-template #presencial>
+                  {{ selectedEvent.local }}
+                </ng-template>
               </span>
             </div>
             <div class="detail-item">
               <span class="detail-label"><i class="fas fa-bullseye"></i> Categoria</span>
               <span class="detail-value">
-                {{ getCategoryIcon(selectedEvent.categoria) }}
+                <i [class]=" getCategoryIcon(selectedEvent.categoria) "></i>
                 {{ getCategoryLabel(selectedEvent.categoria) }}
               </span>
             </div>
             <div class="detail-item">
-              <span class="detail-label">💰 Investimento</span>
+              <span class="detail-label"><i class="fas fa-money-bill-wave"></i> Investimento</span>
               <span class="detail-value">{{ selectedEvent.investimento }}</span>
             </div>
             <div class="detail-item" *ngIf="selectedEvent.organizador">
-              <span class="detail-label">🏢 Organizador</span>
+              <span class="detail-label"><i class="fas fa-building"></i> Organizador</span>
               <span class="detail-value">{{ selectedEvent.organizador }}</span>
             </div>
             <div class="detail-item">
@@ -435,17 +440,23 @@
     <!-- Modal Footer -->
     <div class="modal-footer">
       <button class="btn secondary" (click)="closeEventModal()">Fechar</button>
-      <button class="btn primary"
-              *ngIf="selectedEvent.status === 'proximo' || selectedEvent.status === 'decorrer'"
-              (click)="inscreverEvento(selectedEvent)"
-              [disabled]="selectedEvent.inscrito || selectedEvent.inscritos >= selectedEvent.vagas">
-        {{ selectedEvent.inscrito ? '✅ Inscrito' : '<i class="fas fa-bullseye"></i> Inscrever-se' }}
+      <button class="btn primary" *ngIf="selectedEvent.status === 'proximo' || selectedEvent.status === 'decorrer'"
+        (click)="inscreverEvento(selectedEvent)"
+        [disabled]="selectedEvent.inscrito || selectedEvent.inscritos >= selectedEvent.vagas">
+
+        <ng-container *ngIf="selectedEvent.inscrito; else inscrever">
+          <i class="fas fa-circle-check text-green-500"></i> Inscrito
+        </ng-container>
+
+        <ng-template #inscrever>
+          <i class="fas fa-bullseye"></i> Inscrever-se
+        </ng-template>
       </button>
       <button class="btn primary" (click)="compartilharEvento(selectedEvent)">
-        🔗 Compartilhar
+        <i class="fas fa-link"></i> Compartilhar
       </button>
       <button class="btn primary" *ngIf="selectedEvent.linkEvento" (click)="acessarEvento(selectedEvent)">
-        🌐 Acessar Evento
+        <i class="fas fa-globe"></i> Acessar Evento
       </button>
     </div>
 
