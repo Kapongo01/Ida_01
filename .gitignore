@@ -56,3 +56,4 @@ Thumbs.db
 **/docker-compose.override.yml
 **/Dockerfile.*
 **/docker/**/*.log
+node_modules

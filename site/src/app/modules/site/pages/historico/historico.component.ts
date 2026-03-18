@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -11,11 +11,17 @@ import { RouterModule } from '@angular/router';
 })
 export class HistoricoComponent implements OnInit {
 
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+
   ngOnInit() {
-    this.setupTimelineNavigation();
+    if (isPlatformBrowser(this.platformId)) {
+      this.setupTimelineNavigation();
+    }
   }
 
   setupTimelineNavigation() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const periodButtons = document.querySelectorAll('.timeline-period');
     const periodContents = document.querySelectorAll('.timeline-period-content');
 

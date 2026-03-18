@@ -1,8 +1,7 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule, Router, NavigationEnd } from '@angular/router';
-import { filter } from 'rxjs/operators'; // <-- ESSENCIAL
-
+import { filter } from 'rxjs/operators'; // <-- essencial
 
 @Component({
   selector: 'app-estatuto-organico',
@@ -13,20 +12,28 @@ import { filter } from 'rxjs/operators'; // <-- ESSENCIAL
 })
 export class EstatutoComponent implements OnInit {
 
-  constructor(private router: Router) {}
+  constructor(
+    private router: Router,
+    @Inject(PLATFORM_ID) private platformId: Object
+  ) {}
 
   ngOnInit() {
-    // Sempre que entrar na página, vai para o topo
-    this.router.events
-      .pipe(filter(event => event instanceof NavigationEnd))
-      .subscribe(() => {
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      });
-    this.setupScrollSpy();
+    // Só roda no browser
+    if (isPlatformBrowser(this.platformId)) {
+      // Sempre que entrar na página, vai para o topo
+      this.router.events
+        .pipe(filter(event => event instanceof NavigationEnd))
+        .subscribe(() => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+      this.setupScrollSpy();
+    }
   }
 
-
   setupScrollSpy() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const sections = document.querySelectorAll('.statute-section');
     const navLinks = document.querySelectorAll('.sidebar-link');
 
@@ -50,6 +57,8 @@ export class EstatutoComponent implements OnInit {
   }
 
   scrollToSection(sectionId: string) {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const element = document.getElementById(sectionId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth' });

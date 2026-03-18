@@ -1,5 +1,5 @@
-import { Component, OnInit, AfterViewInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, AfterViewInit, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -11,17 +11,22 @@ import { RouterModule } from '@angular/router';
 })
 export class OrganigramaComponent implements OnInit, AfterViewInit {
 
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+
   ngOnInit() {
     // Inicialização do componente
   }
 
   ngAfterViewInit() {
-    this.setupOrganigramInteractions();
-    this.setupViewControls();
+    if (isPlatformBrowser(this.platformId)) {
+      this.setupOrganigramInteractions();
+      this.setupViewControls();
+    }
   }
 
   setupOrganigramInteractions() {
-    // Toggle sublevels
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const toggleButtons = document.querySelectorAll('.toggle-btn');
     toggleButtons.forEach(button => {
       button.addEventListener('click', (e) => {
@@ -35,35 +40,28 @@ export class OrganigramaComponent implements OnInit, AfterViewInit {
       });
     });
 
-    // Zoom functionality
     const zoomInBtn = document.getElementById('zoomIn');
     const zoomOutBtn = document.getElementById('zoomOut');
     const resetBtn = document.getElementById('resetView');
-    const organigramContainer = document.querySelector('.organigram-container');
 
     let scale = 1;
 
     zoomInBtn?.addEventListener('click', () => {
-      if (scale < 1.5) {
-        scale += 0.1;
-        this.updateZoom(scale);
-      }
+      if (scale < 1.5) { scale += 0.1; this.updateZoom(scale); }
     });
 
     zoomOutBtn?.addEventListener('click', () => {
-      if (scale > 0.6) {
-        scale -= 0.1;
-        this.updateZoom(scale);
-      }
+      if (scale > 0.6) { scale -= 0.1; this.updateZoom(scale); }
     });
 
     resetBtn?.addEventListener('click', () => {
-      scale = 1;
-      this.updateZoom(scale);
+      scale = 1; this.updateZoom(scale);
     });
   }
 
   updateZoom(scale: number) {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const organigramContainer = document.querySelector('.organigram-container');
     if (organigramContainer) {
       (organigramContainer as HTMLElement).style.transform = `scale(${scale})`;
@@ -71,6 +69,8 @@ export class OrganigramaComponent implements OnInit, AfterViewInit {
   }
 
   setupViewControls() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const viewButtons = document.querySelectorAll('.control-btn[data-view]');
     const views = document.querySelectorAll('.organigram-view');
 
@@ -78,28 +78,23 @@ export class OrganigramaComponent implements OnInit, AfterViewInit {
       button.addEventListener('click', () => {
         const viewType = button.getAttribute('data-view');
 
-        // Update active button
         viewButtons.forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
 
-        // Show selected view
         views.forEach(view => view.classList.remove('active'));
         const targetView = document.getElementById(`${viewType}View`);
-        if (targetView) {
-          targetView.classList.add('active');
-        }
+        if (targetView) targetView.classList.add('active');
       });
     });
   }
 
-  // Method to export organigram as image
   exportAsImage() {
-    // Implementation for exporting the organigram as PNG
+    if (!isPlatformBrowser(this.platformId)) return;
     console.log('Exporting organigram as image...');
   }
 
-  // Method to print organigram
   printOrganigram() {
+    if (!isPlatformBrowser(this.platformId)) return;
     window.print();
   }
 }

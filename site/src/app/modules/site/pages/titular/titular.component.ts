@@ -1,5 +1,5 @@
-import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
+import { Component, OnInit, Inject, PLATFORM_ID } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -11,11 +11,17 @@ import { RouterModule } from '@angular/router';
 })
 export class TitularComponent implements OnInit {
 
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+
   ngOnInit() {
-    this.setupTabs();
+    if (isPlatformBrowser(this.platformId)) {
+      this.setupTabs();
+    }
   }
 
   setupTabs() {
+    if (!isPlatformBrowser(this.platformId)) return;
+
     const tabButtons = document.querySelectorAll('.tab-btn');
     const tabContents = document.querySelectorAll('.tab-content');
 
