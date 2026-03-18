@@ -1,6 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { RouterModule, Router, NavigationEnd } from '@angular/router';
+import { filter } from 'rxjs/operators'; // <-- ESSENCIAL
+
 
 @Component({
   selector: 'app-estatuto-organico',
@@ -11,9 +13,18 @@ import { RouterModule } from '@angular/router';
 })
 export class EstatutoComponent implements OnInit {
 
+  constructor(private router: Router) {}
+
   ngOnInit() {
+    // Sempre que entrar na página, vai para o topo
+    this.router.events
+      .pipe(filter(event => event instanceof NavigationEnd))
+      .subscribe(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     this.setupScrollSpy();
   }
+
 
   setupScrollSpy() {
     const sections = document.querySelectorAll('.statute-section');
