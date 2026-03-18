@@ -1,4 +1,3 @@
-
 <!-- Hero Section -->
 <section class="statute-hero">
   <div class="hero-background">
@@ -35,27 +34,27 @@
         <div class="sidebar-sticky">
           <h3 class="sidebar-title">Navegação</h3>
           <nav class="sidebar-nav">
-            <a href="#disposicoes-gerais" class="sidebar-link active">
-              <i class="icon icon-document"></i>
-              Disposições Gerais
-            </a>
-            <a href="#missao-atribuicoes" class="sidebar-link">
+            <a href="#" class="sidebar-link" (click)="scrollToSection('missao-atribuicoes'); $event.preventDefault()">
               <i class="icon icon-target"></i>
               Missão e Atribuições
             </a>
-            <a href="#estrutura-organica" class="sidebar-link">
+
+            <a href="#" class="sidebar-link" (click)="scrollToSection('estrutura-organica'); $event.preventDefault()">
               <i class="icon icon-organization"></i>
               Estrutura Orgânica
             </a>
-            <a href="#gestao-administracao" class="sidebar-link">
+
+            <a href="#" class="sidebar-link" (click)="scrollToSection('gestao-administracao'); $event.preventDefault()">
               <i class="icon icon-management"></i>
               Gestão e Administração
             </a>
-            <a href="#regime-juridico" class="sidebar-link">
+
+            <a href="#" class="sidebar-link" (click)="scrollToSection('regime-juridico'); $event.preventDefault()">
               <i class="icon icon-legal"></i>
               Regime Jurídico
             </a>
-            <a href="#disposicoes-finais" class="sidebar-link">
+
+            <a href="#" class="sidebar-link" (click)="scrollToSection('disposicoes-finais'); $event.preventDefault()">
               <i class="icon icon-final"></i>
               Disposições Finais
             </a>
@@ -95,22 +94,29 @@
             <article class="statute-article">
               <h3 class="article-title">Artigo 1.º - Natureza e Sede</h3>
               <div class="article-content">
-                <p>O Instituto de Desenvolvimento Agrário (IDA), adiante designado por Instituto, é um instituto público integrado na administração indirecta do Estado, dotado de personalidade jurídica, de autonomia administrativa, financeira e património próprio.</p>
-                <p>O Instituto tem a sua sede em Luanda, podendo criar delegações, representações ou outros serviços externos noutros pontos do território nacional.</p>
+                <p>O Instituto de Desenvolvimento Agrário (IDA), adiante designado por Instituto, é um instituto público
+                  integrado na administração indirecta do Estado, dotado de personalidade jurídica, de autonomia
+                  administrativa, financeira e património próprio.</p>
+                <p>O Instituto tem a sua sede em Luanda, podendo criar delegações, representações ou outros serviços
+                  externos noutros pontos do território nacional.</p>
               </div>
             </article>
 
             <article class="statute-article">
               <h3 class="article-title">Artigo 2.º - Objecto</h3>
               <div class="article-content">
-                <p>O Instituto tem por objecto a concepção, execução, acompanhamento e avaliação de políticas, programas e projectos de desenvolvimento agrário, visando o fomento da produção agrícola, pecuária e florestal, bem como o desenvolvimento rural sustentável.</p>
+                <p>O Instituto tem por objecto a concepção, execução, acompanhamento e avaliação de políticas, programas
+                  e projectos de desenvolvimento agrário, visando o fomento da produção agrícola, pecuária e florestal,
+                  bem como o desenvolvimento rural sustentável.</p>
               </div>
             </article>
 
             <article class="statute-article">
               <h3 class="article-title">Artigo 3.º - Âmbito de Actuação</h3>
               <div class="article-content">
-                <p>O Instituto actua em todo o território nacional, com especial incidência nas zonas rurais e nas comunidades agrícolas, em coordenação com os órgãos locais do Estado e em articulação com outras entidades públicas e privadas.</p>
+                <p>O Instituto actua em todo o território nacional, com especial incidência nas zonas rurais e nas
+                  comunidades agrícolas, em coordenação com os órgãos locais do Estado e em articulação com outras
+                  entidades públicas e privadas.</p>
               </div>
             </article>
           </div>
@@ -129,7 +135,9 @@
             <article class="statute-article">
               <h3 class="article-title">Artigo 13.º - Missão</h3>
               <div class="article-content">
-                <p>Compete ao IDA promover o desenvolvimento sustentável do sector agrário, através da modernização da agricultura, do aumento da produção e produtividade, da segurança alimentar e do melhoramento das condições de vida das populações rurais.</p>
+                <p>Compete ao IDA promover o desenvolvimento sustentável do sector agrário, através da modernização da
+                  agricultura, do aumento da produção e produtividade, da segurança alimentar e do melhoramento das
+                  condições de vida das populações rurais.</p>
               </div>
             </article>
 
@@ -175,7 +183,7 @@
                   </div>
                   <div class="organ-card">
                     <div class="organ-icon">
-                     <i class="fas fa-users"></i>
+                      <i class="fas fa-users"></i>
                     </div>
                     <h4>Conselho de Administração</h4>
 
